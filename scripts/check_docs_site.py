@@ -13,7 +13,8 @@ from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://jtenniswood.github.io/espcontrol-docs/'
+BASE = 'https://espcontrol.app/'
+PREVIOUS_BASE = 'https://jtenniswood.github.io/espcontrol-docs/'
 
 
 def normalized(value):
@@ -29,6 +30,7 @@ class Page(HTMLParser):
         self.h1 = []
         self.ids = set()
         self.links = []
+        self.stylesheets = []
         self.schemas = []
         self.faq = []
         self.in_main = False
@@ -53,8 +55,12 @@ class Page(HTMLParser):
             self.links.append(attrs['href'])
         if tag == 'meta':
             self.meta[attrs.get('name', attrs.get('property', attrs.get('http-equiv', '')))] = attrs.get('content', '')
-        if tag == 'link' and attrs.get('rel') == 'canonical':
-            self.canonicals.append(attrs.get('href'))
+        if tag == 'link':
+            rel = attrs.get('rel', '').split()
+            if 'canonical' in rel:
+                self.canonicals.append(attrs.get('href'))
+            if 'stylesheet' in rel:
+                self.stylesheets.append(attrs.get('href', ''))
         if tag == 'main':
             self.in_main = True
         if self.in_main and tag in ('p', 'li', 'br'):
@@ -176,9 +182,15 @@ def check_build(dist):
             errors.append(f'{field}: {report[field]}')
 
     for url, page in pages.items():
+        if not page.stylesheets:
+            errors.append(f'No stylesheet links on {url}')
+        for href in page.stylesheets:
+            asset = urlsplit(urljoin(url, href))
+            if asset.netloc == urlsplit(BASE).netloc and not (dist / unquote(asset.path.lstrip('/'))).is_file():
+                errors.append(f'Missing stylesheet on {url}: {href}')
         for href in page.links:
             target = urlsplit(urljoin(url, href))
-            if target.netloc != urlsplit(BASE).netloc or not target.path.startswith('/espcontrol-docs/'):
+            if target.netloc != urlsplit(BASE).netloc:
                 continue
             target_url = target._replace(query='', fragment='').geturl()
             if target_url.endswith('.html'):
@@ -188,7 +200,7 @@ def check_build(dist):
                 if target.fragment and unquote(target.fragment) not in destination.ids:
                     errors.append(f'Broken anchor from {url}: {href}')
             else:
-                relative = unquote(target.path.removeprefix('/espcontrol-docs/'))
+                relative = unquote(target.path.lstrip('/'))
                 if not (dist / relative).is_file():
                     errors.append(f'Broken or retired link from {url}: {href}')
 
@@ -256,7 +268,7 @@ def check_build(dist):
         redirects[f'generated/screens/{model}-install'] = BASE + 'screens/' + install + '#install'
     baseline = json.loads((ROOT / 'scripts/fixtures/docs_seo_baseline_2026_09_22.json').read_text())
     for url in baseline['generated_urls']:
-        if url.removeprefix(BASE) not in redirects:
+        if url.removeprefix(PREVIOUS_BASE) not in redirects:
             errors.append(f'Previously published generated page has no redirect: {url}')
     for path, destination in redirects.items():
         file = dist / (path + '.html')
@@ -280,7 +292,7 @@ def check_build(dist):
     if errors:
         raise SystemExit('\n'.join(sorted(set(errors))))
     report['faq_answers_verified'] = len(faq.faq)
-    print(f'Docs site checks passed: {len(pages)} canonical pages, {len(faq.faq)} matching FAQ answers, {len(redirects)} redirects; internal links and anchors checked.')
+    print(f'Docs site checks passed: {len(pages)} canonical pages, {len(faq.faq)} matching FAQ answers, {len(redirects)} redirects; internal links, anchors, and stylesheets checked.')
     return report
 
 
