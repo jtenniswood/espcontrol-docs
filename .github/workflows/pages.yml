@@ -110,7 +110,7 @@ jobs:
           cp firmware-source/common/assets/fonts/espcontrol-icons.ttf common/assets/fonts/espcontrol-icons.ttf
           jq -n --arg tag "$FIRMWARE_TAG" --arg revision "$FIRMWARE_REVISION" \
             '{releaseVersion: $tag, sourceRevision: $revision}' > docs/public/firmware-release.json
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
