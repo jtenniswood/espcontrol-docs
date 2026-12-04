@@ -122,7 +122,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check browser USB installer
         run: npm run docs:check-installer
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: docs/.vitepress/dist
