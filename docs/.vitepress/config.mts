@@ -406,6 +406,7 @@ export default defineConfig({
           { text: 'Overview', link: '/card-types/' },
           { text: 'Action', link: '/card-types/actions' },
           { text: 'Alarm', link: '/card-types/alarms' },
+          { text: 'Calendar', link: '/card-types/calendar-events' },
           { text: 'Camera', link: '/card-types/cameras' },
           { text: 'Climate', link: '/card-types/climate' },
           { text: 'Cover', link: '/card-types/covers' },

@@ -10,6 +10,8 @@ A date and time card can show the local clock, just the date, or the local date 
 
 Date and clock cards are read-only — tapping them does nothing.
 
+To show events from Home Assistant, use a [Calendar card](/card-types/calendar-events).
+
 ## Setting Up a Date or Clock Card
 
 1. Select a card and change its type to **Date & Time**.
