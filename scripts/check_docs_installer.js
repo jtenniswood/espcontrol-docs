@@ -81,7 +81,7 @@ async function checkPostFlashReset() {
       }
       async after() { calls.push('normal'); }
     }
-    const location = new URL('https://example.com/espcontrol-docs/getting-started/install');
+    const location = new URL('https://example.com/getting-started/install');
     const flash = runFlash(Transport, Loader, {}, location, { log() {} });
     const manifest = { builds: [{ chipFamily: 'ESP32-P4', parts: [] }] };
     const events = [];
@@ -145,7 +145,7 @@ async function checkBrowser() {
   const dist = path.join(root, 'docs/.vitepress/dist');
   const server = createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const relative = pathname.replace(/^\/espcontrol-docs\//, '');
+    const relative = pathname.endsWith('/') ? pathname.slice(1) + 'index.html' : pathname.slice(1);
     let file = path.resolve(dist, relative);
     if (!file.startsWith(dist + path.sep)) { response.writeHead(404).end(); return; }
     if (!path.extname(file)) file += '.html';
@@ -182,7 +182,7 @@ async function checkBrowser() {
       // A cancelled port selection loads the real dialog without touching hardware.
       Object.defineProperty(navigator, 'serial', { value: { requestPort: async () => undefined } });
     });
-    await page.goto(`${base}/espcontrol-docs/getting-started/install`);
+    await page.goto(`${base}/getting-started/install`);
     await page.waitForFunction(() => document.querySelector('.esp-install-selector'));
     assert.equal(await page.locator('esp-web-install-button').count(), 0);
     assert.equal(manifests.length, 0, 'No panel firmware should be chosen on page load');
@@ -211,12 +211,12 @@ async function checkBrowser() {
       ['screens/jc4880p443-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc4880p443-v3/manifest.json'],
       ['screens/jc8012p4a1-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc8012p4a1-v3/manifest.json'],
     ]) {
-      await page.goto(`${base}/espcontrol-docs/${pagePath}`);
+      await page.goto(`${base}/${pagePath}`);
       await page.waitForFunction(() => !!customElements.get('esp-web-install-button'));
       await install.waitFor();
       assert.equal(await install.getAttribute('manifest'), manifest);
     }
-    await page.goto(`${base}/espcontrol-docs/index.html`);
+    await page.goto(`${base}/`);
     await page.locator('.github-stars__count').getByText('321', { exact: true }).waitFor();
     assert.equal(await page.locator('.github-stars').getAttribute('href'), 'https://github.com/jtenniswood/espcontrol');
     assert.deepEqual(errors, []);

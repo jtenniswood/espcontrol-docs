@@ -1,7 +1,7 @@
 # EspControl docs
 
-Standalone VitePress copy of the EspControl documentation. The site build uses
-`/espcontrol-docs/` as its base path.
+Standalone VitePress site for the EspControl documentation, served at
+[espcontrol.app](https://espcontrol.app/).
 
 ## Develop locally
 
@@ -20,5 +20,5 @@ firmware repository's icon catalog.
 ## Publish
 
 GitHub Actions checks the docs build on pull requests and publishes pushes to
-`main` to [GitHub Pages](https://jtenniswood.github.io/espcontrol-docs/). The
+`main` to [GitHub Pages](https://espcontrol.app/). The
 deployment can also be run manually from the Actions tab.
