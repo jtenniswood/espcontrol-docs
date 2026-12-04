@@ -162,12 +162,13 @@ async function checkBrowser() {
     const errors = [];
     const externalScripts = [];
     const manifests = [];
+    let manifestStatus = 200;
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', route => {
       const request = route.request();
       if (request.url().startsWith('https://jtenniswood.github.io/espcontrol/firmware/')) {
         manifests.push(request.url());
-        return route.fulfill({ json: { name: 'Espcontrol', version: 'test', builds: [] } });
+        return route.fulfill({ status: manifestStatus, json: { name: 'Espcontrol', version: 'test', builds: [] } });
       }
       if (request.url() === 'https://api.github.com/repos/jtenniswood/espcontrol') {
         return route.fulfill({ json: { stargazers_count: 321 } });
@@ -216,6 +217,26 @@ async function checkBrowser() {
       await install.waitFor();
       assert.equal(await install.getAttribute('manifest'), manifest);
     }
+    const unpublished = page.getByText('WebInstall firmware for this panel has not been published yet.', { exact: false });
+    manifestStatus = 404;
+    await page.goto(`${base}/screens/jc1060p470-v3`);
+    await unpublished.waitFor();
+    assert.equal(await install.count(), 0, 'Unpublished firmware must hide the direct install button');
+
+    await page.goto(`${base}/getting-started/install`);
+    // The help text is rendered before hydration, so let the client mount before choosing a panel.
+    await page.waitForLoadState('networkidle');
+    await ten.selectOption('guition-esp32-p4-jc8012p4a1-v3');
+    await unpublished.waitFor();
+    assert.equal(await install.count(), 0, 'Unpublished firmware must hide the selector install button');
+
+    manifestStatus = 503;
+    await page.goto(`${base}/screens/jc1060p470-v3`);
+    await page.getByText('Could not check for WebInstall firmware (HTTP 503).').waitFor();
+    manifestStatus = 200;
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await install.waitFor();
+
     await page.goto(`${base}/`);
     await page.locator('.github-stars__count').getByText('321', { exact: true }).waitFor();
     assert.equal(await page.locator('.github-stars').getAttribute('href'), 'https://github.com/jtenniswood/espcontrol');

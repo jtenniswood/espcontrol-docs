@@ -19,6 +19,6 @@ firmware repository's icon catalog.
 
 ## Publish
 
-GitHub Actions checks the docs build on pull requests and publishes pushes to
-`main` to [GitHub Pages](https://espcontrol.app/). The
-deployment can also be run manually from the Actions tab.
+GitHub Actions runs the docs build and the Chromium installer checks on pull
+requests and before deploying `main` to [GitHub Pages](https://espcontrol.app/).
+The deployment can also be run manually from the Actions tab.

@@ -30,6 +30,10 @@ jobs:
       - run: npm run docs:build
         env:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check browser USB installer
+        run: npm run docs:check-installer
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
         with:
