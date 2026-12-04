@@ -68,7 +68,7 @@ Add a **Subpage** card for a room or group of devices, then choose **Edit Subpag
 
 ## Edit the Clock Bar
 
-Select **Temperature**, **Clock**, or **Connectivity** in the preview to edit or hide that item. Hidden items stay greyed so you can show them again. See [Clock Bar](/features/appearance#clock-bar) for the available controls and [System settings](/settings/system#preferences) for time and temperature units.
+In **Layout**, hover over blank space in the clock bar and click **+** to choose an element. Select an existing item to edit it, or drag it between the left, centre, and right groups. See [Clock Bar](/features/appearance#clock-bar) for the available elements, bulk actions, and fixed-layout controls on older firmware.
 
 <span id="choose-more-controls"></span>
 
