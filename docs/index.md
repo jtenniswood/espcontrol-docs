@@ -4,7 +4,17 @@ titleTemplate: :title
 description: "No-code Home Assistant touchscreen controller for supported ESP32 panels. Install from a browser, configure cards from the panel web page, and control your home locally."
 ---
 
-![EspControl touchscreens showing colourful Home Assistant controls, temperature, weather, and media cards](/images/home_screen_hero.jpg)
+<p>
+  <img
+    src="/images/home_screen_hero-960.webp"
+    srcset="/images/home_screen_hero-480.webp 480w, /images/home_screen_hero-672.webp 672w, /images/home_screen_hero-960.webp 960w, /images/home_screen_hero-1440.webp 1440w"
+    sizes="(min-width: 1440px) 688px, (min-width: 960px) 624px, (min-width: 768px) 688px, calc(100vw - 48px)"
+    width="1600"
+    height="1288"
+    fetchpriority="high"
+    alt="EspControl touchscreens showing colourful Home Assistant controls, temperature, weather, and media cards"
+  />
+</p>
 
 # EspControl: No-Code Home Assistant Touchscreen
 
@@ -73,7 +83,7 @@ Compare [screen sizes, image limits, and hardware revisions](/screens/) before o
 If you find this project useful, consider buying me a coffee to support ongoing development!
 
 <a href="https://www.buymeacoffee.com/jtenniswood" target="_blank">
-  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="60" style="border-radius:999px;" />
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="545" height="153" loading="lazy" decoding="async" style="border-radius:999px;" />
 </a>
 
 ## Next Steps
