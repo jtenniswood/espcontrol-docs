@@ -5,7 +5,14 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      check_for_new_release:
+        description: Only deploy if the published firmware release changed
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,14 +22,95 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  firmware-release:
+    name: Check published firmware release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      revision: ${{ steps.release.outputs.revision }}
+      build: ${{ steps.release.outputs.build }}
+    steps:
+      - name: Resolve stable release and source revision
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_FOR_NEW_RELEASE: ${{ github.event_name == 'schedule' || inputs.check_for_new_release == true }}
+        run: |
+          tag=$(gh api repos/jtenniswood/espcontrol/releases/latest |
+            jq -er 'select(.draft == false and .prerelease == false) | .tag_name | strings | select(length > 0)')
+          manifest="${RUNNER_TEMP}/firmware-release-manifest.json"
+          gh release download --repo jtenniswood/espcontrol --pattern release-manifest.json \
+            --output "$manifest" --clobber -- "$tag"
+          revision=$(jq -er --arg tag "$tag" '
+            select(.schemaVersion == 1 and .releaseVersion == $tag)
+            | .sourceRevision | strings | select(test("^[0-9a-f]{40}$"))
+          ' "$manifest")
+          echo "Stable firmware: $tag ($revision)"
+
+          if [[ "$CHECK_FOR_NEW_RELEASE" == "true" ]]; then
+            deployed="${RUNNER_TEMP}/deployed-firmware.json"
+            status=$(curl --silent --show-error --retry 2 --max-time 30 \
+              --output "$deployed" --write-out '%{http_code}' \
+              "https://espcontrol.app/firmware-release.json?check=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
+            case "$status" in
+              200)
+                if jq -e --arg tag "$tag" --arg revision "$revision" \
+                  '.releaseVersion == $tag and .sourceRevision == $revision' "$deployed" >/dev/null; then
+                  echo "The site already uses this firmware release."
+                  exit 0
+                fi
+                ;;
+              404) ;; # The first release-aware deployment has no marker yet.
+              *)
+                echo "::error::Could not check the deployed firmware revision (HTTP $status)."
+                exit 1
+                ;;
+            esac
+          fi
+
+          {
+            echo "tag=$tag"
+            echo "revision=$revision"
+            echo "build=true"
+          } >> "$GITHUB_OUTPUT"
+
   build:
+    needs: firmware-release
+    if: needs.firmware-release.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - name: Check out generated data from the firmware release
+        uses: actions/checkout@v7
+        with:
+          repository: jtenniswood/espcontrol
+          ref: ${{ needs.firmware-release.outputs.revision }}
+          path: firmware-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/generated/
+            /docs/public/device-profiles.json
+            /product/v2/icons.json
+            /common/assets/fonts/espcontrol-icons.ttf
+      - name: Use released firmware documentation data
+        env:
+          FIRMWARE_TAG: ${{ needs.firmware-release.outputs.tag }}
+          FIRMWARE_REVISION: ${{ needs.firmware-release.outputs.revision }}
+        run: |
+          test -d firmware-source/docs/generated
+          rm -rf docs/generated
+          cp -R firmware-source/docs/generated docs/generated
+          cp firmware-source/docs/public/device-profiles.json docs/public/device-profiles.json
+          cp firmware-source/product/v2/icons.json product/v2/icons.json
+          cp firmware-source/common/assets/fonts/espcontrol-icons.ttf common/assets/fonts/espcontrol-icons.ttf
+          jq -n --arg tag "$FIRMWARE_TAG" --arg revision "$FIRMWARE_REVISION" \
+            '{releaseVersion: $tag, sourceRevision: $revision}' > docs/public/firmware-release.json
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
