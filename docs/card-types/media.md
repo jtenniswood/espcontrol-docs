@@ -16,7 +16,7 @@ Add your Sonos, Spotify, Apple TV, Plex, Music Assistant, or other player integr
 
 1. Select a card and change its type to **Media**. New Media cards start as **Cover Art**.
 2. Choose a **Type** and enter the player entity, such as `media_player.living_room`.
-3. For **Cover Art** and **All Controls**, enter a **Name** below Entity. This appears in the clock bar while the media popup is open. All Controls also uses it on the card when Label is selected. Other types offer a label or icon where supported.
+3. For **Cover Art** and **All Controls**, enter a **Name** below Entity. This appears in the clock bar while the media popup is open. All Controls also uses it on the card when **Title → Card name** or **Supporting Information → Playback State** is selected. Other types offer a label or icon where supported.
 
 | Type | Best for |
 |---|---|
@@ -31,6 +31,8 @@ Add your Sonos, Spotify, Apple TV, Plex, Music Assistant, or other player integr
 
 ## What to Expect
 
+- In **All Controls**, **Supporting Information** defaults to **Playback State** and shows a state such as **Playing** or **Paused** below the name. The selected icon or volume reading stays at the top. When supporting information is **Off**, the **Title** setting controls what appears as the title.
+- **Track Position** can show **Playback State** or **Track title** below the card name.
 - Playback buttons send the matching Home Assistant media action.
 - When Home Assistant has no track title or artist to show, **Now Playing** displays a music icon and the player’s name. It uses the entity ID until the name is available.
 - Titles and artists display fullwidth Latin characters as ordinary letters (for example, `ＯＳＡＫＡ` becomes `OSAKA`) and omit emoji. This also applies to the Cover Art screensaver. Supported accented, Greek, and Cyrillic text is preserved; other scripts still depend on the panel's font coverage. The original Home Assistant metadata is unchanged.
@@ -39,6 +41,15 @@ Add your Sonos, Spotify, Apple TV, Plex, Music Assistant, or other player integr
 - Volume and track position follow changes made elsewhere in Home Assistant. Some players show progress but do not support seeking; some only support volume up and down rather than an exact level.
 - All Controls hides tabs that the selected player does not support. Its speaker tab appears only when compatible speakers are available.
 - For **Track, Album or Playlist**, choose the speaker, then provide the content ID or URI. You can also set the player source or input when the integration uses one.
+
+### Supporting information for media shortcuts
+
+For **Track, Album or Playlist**, choose **Supporting Information** under **Card Settings**.
+
+- **Off** is the default and gives long titles room to wrap.
+- **Source** shows the configured or recognised provider, such as **Spotify**. Other web links show **Web URL**. Custom IDs can use **Player Source / Input** as their caption.
+- **Destination Player** uses the Home Assistant player’s friendly name. If the name is missing or resembles an entity ID, the panel formats the ID for display. For example, `media_player.office_sonos` becomes **Office Sonos**. To override both, enter a **Destination Player Name** under **Card Settings**.
+- **Media Type** shows **Track**, **Album**, or **Playlist**.
 
 ## Modal Settings
 
