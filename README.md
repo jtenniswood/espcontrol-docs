@@ -17,5 +17,8 @@ installer uses the firmware files served by that repository's existing
 GitHub Pages workflow. The icon gallery uses a checked-in snapshot of the
 firmware repository's icon catalog.
 
-This repository has no deployment workflow. The public EspControl site still
-publishes from the firmware repository.
+## Publish
+
+GitHub Actions checks the docs build on pull requests and publishes pushes to
+`main` to [GitHub Pages](https://jtenniswood.github.io/espcontrol-docs/). The
+deployment can also be run manually from the Actions tab.
