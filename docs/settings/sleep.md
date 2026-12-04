@@ -159,7 +159,7 @@ The schedule's sensor is separate from the Screensaver **Presence Entity**. Time
 
 Normal-use hours follow your [Backlight](/settings/display#backlight) and [Screensaver](/settings/sleep#screensaver) settings. When a scheduled Clock period ends, an idle panel goes directly to its normal screensaver action.
 
-Enable **Screen > Appearance > Clock Bar > Show Night Mode Icon** to see a moon while night mode is active.
+Add a **Night mode** element to the clock bar in **Layout** to see a moon while night mode is active. On fixed-layout firmware, use **Screen > Appearance > Clock Bar > Show Night Mode Icon**. [Clock Bar](/features/appearance#clock-bar)
 
 ### Manual Wake and Sleep
 

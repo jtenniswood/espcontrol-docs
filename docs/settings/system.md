@@ -42,7 +42,7 @@ The format applies to the top-bar clock, setup preview, and displayed sunrise/su
 - With custom networking and no DNS, use IP addresses for NTP servers.
 - Turning **Custom NTP Servers** off restores `0.pool.ntp.org`, `1.pool.ntp.org`, and `2.pool.ntp.org`.
 
-To show or hide the time on the panel, edit the Clock item in **Layout**, or control the whole [Clock Bar](/features/appearance#clock-bar) under **Screen > Appearance**.
+Add or remove a **Clock** element in **Layout** to show or hide the time. On fixed-layout firmware, select the existing **Clock** item to show or hide it. [Clock Bar](/features/appearance#clock-bar)
 
 ### Temperature
 
@@ -59,11 +59,9 @@ The order updates immediately in the Today, Tomorrow and Week cards, their setup
 
 #### Choose the Clock-Bar Sensor
 
-1. Open **Layout** and select **Temperature** in the top-bar preview.
-2. Choose **Edit** and enter the Home Assistant temperature sensor.
-3. Turn **Show Degree Symbol** off if you want numbers without the `°C` or `°F` suffix.
+In **Layout**, add or edit a **Temperature** element in the clock bar and choose a Home Assistant temperature sensor. Set the displayed unit and precision to match the reading you want to show. You can add multiple temperature elements.
 
-The bar shows one temperature sensor. Hiding its preview item keeps the sensor saved. **Screen > Appearance > Clock Bar > Show Clock Bar** controls visibility of the entire bar.
+On fixed-layout firmware, edit the existing **Temperature** item to choose its sensor or toggle the degree symbol. [Clock Bar](/features/appearance#clock-bar)
 
 <span id="system"></span>
 
@@ -87,7 +85,7 @@ Open **System > Backup** on your [device setup page](/features/setup).
 
 ### Save a Backup
 
-Choose **Export** and keep the downloaded file somewhere safe. Export waits for the panel’s saved settings to finish loading; if they cannot be read, reconnect and retry. It includes cards, subpages, colours, brightness, schedules, display settings, artwork connections, and update preferences. Export before resetting or changing firmware versions.
+Choose **Export** and keep the downloaded file somewhere safe. Export waits for the panel’s saved settings to finish loading; if they cannot be read, reconnect and retry. It includes cards, subpages, the editable clock bar layout, colours, brightness, schedules, display settings, artwork connections, and update preferences. Export before resetting or changing firmware versions.
 
 Backups do not include Wi-Fi login details, the Home Assistant encryption key, or the touchscreen PIN. They can contain passwords from Wifi Sharing cards and private card settings, so keep the file private.
 

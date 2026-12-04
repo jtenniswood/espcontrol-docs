@@ -12,7 +12,7 @@ A Subpage card works like a folder. Tapping it on the panel opens a new page wit
 
 Pages and control popups open as soon as your finger touches their card. Back and popup Close buttons also respond on touch-down. Hold or lift your finger without activating anything on the destination screen.
 
-Opening any named subpage shows its label on the left of the clock bar, both on the panel and in the web editor preview, replacing the usual item there. Returning home restores that item.
+Opening a named subpage shows its label in place of the clock bar’s left group on the panel and in the web editor. Returning home restores the group. [Clock Bar](/features/appearance#clock-bar)
 
 A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Subpage cards on the home screen can show a small chevron marker so you can spot them easily. You can turn this marker on or off with **Screen: Subpage Chevron** in **Screen > Appearance > Clock Bar**.
 
