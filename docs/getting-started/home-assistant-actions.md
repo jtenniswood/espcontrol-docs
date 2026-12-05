@@ -35,6 +35,16 @@ Your display will prompt you to do this during first-time setup. Follow the step
 You only need to do this once per device. The setting persists across firmware updates and device restarts.
 :::
 
+## Use a display as a notification target
+
+Install or update the [EspControl Home Assistant integration](https://github.com/jtenniswood/espcontrol-integration) through HACS. Add the display under **Settings > Devices & services > EspControl** and keep it connected through the ESPHome integration. Once the display is running firmware with notification support, EspControl adds a notification target for it automatically. No YAML setup is needed.
+
+1. In a Home Assistant automation, add **Send a notification message** (`notify.send_message`).
+2. Select your display as the target. It appears under its EspControl device name, for example **Kitchen Panel**.
+3. Enter a message and, optionally, a title. Run the action to see the notification on your display.
+
+The display uses its saved duration under **Screen > Display > Notifications**. For images or a one-off duration, use the display’s ESPHome notification actions.
+
 ## What If I Skip This?
 
 You won't be able to control any devices, it will be in a read-only state, and entities such as lights, switches, fans, scenes, scripts, helpers, covers, locks, media players, and climate devices won't do anything when tapped. Weather cards set to **Today's Forecast**, **Tomorrow's Forecast**, or **Daily Forecast** also won't be able to fetch the daily forecast.
