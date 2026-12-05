@@ -1,0 +1,27 @@
+blueprint:
+  name: EspControl card with a stable Trigger ID
+  description: Run actions when a specific Trigger card is pressed, even after it is renamed or moved.
+  domain: automation
+  input:
+    panel:
+      name: ESPHome panel
+      selector:
+        device:
+          integration: esphome
+    card_id:
+      name: Trigger ID
+      description: Copy the Trigger ID from the card settings in the panel configurator.
+      selector:
+        text:
+    actions:
+      name: Actions to run
+      selector:
+        action:
+triggers:
+  - trigger: event
+    event_type: esphome.push_button_pressed
+    event_data:
+      device_id: !input panel
+      card_id: !input card_id
+actions: !input actions
+mode: single
