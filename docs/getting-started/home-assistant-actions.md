@@ -71,7 +71,11 @@ data:
 - For an image URL, use an HTTP or HTTPS URL the display can reach, or a path on the configured Home Assistant artwork server such as `/local/front-door.jpg`. For a protected camera URL, use the current `entity_picture` path with its token.
 - The entity actions and `send_image_url_notification` use the display’s saved **Image fit**. For an action with `image_sizing`, enter `fit` to show the whole image or `fill` to fill the frame. Use an empty string (`""`) for an unused title, message, or message ID when the action asks for one.
 
-Tap **Back** on the display to dismiss a notification. When the panel has permission to perform Home Assistant actions, manual dismissal emits `esphome.notification_acknowledged` and auto-dismissal emits `esphome.notification_expired`. Each event includes `device_name` and `message_id`.
+The panel prepares URL images and entity previews within 640 × 360 pixels in landscape or 360 × 640 in portrait. Use a smaller JPEG to shorten the download. The title and message appear at the bottom left and can scroll when needed. You can dismiss the popup while its image is loading.
+
+If an alarm is open, the notification waits for the alarm controls to close before its timeout starts. Sending a new notification replaces the current popup and cancels any image still loading.
+
+Tap the popup or **Back** on the display to dismiss a notification. When the panel has permission to perform Home Assistant actions, manual dismissal emits `esphome.notification_acknowledged` and auto-dismissal emits `esphome.notification_expired`. Each event includes `device_name` and `message_id`.
 
 ## Device Not Showing Up?
 
