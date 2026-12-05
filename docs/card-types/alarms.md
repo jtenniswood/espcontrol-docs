@@ -61,7 +61,7 @@ For example, if Alarmo requires a code only for disarming, the panel sends an ar
 
 If Home Assistant has not reported whether an action needs a PIN, EspControl prompts for one. Older card PIN toggles no longer affect this decision.
 
-After you submit a PIN, the keypad stays open until Home Assistant reports the requested alarm state change. If the alarm does not respond, the panel clears the entry and lets you try again on the same keypad.
+After you submit a PIN, the keypad stays open until Home Assistant reports the requested alarm state change. When Home Assistant reports an arming delay, the keypad gives way to the countdown screen. If the alarm does not respond, the panel clears the entry and lets you try again on the same keypad.
 
 **Scramble PIN keypad** is available in **Modal Settings** for All Controls cards and in the settings for one-tap cards. It shuffles the digits each time the keypad opens.
 
