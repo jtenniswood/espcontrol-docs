@@ -60,6 +60,10 @@ label: Front Door
 Because the automation triggers on the card's **label** rather than its position, you can freely move the card to a different slot on the grid without breaking any automations.
 :::
 
+### Choose a specific panel
+
+If two panels share a Trigger label, use the [EspControl trigger card blueprint](/blueprints/panel-trigger.yaml). Download the YAML into `blueprints/automation/espcontrol/` in the Home Assistant configuration folder, then reload automations. Create an automation from the blueprint, choose the **ESPHome** panel, enter the exact card label and add the actions to run. A label must be unique on that panel for the automation to distinguish individual cards.
+
 ### Verifying Events Are Firing
 
 If you want to confirm that events are being sent, go to **Developer Tools > Events** in Home Assistant, type `esphome.push_button_pressed` in the "Listen to events" field, and click **Start listening**. Press the trigger card on your panel. Home-screen triggers include the label and slot number; subpage triggers include the label.
