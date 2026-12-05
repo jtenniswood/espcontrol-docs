@@ -59,4 +59,6 @@ The panel must be allowed to perform Home Assistant actions so it can report rec
 | `superseded` | Another message replaced it. |
 | `timed_out` | Home Assistant stopped waiting for a final event. |
 
-Tracked reminders expire and aren't replayed after a restart. Use them for household reminders such as laundry or low supplies.
+For a reminder that should survive a restart, turn on **Keep until dismissed or expired** in the action. Home Assistant keeps up to six retained reminders per panel and presents one at a time. Sending the same key updates the saved reminder. On reconnect, Home Assistant retries pending reminders with their original expiry. Acknowledged and expired reminders are removed. One-off reminders aren't replayed.
+
+Retained reminders are saved in Home Assistant's private configuration storage. Removing the EspControl panel integration entry deletes its queue. Use reminders for household tasks such as laundry or low supplies.
