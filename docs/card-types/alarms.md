@@ -24,7 +24,7 @@ Use Alarm cards for house alarms, zone alarms, and Home Assistant alarm integrat
 4. For **All Controls**, choose the visible actions for this panel.
 5. For **All Controls**, choose whether the card label shows the alarm name or the current alarm status.
 6. For **All Controls**, choose whether the icon is static or follows the current alarm status.
-7. Choose whether a PIN is required for arming, disarming, or both.
+7. Set the PIN requirements in your Home Assistant alarm integration.
 
 ## All Controls
 
@@ -60,6 +60,8 @@ EspControl follows the PIN requirements reported by your alarm entity in Home As
 For example, if Alarmo requires a code only for disarming, the panel sends an arm command immediately and opens the keypad when you choose **Disarm**.
 
 If Home Assistant has not reported whether an action needs a PIN, EspControl prompts for one. Older card PIN toggles no longer affect this decision.
+
+After you submit a PIN, the keypad stays open until Home Assistant reports the requested alarm state change. If the alarm does not respond, the panel clears the entry and lets you try again on the same keypad.
 
 **Scramble PIN keypad** is available in **Modal Settings** for All Controls cards and in the settings for one-tap cards. It shuffles the digits each time the keypad opens.
 
