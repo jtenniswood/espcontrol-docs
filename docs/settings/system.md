@@ -99,7 +99,7 @@ With the EspControl companion integration installed, Home Assistant can save eac
 
 The settings dialog shows this panel's folder under `espcontrol_backups/` in the Home Assistant configuration directory. On Home Assistant OS, find it under `/config/espcontrol_backups/` using your usual configuration file access. Each panel keeps its seven most recent successful daily files, named `YYYY-MM-DD.json`. To recover a layout, copy the dated file to your computer and select it under **System > Backup > Import** on the panel. Keep these files private because card settings can contain passwords.
 
-To stop scheduled backups, turn the option off for that panel. Existing files remain available. If today's file is missing, check **Settings > System > Logs** for the panel's backup error. HTTP 401 means its web credentials need attention.
+To stop scheduled backups, turn the option off for that panel. Existing files remain available. If today's file is missing, check **Settings > System > Logs** for the panel's backup error. HTTP 401 means its web credentials need attention. If Home Assistant reports an invalid native layout document, the export did not pass the saved-layout checks. The previous backup stays available. Check the panel's firmware and try **Back up panel now** again.
 
 ### Back up a panel now and check recent backups
 
