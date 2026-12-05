@@ -112,7 +112,6 @@ The same clock bar layout applies across pages and is included in configuration 
 Tap a **Settings** element on the physical panel to see the IP address, Wi-Fi quality on Wi-Fi builds, firmware build, and device name. Tap **Back** to return to your previous page. If you remove all **Settings** elements, add one back from the web editor to restore this shortcut.
 
 If a PIN is saved, Settings also offers **Screen Lock**. Tap it to lock the current view, then touch the screen and enter the PIN to unlock. [PIN protection](/settings/sleep#pin-protection-after-wake)
-When a subpage or card popup is open, its title temporarily replaces the temperature reading.
 
 ## Image Library
 
