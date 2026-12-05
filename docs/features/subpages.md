@@ -97,6 +97,14 @@ data:
 
 If the native action is missing, check that the device and action appear under ESPHome. Use the companion action above if your automation needs the panel's result.
 
+## Track the Current Page in Home Assistant
+
+Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use the EspControl companion integration, the same sensor is also available on its EspControl device. Use either copy in an automation or dashboard.
+
+The sensor reports `Home` or the full folder path, such as `Home / Heating / Upstairs`. It updates within about a second when someone taps a folder or an automation opens a page. It keeps the last dashboard page while the panel is locked, asleep, or showing a temporary screen.
+
+For example, open the **Entrance** folder after a doorbell press, then wait for **Current page** to become `Home / Entrance` before running the next action. Compare full paths for folders in different branches. Same-named folders on the same page include their slot numbers.
+
 ## Show State
 
 Turn on **Show State** if you want the Subpage card on the home screen to show state.
