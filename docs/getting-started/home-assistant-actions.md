@@ -35,6 +35,17 @@ Your display will prompt you to do this during first-time setup. Follow the step
 You only need to do this once per device. The setting persists across firmware updates and device restarts.
 :::
 
+## Search for Home Assistant entities
+
+The optional [EspControl companion integration](https://github.com/jtenniswood/espcontrol-integration) adds automatic panel discovery and lets the panel configurator search for Home Assistant entities. It requires Home Assistant 2026.8 or newer and panel firmware with native entity search support.
+
+1. Keep the panel connected through ESPHome in Home Assistant and enable actions using the steps above.
+2. Add `jtenniswood/espcontrol-integration` to HACS as a custom **Integration** repository. Install **EspControl Integration** and restart Home Assistant.
+3. In **Settings → Devices & services**, confirm the discovered EspControl display. Open **Visit** on its device page to launch the panel configurator.
+4. Start typing an entity name when setting up a card or adding a clock bar sensor or weather item. Select the matching entity from the suggestions.
+
+The configurator uses the panel's existing Home Assistant connection, so you do not need to paste a Home Assistant token. You can still enter an entity ID manually. If search fails, check that the companion integration is loaded, the panel is connected to ESPHome, and Home Assistant actions are enabled for that panel.
+
 ## What If I Skip This?
 
 You won't be able to control any devices, it will be in a read-only state, and entities such as lights, switches, fans, scenes, scripts, helpers, covers, locks, media players, and climate devices won't do anything when tapped. Weather cards set to **Today's Forecast**, **Tomorrow's Forecast**, or **Daily Forecast** also won't be able to fetch the daily forecast.
