@@ -87,3 +87,14 @@ Confirm the firmware matches the exact panel revision and use a known-good power
 - For startup, WiFi, loading screen, or Home Assistant connection problems, include a USB log from the [Collect USB Logs](/reference/collect-usb-logs) guide.
 
 Next: [Setup](/features/setup)
+
+## Test entity search from Home Assistant
+
+On a panel and companion integration that support entity search, open **Developer Tools > Actions** in Home Assistant. Run **EspControl: Test entity search** and select the panel. Home Assistant asks the selected panel to run a short search and checks that the same Home Assistant instance received it and the panel reports a valid response.
+
+- **Verified** means the complete round trip worked.
+- **Sign-in required** means the panel asked for its web credentials. Enter them in the panel's EspControl settings before retrying. Daily backups can stay off.
+- **Different instance** means the selected panel returned a response, but this Home Assistant instance did not receive the test search. Check which instance is connected to the panel through ESPHome.
+- For timeout or search errors, check the panel connection and [allow it to perform Home Assistant actions](/getting-started/home-assistant-actions). If the search endpoint is missing, also check the panel address and firmware version.
+
+The test uses a unique query and returns only the result and the time of the check.
