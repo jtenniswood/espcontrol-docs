@@ -17,12 +17,12 @@ Use the **Calendar** card to see plans from Home Assistant on your EspControl pa
 ## Set up a Calendar card
 
 1. In Home Assistant, make sure you have a calendar entity such as `calendar.family`. Enable **Allow the device to perform Home Assistant actions** for your panel so it can request events. [Enable Home Assistant actions](/getting-started/home-assistant-actions)
-2. Open the panel’s web editor, go to **Layout**, select an empty slot and choose **Calendar** in the card picker.
+2. Open the panel’s web editor, go to **Layout**, select an empty slot on Home or a subpage and choose **Calendar** in the card picker.
 3. Choose the **Type** and select a Home Assistant calendar. The full-screen **Calendar** type appears on firmware that supports it.
 4. For the full-screen type, use **+** to add more calendars. You can combine up to eight sources. Open **Calendar settings** to choose the **Starting view**, the first day of the week and the maximum number of days shown in Multi Day.
 5. Select **Save**, then check the card on the panel. The web editor uses sample data.
 
-For a full-screen Calendar card at least two columns wide, turn on **Show next event on wide cards** under **Card Settings** to put an upcoming event on the dashboard card.
+For a full-screen Calendar card at least two columns wide, turn on **Show next event on wide cards** under **Card Settings** to show the next event for today or tomorrow while the dashboard page is visible. The preview is off by default. The **Automatic** starting view opens Multi Day on roomy landscape displays and Day on compact panels.
 
 ## Choose colours for your calendars
 
@@ -36,7 +36,7 @@ Tap the Calendar card to open it. The view icon cycles through **Day**, **Multi 
 - **Multi Day** puts events on an hourly grid. All-day events stay above the timeline as you scroll. Overlapping timed events appear side by side as space allows. Tap a date heading to open its Day agenda.
 - **Month** highlights today’s tile. Wider panels show event titles, and compact panels use counts or dots. Tap a date to open its Day agenda.
 
-Tap an event to see its dates, times and source calendar. Location and notes can appear when Home Assistant provides a matching event. Use the back chevron to return. On a busy day, **More** opens additional event pages when available.
+Tap an event to see its dates, times and source calendar. Location and notes can appear when Home Assistant provides a matching event. A question mark marks an event that the source reports as tentative. Assigned profiles can also appear in the event details. Use the back chevron to return. On a busy day, **More** opens additional event pages when available.
 
 ## Use Agenda, Now and Next on the dashboard
 
@@ -54,7 +54,7 @@ espcontrol_calendar:
     - calendar.family
 ```
 
-In the panel’s editor, turn on **Allow editing on this panel** beneath each authorised Local Calendar and save. Tap **+ Event** in the full-screen calendar, or open an existing event to use **Edit** or **Delete**. Enter calendar dates as `YYYY-MM-DD` and timed events in 24-hour format, such as `14:30`. For an all-day event, select the last day you want included as the end date. Editing or deleting a repeated event applies to the selected occurrence.
+In the panel’s editor, turn on **Allow editing on this panel** beneath each authorised Local Calendar and save. Tap **+ Event** in the full-screen calendar, or open an existing event to use **Edit** or **Delete**. Enter calendar dates as `YYYY-MM-DD` and timed events in 24-hour format, such as `14:30`. For an all-day event, select the last day you want included as the end date. Editing or deleting a repeated event applies to the selected occurrence. Use **Profiles** to change the event’s assignment when the installed integration supports it. If the panel shows **Check calendar to confirm** after saving, check Home Assistant before trying again.
 
 ## If events are missing
 
