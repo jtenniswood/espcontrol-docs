@@ -394,6 +394,7 @@ export default defineConfig({
           { text: 'Display', link: '/settings/display' },
           { text: 'Sleep & Schedule', link: '/settings/sleep' },
           { text: 'System settings', link: '/settings/system' },
+          { text: 'Enable Image Storage', link: '/features/image-storage' },
           { text: 'Diagnostics', link: '/settings/diagnostics' },
           { text: 'Built-in Relays', link: '/features/relays' },
           { text: 'Immich Photos', link: '/immich/' },
