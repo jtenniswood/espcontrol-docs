@@ -42,3 +42,9 @@ You won't be able to control any devices, it will be in a read-only state, and e
 ## Device Not Showing Up?
 
 If you don't see your EspControl device in the ESPHome integration, it may not have been added to Home Assistant yet. Head back to the [Install](/getting-started/install#add-to-home-assistant) guide to add it first.
+
+### Find more entities or narrow results by room
+
+On firmware that supports paged search, start typing a name or entity ID in the panel configurator. Choose a suggestion as soon as it appears, or select **More results** to see additional matches. When the matches include Home Assistant areas, use **All rooms** to narrow the search to one of those areas. Switch back to **All rooms** to include entities without an assigned area.
+
+You can still enter an entity ID manually, including when Home Assistant is offline.
