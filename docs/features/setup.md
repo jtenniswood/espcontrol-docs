@@ -39,6 +39,8 @@ Use the [card guide](/card-types/) to choose other controls, or [Subpages](/feat
 
 Select an existing card and choose **Edit** to change its entity, label, icon, or available controls. Find entity IDs under **Settings > Devices & services** in Home Assistant; some cards use a specific field such as **Sensor Entity** or **Weather Entity**. A blank label uses the Home Assistant friendly name where available.
 
+The entity picker labels verified duplicates as **EspControl mirror of** followed by the original ESPHome entity ID. Both entries are selectable. Selecting a result uses that entry's exact Home Assistant entity ID.
+
 To choose another type for a new card, close its settings and start again from the empty slot. Local cards such as Clock, Screen Lock, and Internal Switches do not need a Home Assistant entity; check the [card guide](/card-types/) for requirements.
 
 <span id="moving-cards"></span>
