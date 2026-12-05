@@ -71,9 +71,9 @@ return a result.
 
 ## Show State
 
-Turn on **Show State** if you want the Subpage card on the home screen to show state.
+With the **Sensor** preset, choose a **Sensor Entity** to show its live value on the tile. Use **Numeric** for readings such as power and set **Unit** and **Unit Precision** as needed. Choose **Text** for values such as `on` or `off`. Tap the tile to open the subpage. Existing Sensor subpages keep their configured entity after updating.
 
-Subpage cards can show state in three ways:
+With the **Generic** type, turn on **Show State** and choose how the tile displays state.
 
 - **Icon** uses the card's **Icon** as the off icon and shows an **On Icon** when active. Enter a **State Entity** to track a specific Home Assistant entity, or leave it blank to keep the existing automatic behavior where the Subpage card lights up if any active-capable card inside it is on, open, playing, unlocked, or otherwise active.
 - **Numeric** shows a Home Assistant sensor value in the large number style used by Sensor cards. Choose a **Sensor Entity**, **Unit**, and **Unit Precision**.
