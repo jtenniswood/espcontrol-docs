@@ -101,6 +101,14 @@ The settings dialog shows this panel's folder under `espcontrol_backups/` in the
 
 To stop scheduled backups, turn the option off for that panel. Existing files remain available. If today's file is missing, check **Settings > System > Logs** for the panel's backup error. HTTP 401 means its web credentials need attention.
 
+### Back up a panel now and check recent backups
+
+Open **Developer Tools > Actions** in Home Assistant and choose **EspControl: Back up panel now**. Select a panel and run the action. This works with daily backups turned off. A successful run replaces today's dated copy and reports the filename, format version and SHA-256 checksum. An unsuccessful run leaves the previous file available.
+
+The **Last panel backup** timestamp appears under **Diagnostics** on the EspControl device page. You can use it to build a dashboard or alert when a backup is old. Run **EspControl: List panels** to compare firmware versions, connection status and backup times across your panels. Firmware details are shown when the linked ESPHome device reports them.
+
+These files are part of the Home Assistant configuration directory. A [Home Assistant backup that includes settings](https://www.home-assistant.io/common-tasks/general/backups/) also includes the panel copies saved there. To apply one to a panel, use **Import** below.
+
 ### Automatic Backups
 
 Firmware with the backup API supports `GET /api/v1/backup`. Download a JSON backup without opening the setup page:
