@@ -46,6 +46,16 @@ The optional [EspControl companion integration](https://github.com/jtenniswood/e
 
 The configurator uses the panel's existing Home Assistant connection, so you do not need to paste a Home Assistant token. You can still enter an entity ID manually. If search fails, check that the companion integration is loaded, the panel is connected to ESPHome, and Home Assistant actions are enabled for that panel.
 
+## Use a display as a notification target
+
+Install or update the EspControl companion integration through HACS, then confirm the display under **Settings → Devices & services**. Keep the display connected through ESPHome. When the firmware supports notifications, EspControl adds a target automatically without YAML setup. See the [companion integration setup](#search-for-home-assistant-entities) for the HACS steps.
+
+1. In a Home Assistant automation, add **Send a notification message** (`notify.send_message`).
+2. Select your display as the target. It appears under its EspControl device name, for example **Kitchen Panel**.
+3. Enter a message and, optionally, a title. Run the action to see the notification on your display.
+
+The display uses its saved duration under **Screen > Display > Notifications**. For images or a one-off duration, use the display’s ESPHome notification actions.
+
 ## What If I Skip This?
 
 You won't be able to control any devices, it will be in a read-only state, and entities such as lights, switches, fans, scenes, scripts, helpers, covers, locks, media players, and climate devices won't do anything when tapped. Weather cards set to **Today's Forecast**, **Tomorrow's Forecast**, or **Daily Forecast** also won't be able to fetch the daily forecast.
