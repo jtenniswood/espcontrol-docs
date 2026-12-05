@@ -45,6 +45,8 @@ If you don't see your EspControl device in the ESPHome integration, it may not h
 
 ### Find more entities or narrow results by room
 
-On firmware that supports paged search, start typing a name or entity ID in the panel configurator. Choose a suggestion as soon as it appears, or select **More results** to see additional matches. When the matches include Home Assistant areas, use **All rooms** to narrow the search to one of those areas. Switch back to **All rooms** to include entities without an assigned area.
+On a panel with room-aware search, assign the panel's ESPHome device to an area in Home Assistant. The entity picker starts in **This room** and shows that area's name. You can choose **All rooms** to include other areas and entities without an area. If the ESPHome device has no area, the picker uses the EspControl device's area if one is assigned. The picker starts in **All rooms** when it cannot determine a room.
+
+Choose a suggestion as soon as it appears, or select **More results** to see additional matches. When two entities share a name, check their device, area or entity ID before selecting one. Entering an exact entity ID manually is also available. Older firmware or companion versions start in the all-rooms view.
 
 You can still enter an entity ID manually, including when Home Assistant is offline.
