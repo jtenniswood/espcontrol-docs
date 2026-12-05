@@ -87,3 +87,15 @@ Confirm the firmware matches the exact panel revision and use a known-good power
 - For startup, WiFi, loading screen, or Home Assistant connection problems, include a USB log from the [Collect USB Logs](/reference/collect-usb-logs) guide.
 
 Next: [Setup](/features/setup)
+
+## Check Home Assistant entity IDs saved on a panel
+
+With a compatible EspControl firmware and companion integration, open **Developer Tools > Actions** in Home Assistant. Run **EspControl: Check panel bindings** and select your panel. If the panel's web configurator requires sign-in, enter its web credentials in the panel's EspControl settings. You can leave daily backups off.
+
+The response lists affected cards with their entity ID, saved label when available, page and slot. It also checks Home Assistant items in the editable clock bar.
+
+- **Missing** means Home Assistant cannot find the saved ID. If Home Assistant saw the entity get renamed during this session, the response can suggest its current ID.
+- **Disabled** means the entity is registered but has been disabled.
+- **Unavailable** means Home Assistant knows the entity but has no usable state for it. Check the source device before changing the card.
+
+Use **Visit** to open the panel configurator and edit the affected card or clock-bar item. Checking bindings leaves the panel layout unchanged.
