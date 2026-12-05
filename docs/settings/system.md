@@ -89,6 +89,18 @@ Choose **Export** and keep the downloaded file somewhere safe. Export waits for 
 
 Backups do not include Wi-Fi login details, the Home Assistant encryption key, or the touchscreen PIN. They can contain passwords from Wifi Sharing cards and private card settings, so keep the file private.
 
+### Daily backups in Home Assistant
+
+With the EspControl companion integration installed, Home Assistant can save each panel's configuration once per local calendar day. The panel needs firmware with the backup API and must be reachable from Home Assistant.
+
+1. In Home Assistant, open **Settings > Devices & services > EspControl** and choose **Configure** for the panel.
+2. Turn on **Save a daily panel backup**. If the panel's web configurator requires sign-in, enter its web username and password.
+3. Save the settings. Home Assistant attempts the first backup immediately and checks hourly. If the panel is offline or busy, it retries while Home Assistant is running. After a restart it catches up for the current day.
+
+The settings dialog shows this panel's folder under `espcontrol_backups/` in the Home Assistant configuration directory. On Home Assistant OS, find it under `/config/espcontrol_backups/` using your usual configuration file access. Each panel keeps its seven most recent successful daily files, named `YYYY-MM-DD.json`. To recover a layout, copy the dated file to your computer and select it under **System > Backup > Import** on the panel. Keep these files private because card settings can contain passwords.
+
+To stop scheduled backups, turn the option off for that panel. Existing files remain available. If today's file is missing, check **Settings > System > Logs** for the panel's backup error. HTTP 401 means its web credentials need attention.
+
 ### Automatic Backups
 
 Firmware with the backup API supports `GET /api/v1/backup`. Download a JSON backup without opening the setup page:
