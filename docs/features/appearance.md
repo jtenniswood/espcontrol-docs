@@ -86,9 +86,8 @@ The idle timer runs independently from the [screensaver](/settings/sleep#screens
 ## Clock Bar
 
 The clock bar is the status strip at the top of the panel. Turn it on under **Screen > Appearance > Clock Bar > Show Clock Bar**, then open **Layout** to arrange its elements.
-Clock-bar text, titles and status icons have a dark offset shadow so they stay readable over a wallpaper on the panel and in the browser preview.
 
-The top bar has fixed positions: temperature on the left, time in the middle, and connectivity on the right.
+Clock-bar text, titles and status icons have a dark offset shadow so they stay readable over a wallpaper on the panel and in the browser preview.
 
 On firmware with the fixed clock bar, temperature, time and connectivity stay in their default positions. Select those items in the preview to edit or show and hide them.
 
