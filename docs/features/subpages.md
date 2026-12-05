@@ -29,7 +29,19 @@ To customise the **Back** card, select it in the web preview and click **Edit**.
 
 You can also right-click an empty space on the home screen and choose **Create Subpage**.
 
-Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhook, Trigger, Sensor, Local Sensor, Doors & Windows, Presence, Slider, Fans, Vacuum, Lawn Mower, Cover, Garage Door, Lock, Alarm, Date & Time, Clock, World Clock, Weather, Camera, Media, Climate, Internal Switches, and Screen Lock cards. Subpages cannot contain another Subpage card.
+Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhook, Trigger, Sensor, Local Sensor, Doors & Windows, Presence, Slider, Fans, Vacuum, Lawn Mower, Cover, Garage Door, Lock, Alarm, Date & Time, Clock, World Clock, Weather, Camera, Media, Climate, Internal Switches, and Screen Lock cards.
+
+## Add a Second-Level Subpage
+
+On firmware that supports saving nested subpages, you can group controls one level deeper. For example, **Home → Lighting → Upstairs** keeps the upstairs lights together.
+
+1. In the web editor, open the **Lighting** card settings and choose **Edit Subpage**.
+2. Select an empty slot, choose **Subpage** as the card type, set the **Label** to **Upstairs**, and click **Save**.
+3. Open the **Upstairs** card settings, choose **Edit Subpage**, and add the light controls.
+
+On the panel or in the editor preview, **Back** takes you from **Upstairs** to **Lighting**. Press **Back** again to reach Home. The second level is the deepest place you can add controls.
+
+Firmware v2.17.0 and v2.17.1 can open and back up an existing second-level subpage. Creating or changing one requires firmware that offers **Subpage** in the card type list while you are editing a first-level subpage. Existing dashboards work after the upgrade without a manual migration. See [backup compatibility](/settings/system#compatibility-notes) when moving a nested layout to another panel.
 
 ## Automate Panel Navigation and Controls
 
