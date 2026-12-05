@@ -25,7 +25,8 @@ Before starting, confirm the `camera` or `image` entity shows an image in Home A
 2. Enter a **Camera Entity**, for example `camera.front_door`.
 3. Enter an optional **Name** below Camera Entity. It appears in the clock bar when the larger view is open. Turn on **Show Label** in Card Settings to show the same name on the card. If Name is blank, EspControl uses the entity name from Home Assistant.
 4. Optionally turn on **Show Icon** and choose an icon. The default icon is **Camera**.
-5. Under **Image Settings**, choose **Image fit**:
+5. Under **Card Settings**, choose **Supporting Information → Last loaded** to show how long ago the panel loaded the picture. For an `image.*` entity, **Image age** uses Home Assistant’s image timestamp for the picture currently shown, when available. Choose **Off** to hide the line.
+6. Under **Image Settings**, choose **Image fit**:
    - **Crop to fit** fills the card and expanded view and may crop the edges.
    - **Show full image** keeps the whole image visible and may leave empty space around it.
 
