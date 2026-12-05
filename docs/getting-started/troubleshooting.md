@@ -92,7 +92,7 @@ Next: [Setup](/features/setup)
 
 With a compatible EspControl firmware and companion integration, open **Developer Tools > Actions** in Home Assistant. Run **EspControl: Check panel bindings** and select your panel. If the panel's web configurator requires sign-in, enter its web credentials in the panel's EspControl settings. You can leave daily backups off.
 
-The response lists affected cards with their entity ID, saved label when available, page and slot. It also checks Home Assistant items in the editable clock bar.
+The response lists each affected entity ID and where it appears on the panel. On current firmware, the path shows the saved folder and card names, such as **Home → Kitchen → Temperature**. Unnamed cards and folders use their slot numbers. The report also checks Home Assistant items in the editable clock bar. Older supported firmware lists page and slot numbers.
 
 - **Missing** means Home Assistant cannot find the saved ID. If Home Assistant saw the entity get renamed during this session, the response can suggest its current ID.
 - **Disabled** means the entity is registered but has been disabled.
