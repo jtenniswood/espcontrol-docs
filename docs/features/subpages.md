@@ -71,6 +71,16 @@ return a result.
 
 ## Show State
 
+Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
+
+| Type | What the tile shows |
+| --- | --- |
+| Alarm | The alarm panel state, such as **Disarmed**, **Armed Away**, or **Triggered**. |
+| Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. |
+| Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
+| Weather | The current condition and its weather icon. |
+| Camera/Image | A picture from the selected camera or image entity. A binary state entity can still serve as a motion indicator. |
+
 With the **Sensor** preset, choose a **Sensor Entity** to show its live value on the tile. Use **Numeric** for readings such as power and set **Unit** and **Unit Precision** as needed. Choose **Text** for values such as `on` or `off`. Tap the tile to open the subpage. Existing Sensor subpages keep their configured entity after updating.
 
 With the **Generic** type, turn on **Show State** and choose how the tile displays state.
