@@ -48,7 +48,7 @@ The configurator uses the panel's existing Home Assistant connection, so you do 
 
 ## What If I Skip This?
 
-You won't be able to control any devices, it will be in a read-only state, and entities such as lights, switches, fans, scenes, scripts, helpers, covers, locks, media players, and climate devices won't do anything when tapped. Weather cards set to **Today's Forecast**, **Tomorrow's Forecast**, or **Daily Forecast** also won't be able to fetch the daily forecast.
+You won't be able to control any devices, it will be in a read-only state, and entities such as lights, switches, fans, scenes, scripts, helpers, covers, locks, media players, and climate devices won't do anything when tapped. Weather forecast and Calendar cards also need actions to fetch their data. [Set up a Calendar card](/card-types/calendar-events#set-up-a-calendar-card)
 
 ## Device Not Showing Up?
 
