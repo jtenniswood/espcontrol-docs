@@ -19,14 +19,23 @@ Use the **Calendar** card to see plans from Home Assistant on your EspControl pa
 1. In Home Assistant, make sure you have a calendar entity such as `calendar.family`. Enable **Allow the device to perform Home Assistant actions** for your panel so it can request events. [Enable Home Assistant actions](/getting-started/home-assistant-actions)
 2. Open the panel’s web editor, go to **Layout**, select an empty slot on Home or a subpage and choose **Calendar** in the card picker.
 3. Choose the **Type** and select a Home Assistant calendar. The full-screen **Calendar** type appears on firmware that supports it.
-4. For the full-screen type, use **+** to add more calendars. You can combine up to eight sources. Open **Calendar settings** to choose the **Starting view**, the first day of the week and the maximum number of days shown in Multi Day.
+4. For the full-screen type, open **Calendar settings** to choose the **Starting view**, **Week starts on** and **Maximum days in Multi Day**. **Automatic** opens Multi Day on roomy landscape displays and Day on compact panels.
 5. Select **Save**, then check the card on the panel. The web editor uses sample data.
 
-For a full-screen Calendar card at least two columns wide, turn on **Show next event on wide cards** under **Card Settings** to show the next event for today or tomorrow while the dashboard page is visible. The preview is off by default. The **Automatic** starting view opens Multi Day on roomy landscape displays and Day on compact panels.
+To see the next event without opening the calendar, make the card at least two columns wide. Under **Card Settings**, turn on **Show next event on wide cards**. This preview looks at today and tomorrow. It is off by default.
 
-## Choose colours for your calendars
+## Combine calendars and choose colours
 
-In the full-screen Calendar card’s editor, use the colour picker below each calendar. Day and Multi Day use the source colour on event cards. Month uses it for visible event titles where space allows. The active state colour still highlights events in progress and today’s tile. Select **Default** beneath any source to clear its colour.
+Choose **Calendar** as the card type to combine up to eight calendars. **Agenda**, **Now** and **Next** each use one calendar.
+
+1. Choose your first calendar, such as `calendar.family`.
+2. Select **+** and choose a different entity, such as `calendar.school`. Repeat for each additional calendar.
+3. Use the colour picker below each calendar to give it a distinct colour. Select **Default** to clear a colour.
+4. Select **Save** and open the calendar on the panel. Tap an event to check which calendar it came from.
+
+In **Day** and **Multi Day**, a coloured strip identifies the calendar even when the card's **On** or **Off** colour fills the event. In **Month**, the calendar colour appears on event titles where space allows. The **On** colour highlights events in progress and today's tile.
+
+To stop showing an additional calendar, select **Remove** beside it and save. This leaves the calendar and its events in Home Assistant.
 
 ## Browse the full-screen calendar
 
@@ -58,6 +67,7 @@ In the panel’s editor, turn on **Allow editing on this panel** beneath each au
 
 ## If events are missing
 
-- Confirm the calendar is still listed in the card editor after saving, and check that the event falls within the dates shown on the panel.
+- If only one calendar appears, reopen the card editor and check that the **Type** is **Calendar** and that each calendar has a different entity ID. Selecting the same entity twice only adds it once.
+- Find the event in Home Assistant and open the same date in **Day** on the panel. This shows overlapping events in separate rows, including events that would not fit on a Month tile.
 - If the panel shows **Calendar unavailable** or reports a timeout, verify that the calendar entity is available in Home Assistant and the panel can perform actions. Then hold the view icon to refresh. [Enable Home Assistant actions](/getting-started/home-assistant-actions)
 - While Home Assistant is offline, the full-screen calendar can show the last range it loaded and when it refreshed.
