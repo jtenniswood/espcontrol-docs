@@ -42,13 +42,17 @@ The card centres on the Home Assistant home zone and plots up to 15 aircraft, ne
 
 #### Add a Map Background
 
-Set **Radar Range** to **25 km** and choose an image or camera under **Home Assistant map**. Use a square, north-up image covering 50 × 50 km around the Home Assistant home zone. EspControl loads the image through Home Assistant and draws the live aircraft above it.
+Set **Radar Range** to **25 km**, turn on **Use OpenStreetMap** and save the card. The display downloads the tiles it needs, dims the map and draws the aircraft and tracks over it. You don't need a map integration, a map image or any YAML changes.
 
-You can also choose a file under **Map background**. Use a square, north-up PNG, JPEG, or WebP with a light background. Centre it on your Home Assistant home zone and crop it to 50 km across and 50 km high. The card saves a small dimmed copy of the image and draws the range rings and flight tracks above it.
+The map covers a 50 × 50 km square centred on your Home Assistant home zone, with north at the top. It fills the card, cropping the edges on wide or tall layouts. The map only appears at the 25 km range.
 
-The card fills the available space with the map, cropping the edges on wide or tall layouts. Turn on **OpenStreetMap attribution** when using an OpenStreetMap image so its credit stays visible after cropping.
+The first download needs internet access and can take a little time. The display caches the tiles across restarts and checks for updates when they expire. Flight updates don't download the map again. OpenStreetMap receives your public IP address and the tile requests for your area. Flight details stay out of these requests. The card includes the [OpenStreetMap contributors credit](https://www.openstreetmap.org/copyright) automatically.
 
-The card shows the image at 25 km. You can change the range and return to 25 km later to see the same map, or use **Remove map** in the card settings to clear it.
+#### Use Your Own Map
+
+Turn off **Use OpenStreetMap** to choose an image or camera under **Home Assistant map**, or upload a PNG, JPEG or WebP under **Map background**. Use a square, north-up image covering 50 × 50 km around your home zone. For uploads, choose a light background as the display saves a dimmed copy.
+
+Turn on **OpenStreetMap attribution** if your own image uses OpenStreetMap so the credit stays visible after cropping. Choose **Remove map** to clear an uploaded image.
 
 The radar looks best on a card that is 2×2 or larger. On a 3×3 screen it can also fill the whole screen: choose **Extra Large (3x3)** from the card's size menu.
 
