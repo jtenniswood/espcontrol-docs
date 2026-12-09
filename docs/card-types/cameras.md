@@ -51,7 +51,9 @@ Returning to a cached card or subpage reloads its animation data when a slot is
 available, even if Home Assistant has not changed the image. The cached picture
 stays visible while loading; additional GIF cards remain still.
 GIF files can be up to 8 MiB on ESP32-P4 panels,
-subject to available memory; the 4-inch S3 keeps its 2 MiB download limit. GIFs
+subject to available memory. The 4-inch S3 supports full GIF playback up to
+2 MiB. If Home Assistant reports a larger file, the panel can show a still
+preview when the first frame fits in the download buffer. GIFs
 must have at most 409,600 source pixels (for example, 640 × 640), with neither
 side exceeding 1,024 pixels, and have no more than 512 frames per playthrough.
 Frame delays are honoured with a minimum of 100 ms;
