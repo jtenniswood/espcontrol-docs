@@ -69,6 +69,20 @@ These are actions, not entities. If a newly installed action is missing from
 integration. The panel logs rejected requests; Home Assistant actions do not
 return a result.
 
+### Choose the panel in the automation editor
+
+With a version of the EspControl companion integration that includes panel actions, add **EspControl: Open subpage**, **EspControl: Open entity control** or **EspControl: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+
+For a doorbell automation, choose your doorbell as the trigger. Add **Open subpage**, select the kitchen panel and enter the label of its **Entrance** card. If you use the native action instead, this is the equivalent automation action:
+
+```yaml
+action: esphome.kitchen_panel_open_subpage
+data:
+  label: Entrance
+```
+
+If it is missing, check that the device and action appear under ESPHome. The automation can confirm that Home Assistant passed the request to ESPHome. Check the panel if its lock or alarm stopped the page from opening.
+
 ## Show State
 
 Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
