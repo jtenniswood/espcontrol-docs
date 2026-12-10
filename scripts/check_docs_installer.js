@@ -184,7 +184,7 @@ async function checkBrowser() {
       Object.defineProperty(navigator, 'serial', { value: { requestPort: async () => undefined } });
     });
     await page.goto(`${base}/getting-started/install`);
-    await page.waitForFunction(() => document.querySelector('.esp-install-selector'));
+    await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('esp-web-install-button').count(), 0);
     assert.equal(manifests.length, 0, 'No panel firmware should be chosen on page load');
     const ten = page.locator('#guition-esp32-p4-jc8012p4a1-version');
@@ -207,6 +207,22 @@ async function checkBrowser() {
     await page.locator('#guition-esp32-p4-jc1060p470-version').selectOption('guition-esp32-p4-jc1060p470-v3');
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc1060p470-v3/manifest.json');
+    // Leave a check pending while switching panels. Only the new choice may enable installation.
+    const slowManifest = '**/guition-esp32-p4-jc1060p470-v2/manifest.json';
+    let pending;
+    await page.route(slowManifest, route => { pending = route; });
+    const started = page.waitForRequest(slowManifest);
+    await page.locator('#guition-esp32-p4-jc1060p470-version').selectOption('guition-esp32-p4-jc1060p470-v2');
+    await started;
+    await page.getByText('Checking the latest firmware...').waitFor();
+    const cancelled = page.waitForEvent('requestfailed', request => request.url().endsWith('/guition-esp32-p4-jc1060p470-v2/manifest.json'));
+    await page.locator('.device-choice').filter({ hasText: '4 inch S3' }).click();
+    await install.waitFor();
+    assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-s3-4848s040/manifest.json');
+    await cancelled;
+    await pending.abort();
+    await page.unroute(slowManifest);
+
     for (const [pagePath, manifest] of [
       ['screens/jc1060p470-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc1060p470-v3/manifest.json'],
       ['screens/jc4880p443-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc4880p443-v3/manifest.json'],
@@ -236,6 +252,22 @@ async function checkBrowser() {
     manifestStatus = 200;
     await page.getByRole('button', { name: 'Try again' }).click();
     await install.waitFor();
+
+    const original = '/images/weather-device-mockup.webp';
+    const originalBytes = fs.statSync(path.join(dist, original)).size;
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${base}/card-types/weather`);
+      const weather = page.locator(`img[src="${original}"]`);
+      await weather.evaluate(image => image.decode());
+      const chosen = new URL(await weather.evaluate(image => image.currentSrc));
+      const bytes = fs.statSync(path.join(dist, chosen.pathname)).size;
+      assert(bytes < originalBytes, 'Use a smaller image on the weather guide');
+      const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name));
+      assert(!resources.includes(base + original), 'Avoid downloading the original alongside a resized image');
+      assert(!resources.some(url => /EspInstall(Button|Selector)\./.test(url)), 'Guides should not load installer controls');
+      console.log(`Weather image at ${width}px: ${bytes} bytes (original ${originalBytes}).`);
+    }
 
     await page.goto(`${base}/`);
     await page.locator('.github-stars__count').getByText('321', { exact: true }).waitFor();

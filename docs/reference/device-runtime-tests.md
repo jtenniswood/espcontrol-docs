@@ -16,6 +16,20 @@ Use the pinned Python environment from [Contributing](./contributing#preparing-a
 ESPHome provides the `aioesphomeapi` dependency. Python 3.12 or newer is recommended.
 Run commands from the repository root with that environment active.
 
+## Follow live device logs
+
+From your EspControl firmware checkout, replace the example address with your panel's IP or hostname:
+
+```sh
+npm run capture:device-logs -- --host 192.168.1.50
+```
+
+Reproduce the issue while the command is running, then press Ctrl+C. Logs are printed as they arrive and saved to `device.log` in a new timestamped directory under `build/device-logs/`. The transcript records UTC timestamps, the panel's firmware build, and when the native API disconnects or reconnects. Use `--duration 120` to stop after two minutes, `--level debug` to request more detail, or `--output path/to/new-directory` to choose where the transcript goes.
+
+For a protected native API, set `ESPCONTROL_API_NOISE_PSK` or `ESPCONTROL_API_PASSWORD` as appropriate. If the issue happens before Wi-Fi is available, use [USB logs](./collect-usb-logs). Review any transcript for private information before sharing.
+
+## Run a passive test
+
 Start with a passive two-minute check, replacing the example address:
 
 ```sh
@@ -70,6 +84,7 @@ Each run creates a fresh directory under `build/device-tests/` containing:
 - `report.md`: a readable result and its limitations.
 - `report.json`: identity, build, failures, counts, and memory ranges.
 - `events.jsonl`: timestamped health samples and relevant failure evidence.
+- `device.log`: the firmware log at Info level and above, with UTC timestamps that line up with the events file. Use it to see what the panel was doing around a failure.
 
 Use `--output path/to/new-directory` to select the location. Existing directories
 are refused so earlier evidence is preserved. Other device error logs are retained

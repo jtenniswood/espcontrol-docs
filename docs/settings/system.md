@@ -89,6 +89,36 @@ Choose **Export** and keep the downloaded file somewhere safe. Export waits for 
 
 Backups do not include Wi-Fi login details, the Home Assistant encryption key, or the touchscreen PIN. They can contain passwords from Wifi Sharing cards and private card settings, so keep the file private.
 
+### Daily backups in Home Assistant
+
+With the EspControl companion integration installed, Home Assistant can save each panel's configuration once per local calendar day. The panel needs firmware with the backup API and must be reachable from Home Assistant.
+
+1. In Home Assistant, open **Settings > Devices & services > EspControl** and choose **Configure** for the panel.
+2. Turn on **Save a daily panel backup**. If the panel's web configurator requires sign-in, enter its web username and password.
+3. Save the settings. Home Assistant attempts the first backup immediately and checks hourly. If the panel is offline or busy, it retries while Home Assistant is running. After a restart it catches up for the current day.
+
+The settings dialog shows this panel's folder under `espcontrol_backups/` in the Home Assistant configuration directory. On Home Assistant OS, find it under `/config/espcontrol_backups/` using your usual configuration file access. Each panel keeps its seven most recent successful daily files, named `YYYY-MM-DD.json`. To recover a layout, copy the dated file to your computer and select it under **System > Backup > Import** on the panel. Keep these files private because card settings can contain passwords.
+
+To stop scheduled backups, turn the option off for that panel. Existing files remain available. If today's file is missing, check **Settings > System > Logs** for the panel's backup error. HTTP 401 means its web credentials need attention. If Home Assistant reports an invalid native layout document, the export did not pass the saved-layout checks. The previous backup stays available. Check the panel's firmware and try **Back up panel now** again.
+
+### Back up a panel now and check recent backups
+
+Open **Developer Tools > Actions** in Home Assistant and choose **EspControl: Back up panel now**. Select a panel and run the action. This works with daily backups turned off. A successful run replaces today's dated copy and reports the filename, format version and SHA-256 checksum. An unsuccessful run leaves the previous file available.
+
+The **Last panel backup** timestamp appears under **Diagnostics** on the EspControl device page. You can use it to build a dashboard or alert when a backup is old. Run **EspControl: List panels** to compare firmware versions, connection status and backup times across your panels. Firmware details are shown when the linked ESPHome device reports them.
+
+These files are part of the Home Assistant configuration directory. A [Home Assistant backup that includes settings](https://www.home-assistant.io/common-tasks/general/backups/) also includes the panel copies saved there. To apply one to a panel, use **Import** below.
+
+### Verify a saved panel backup before restoring it
+
+In Home Assistant, run **EspControl: Verify panel backup** under **Developer Tools > Actions**. Choose the panel and leave **Backup date** blank to check its latest saved file, or choose an earlier date within the retained backups.
+
+- `verified` means the file matches the SHA-256 checksum recorded when Home Assistant saved it. The result shows the filename and configuration format versions.
+- `mismatch` means the file's contents differ from the saved checksum. Use an earlier verified copy or take a new backup if the panel is reachable.
+- `unrecorded` means there is no matching saved checksum for an older file. You can still open it in the panel's importer.
+
+Home Assistant stores the checksum records in the panel backup folder's `integrity` subfolder and includes them in a Home Assistant backup that contains its configuration directory. Copy the dated configuration JSON to the panel's **Import** control.
+
 ### Automatic Backups
 
 Firmware with the backup API supports `GET /api/v1/backup`. Download a JSON backup without opening the setup page:

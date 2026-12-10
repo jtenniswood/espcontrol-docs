@@ -1,189 +1,101 @@
 ---
 title: "Sleep & Schedule Settings"
-description: Configure EspControl media cover art, screensaver, night schedule, and PIN protection in one guide.
+description: Choose when your EspControl screen sleeps, what it shows while idle and how it wakes. Set overnight hours, media cover art and an optional wake PIN.
 ---
 
 # Sleep & Schedule
 
-Choose when the screen sleeps, what it shows, and how it wakes. Open **Screen > Sleep & Schedule** on your [device setup page](/features/setup).
-
-| Setting | What to do |
-|---|---|
-| [Cover Art Screen Saver](/settings/sleep#cover-art-screen-saver) | Show artwork from a playing media player. |
-| [Screensaver](/settings/sleep#screensaver) | Sleep after inactivity or when a presence sensor clears. |
-| [Night Schedule](/settings/sleep#night-schedule) | Set overnight behaviour using hours or a separate sensor. |
-| [Pin Protection](/settings/sleep#pin-protection-after-wake) | Require a PIN before using touchscreen controls after wake. |
-
-Start with **Screensaver > Timer** and **Then > Display Off**. Add Night Schedule if you need different overnight behaviour. A time-based Night Schedule takes priority over presence wake and media cover art; touch or Home Assistant’s **Screen: Wake** button still works.
-
-## Cover Art Screen Saver
-
-Open **Screen > Sleep & Schedule > Cover Art Screen Saver** on your [device setup page](/features/setup).
-
-### Set It Up
-
-1. Check that your `media_player` entity shows artwork in Home Assistant.
-2. Turn on **Show Cover Art** and enter **Media Player Entity**, such as `media_player.living_room`.
-3. Set **Show After** to the delay before artwork appears; the default is 10 seconds.
-4. Start playback, leave the panel untouched, and check that the artwork loads.
-
-To prepare the next track's artwork while the current track plays, set up the [one-track preload automation](/card-types/media#preload-the-next-cover-with-music-assistant).
-
-### Screensaver Settings
-
-| Setting | Use it to |
-|---|---|
-| **Keep Screen Awake During Playback** | Prevent normal screensaver sleep while playing. On by default; applies only with Show Cover Art enabled. |
-| **Show After** | Choose how long to wait after the last touch before showing artwork. |
-| **Show Track Details For** | Set the detail timeout on 4-inch square panels, including Never and Always. |
-| **Persistent Play/Pause Control** | Show or hide the playback button on 4-inch square panels. Larger panels show it whenever playback control is allowed by PIN protection. |
-| **Show Track Controls** | Show Previous, Pause and Next in a pill while the media player is playing. Off by default. When paused, the round Resume button is available wherever the round playback control is enabled. Track skipping requires an unlocked screen. |
-
-With Keep Screen Awake off, Timer or Sensor screensaver mode can still show eligible artwork when sleep activates. With Screensaver Disabled, artwork uses Show After. A time-based [Night Schedule](/settings/sleep#night-schedule) takes priority during night hours.
-
-### External Sources
-
-Enable **Show external sources** for TV, Line-in, or HDMI inputs. Optionally set **External Source Media Entity** to the player feeding that input, so its artwork and playback details can be used.
-
-The saved external player remains configured when the toggle is off and can still supply usable artwork. If that player becomes unavailable, the external-input hide rule applies again.
-
-### Advanced Options
-
-Enable **Advanced Filtering** to reveal **Only Show When**. Enter matching attributes, for example `app_id=com.apple.TVMusic; media_content_type=music`. Turning Advanced Filtering off clears these conditions.
-
-### Track Details Work but Artwork Is Missing
-
-Playback metadata and image downloads use separate connections.
-
-1. Confirm artwork appears for the selected player in Home Assistant.
-2. Open **System > Home Assistant Settings** and check the image endpoint.
-3. Follow [connection settings](/settings/system#home-assistant-settings) to set a reachable host, protocol, and port if Automatic fails.
-4. Retry playback and confirm artwork loads.
-
-If only one music source fails, collect [USB logs](/reference/collect-usb-logs) and report the source and firmware version. Remove private URLs and credentials before sharing logs.
+To turn the screen off when nobody is using it, open **Screen > Sleep & Schedule** on the [panel’s setup page](/features/setup) and start with **Screensaver**. Use **Night Schedule** if you want different behaviour overnight.
 
 ## Screensaver
 
-Open **Screen > Sleep & Schedule > Screensaver** on your [device setup page](/features/setup). Touch the sleeping panel to wake it.
+<span id="choose-when-it-starts"></span>
 
-### Choose When It Starts
+1. Choose **Timer** and set how long the panel waits after the last touch (10 seconds to 1 hour). To use room occupancy instead, choose **Sensor** and enter a **Presence Entity** such as `binary_sensor.hallway_presence`. Presence keeps the panel awake or wakes it, and the screensaver starts when the room clears.
+2. Under **Then**, choose **Display Off** to switch off the backlight, or pick another action below.
+3. Select **Apply Configuration**. After the panel reconnects, let the timer expire or clear the sensor, then touch the screen to wake it.
 
-| Mode | What to set |
+**Disabled** is the default and leaves automatic sleep off.
+
+### Choose what it shows {#choose-what-it-shows}
+
+<span id="show-a-sensor-value"></span>
+
+| Action | What you’ll see |
 |---|---|
-| **Disabled** | No automatic screensaver. This is the default. |
-| **Timer** | Choose an inactivity delay from 10 seconds to 1 hour. Every touch restarts it. Short delays require supported firmware. |
-| **Sensor** | Enter a Home Assistant motion or presence entity in **Presence Entity**, such as `binary_sensor.hallway_presence`. Presence keeps the panel awake; no presence starts sleep. |
+| **Display Off** | The screen goes dark until it wakes. |
+| **Screen Dimmed** | Your cards stay visible at the brightness you choose. The first tap wakes the screen. Automatic and Timed [backlight modes](/settings/display#backlight) let you set separate day and night levels. |
+| **Clock** | A drifting clock with an optional date. Set its day and night brightness. |
+| **Sensor value** | A live reading, such as an EV battery level. Choose a `sensor.*` entity and optionally enter a label and unit. It uses the clock brightness settings. |
+| **Camera** | A full-screen photo or camera snapshot. Choose the image source below. |
 
-### Choose What It Shows
+### Show photos or a camera {#show-photos-or-a-camera}
 
-In Timer or Sensor mode, set **Then**:
+<span id="photos-from-immich"></span>
 
-| Action | Result |
-|---|---|
-| **Display Off** | Turns the backlight off. Default action. |
-| **Screen Dimmed** | Keeps your cards visible at a lower brightness. The first tap wakes instead of pressing a card. |
-| **Clock** | Shows a drifting clock. Set daytime/nighttime clock brightness; optionally enable **Show date**. |
-| **Sensor value** | Shows a live Home Assistant sensor reading and label on a black screen. |
-| **Camera** | Shows a `camera.*` or `image.*` entity full-screen on supported P4 and 4-inch 4848S040 S3 panels. |
+Set **Camera Entity** to a Home Assistant `camera.*` or `image.*` entity. For an Immich slideshow, use the [companion’s image entity](/immich/#connect-to-espcontrol). Choose **Fit** to keep the whole image visible or **Fill** to crop it to the screen. Images refresh when Home Assistant reports a change. See [camera image limits](/card-types/cameras#practical-limits) for animated GIFs.
 
-For Screen Dimmed, set its brightness. Automatic and Timed [Backlight](/settings/display#backlight) modes offer separate daytime and nighttime dimmed levels.
+<span id="photo-metadata"></span>
 
-Choose **Apply Configuration**, wait for the panel to reconnect, and test both sleep and wake. With Sensor mode, clear and trigger the sensor to check each state.
+Enable **Display Clock** for a time overlay. For a caption, date or location, enable **Display Metadata** and select the **Photo Metadata Entity** sensor. **Background Dimming** darkens the image while keeping the overlays readable.
 
-### Show a Sensor Value
+### Wake from Home Assistant {#wake-from-home-assistant}
 
-Select **Then > Sensor value** and choose a Home Assistant `sensor.*` entity. For an EV battery, enter **EV battery** as the label and **%** as the unit. If you leave the label blank, the panel drops the `sensor.` prefix and displays the rest of the ID with spaces in place of underscores. The optional unit is shown with numeric readings.
+Use the panel’s **Screen: Wake** button in a Home Assistant automation. For example, have a front-door sensor press this button when the door opens. It wakes the panel on its current page and restarts the inactivity timer.
 
-The reading updates while the screensaver is visible. An unavailable reading appears as **—**. Sensor value and Clock share the daytime and nighttime brightness settings.
+<span id="start-the-screensaver-with-a-card"></span>
 
-### Show Photos or a Camera
+For a touchscreen shortcut, add a **Screensaver** card in **Layout**. Tapping it starts the selected **Then** action immediately, even during playback or with automatic sleep disabled.
 
-Select **Then > Camera** and enter **Camera Entity**. Choose **Fit** to keep the whole image visible, or **Fill** to crop to the screen. Enable **Display Clock** if you want a time overlay. These options require supported firmware.
-
-**Background Dimming** darkens only the camera or image background: 0% keeps its original brightness and 100% makes it black. Clock and metadata overlays keep their brightness. The setting defaults to 0%, is shared by Timer and Sensor modes, survives restarts, and is included in configuration backups. Older backups leave the current dimming value unchanged; firmware without this setting hides the control.
-
-The image refreshes when Home Assistant reports an update; the last successful image stays visible during downloads. Animated GIFs play automatically within the [image limits](/card-types/cameras#setting-up-a-camera-card). If images fail, check [Home Assistant connection settings](/settings/system#home-assistant-settings).
-
-#### Photos from Immich
-
-Use [EspControl Immich Companion](/immich/) for photo selection and slideshow timing. Follow [Connect to EspControl](/immich/#connect-to-espcontrol), then use its Home Assistant `image.*` entity as the Camera Entity.
-
-#### Photo Metadata
-
-With Camera selected, enable **Display Metadata** and enter **Photo Metadata Entity**, a `sensor.*` containing the caption, date, or location. Turning metadata off keeps the saved entity.
-
-Text appears at the bottom-right on screens at least 1024 pixels wide and at the upper-right on smaller screens or portrait orientations. Empty, unknown, and unavailable states are hidden; long text wraps to three lines. Metadata can appear with Display Clock off. The clock overlay applies to Camera, including image entities, and is hidden during media cover art.
-
-### Wake from Home Assistant
-
-Press the panel's **Screen: Wake** button in Home Assistant. It wakes the panel and restarts inactivity timers without pressing a card or changing the page. Select your panel's actual button entity in the automation editor; replace these example IDs:
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.front_door
-    to: "on"
-actions:
-  - action: button.press
-    target:
-      entity_id: button.your_panel_screen_wake
-```
-
-### Screen Schedule
-
-[Night Schedule](/settings/sleep#night-schedule) has its own hours or sensor. Its Time mode takes priority over screensaver presence wake and media cover art during night hours. Touch or Screen: Wake still works using the schedule's temporary-wake settings. To make presence control night behaviour, use Night Schedule's Sensor mode.
-
-### Start the Screensaver with a Card
-
-Add a **Screensaver** card in Layout; it needs no Home Assistant entity. Tapping it starts the selected Then action immediately, even with automatic screensavers disabled or media playing. Touch to wake, then enter the PIN if enabled.
+<span id="screen-schedule"></span>
 
 ## Night Schedule
 
-Open **Screen > Sleep & Schedule > Night Schedule** on your [device setup page](/features/setup).
+<span id="set-the-schedule"></span>
 
-### Set the Schedule
+1. Choose **Time** for fixed hours. Set **Night Time** to when night behaviour starts and **Daytime** to when normal use resumes. For example, use `23:00` and `06:00` for an overnight schedule. To follow a sensor instead, choose **Sensor**, enter **Sensor Entity** and select whether **On** or **Off** activates night mode.
+2. Under **At Night Time**, choose **Screen Off**, **Screen Dimmed** or **Clock**. Set the brightness for your choice. For **Screen Off**, also choose how long a temporary wake lasts.
+3. Select **Apply Configuration** and test the schedule by crossing a time boundary or changing the sensor state.
 
-1. Choose **Mode > Time** for fixed hours, or **Sensor** to follow a Home Assistant sensor. **Disabled** leaves normal screensaver and backlight rules in charge.
-2. In **Time**, set **Daytime** (normal use starts) and **Night Time** (night behaviour starts). For example, `06:00` and `23:00` keep normal use from 6 AM until 11 PM. The window can cross midnight. Equal times keep normal mode on all day.
-3. In **Sensor**, enter **Sensor Entity** and choose **Activate Night Schedule When > Sensor Is Off** or **Sensor Is On**. The opposite state returns to normal use.
-4. Choose **At Night Time** from the table below.
-5. Choose **Apply Configuration**, then test the boundary or change the sensor state.
+<span id="how-it-works-with-other-settings"></span>
 
-| Night action | What to set |
-|---|---|
-| **Screen Off** | **When Woken, Idle Time to Screen Off** and **When Woken, Screen Brightness** for temporary wakes. |
-| **Screen Dimmed** | **Dimmed Screen Brightness** for overnight use. |
-| **Clock** | **Clock Brightness** and **Clock Text Colour**. |
+During fixed night hours, the schedule takes priority over presence wake and media cover art. Touch or press **Screen: Wake** for temporary access in **Screen Off** or **Clock** mode. When the wake period ends, the panel returns to its night setting. To see which rule is active, check **Screen: Display Source** under **Diagnostic** on the panel’s Home Assistant device page.
 
-### How It Works with Other Settings
+<span id="manual-wake-and-sleep"></span>
 
-The schedule's sensor is separate from the Screensaver **Presence Entity**. Time-based night hours take priority over screensaver presence wake and media cover art. If presence should control night behaviour, use **Sensor** mode here.
+Turning **Display Backlight** off in Home Assistant puts the panel to sleep manually. To have it wake at the next scheduled **Daytime**, enable **Screen: Resume at Schedule On Hour** on the device page. Turning the backlight off during a temporary night wake ends that wake early.
 
-Normal-use hours follow your [Backlight](/settings/display#backlight) and [Screensaver](/settings/sleep#screensaver) settings. When a scheduled Clock period ends, an idle panel goes directly to its normal screensaver action.
+## Cover Art Screen Saver
 
-Add a **Night mode** element to the clock bar in **Layout** to see a moon while night mode is active. On fixed-layout firmware, use **Screen > Appearance > Clock Bar > Show Night Mode Icon**. [Clock Bar](/features/appearance#clock-bar)
+<span id="set-it-up"></span>
 
-### Manual Wake and Sleep
+1. Check that your player shows artwork in Home Assistant. Turn on **Show Cover Art** and enter its **Media Player Entity**, such as `media_player.living_room`.
+2. Set **Show After** (10 seconds by default). Start playback and leave the panel untouched until the artwork appears.
 
-Touch the sleeping panel or press its **Screen: Wake** button in Home Assistant. Screen Off and Clock modes temporarily wake using the saved wake brightness and idle time, then return to night behaviour. Waking does not change the schedule. [PIN protection](/settings/sleep#pin-protection-after-wake) still applies.
+To prepare the next track’s artwork during playback, set up the [preload automation](/card-types/media#preload-the-next-cover-with-music-assistant).
 
-To put the panel to sleep manually, turn off its **Display Backlight** directly in Home Assistant during normal hours. By default, the panel stays asleep until you wake it. To resume normal display behaviour when the time-based Night Schedule next enters Daytime hours, enable **Screen: Resume at Schedule On Hour** under **Configuration** on the panel’s Home Assistant device page.
+<span id="screensaver-settings"></span>
 
-Turning **Display Backlight** off directly during a temporary night wake ends the wake early. The panel returns to its scheduled Screen Off or Clock mode. See [Wake from Home Assistant](/settings/sleep#wake-from-home-assistant) for an automation example.
+**Keep Screen Awake During Playback** is on by default. Turn it off to let the normal screensaver timer or presence sensor take effect during playback. **Show Track Controls** adds Previous, Pause and Next. On 4-inch square panels you can also choose how long track details appear and whether to keep the play/pause button visible.
 
-Under **Diagnostic** on the panel’s Home Assistant device page, **Screen: Display Source** shows which rule is controlling the display. For example, `manual_sleep` means the display is sleeping on request, `screen_schedule` means the night schedule is in charge, and `idle_timer` means the screensaver timer has taken over. It can also show a temporary display takeover, such as `critical` for a critical alert.
+<span id="external-sources"></span>
 
-After a firmware update, the panel can request a one-time reload of its ESPHome integration entry if [Home Assistant actions](/getting-started/home-assistant-actions) are enabled. If the new controls are still missing, reload the panel’s ESPHome entry in Home Assistant.
+For TV, Line-in or HDMI, enable **Show external sources**. Set **External Source Media Entity** if another player supplies the artwork.
+
+<span id="advanced-options"></span>
+
+To limit artwork to a particular app or media type, enable **Advanced Filtering** and enter the matching attributes under **Only Show When**.
+
+### Track details work but artwork is missing {#track-details-work-but-artwork-is-missing}
+
+Check the player’s artwork in Home Assistant. If it appears there, check the host, protocol and port in the panel’s [Home Assistant connection settings](/settings/system#home-assistant-settings). The panel uses that connection to download the image.
 
 ## PIN Protection {#pin-protection-after-wake}
 
-In **Screen > Sleep & Schedule > Pin Protection**, enable **Require PIN after wake**, enter a numeric **PIN** (1–16 digits), and choose **Save**. Protection starts once a PIN is saved. Update the panel firmware if these controls are missing.
+Enable **Require PIN after wake**, enter a numeric PIN (1–16 digits) and select **Save**. After waking the screen, enter the PIN and tap the checkmark. The [Screen Lock card](/card-types/screen-lock) uses the same PIN.
 
-- **Save** also changes an existing PIN. **Clear** removes it and disables protection; switching the toggle off keeps the PIN for later.
-- **Randomize keypad layout** shuffles the digits each time the keypad opens (off by default).
-- **Allow Cover Art play/pause while locked** lets anyone pause or resume music using the artwork button without entering the PIN (off by default). Other touchscreen controls still require the PIN. On square panels, **Persistent Play/Pause Control** must also be enabled. This preference is shared with the Screen Lock card and saved on the panel.
-- The [Screen Lock card](/card-types/screen-lock) shares this PIN and keypad setting, and works with automatic wake protection off.
+- **Randomize keypad layout** shuffles the digits each time the keypad opens.
+- **Allow Cover Art play/pause while locked** lets anyone pause or resume playback. Track skipping requires an unlocked screen. On square panels, also enable **Persistent Play/Pause Control**.
+- To pause protection and keep the PIN, switch the toggle off. **Clear** removes the PIN. Set it again after restoring a backup.
 
-After a screensaver or manual sleep, enter the PIN and press the checkmark to unlock. An incorrect PIN keeps the panel locked. **X** clears entered digits. With an empty entry, it closes the keypad and returns to the previous locked screen or screensaver. All wake methods use this protection, and the Cover Art playback button is hidden until unlocked unless **Allow Cover Art play/pause while locked** is enabled.
-
-The PIN protects local touchscreen controls only. Secure web setup separately with [web authentication](/getting-started/manual-esphome-setup#advanced-password-protect-the-web-page), as anyone with setup access can change or clear the PIN. PINs persist across restarts but are excluded from backups; importing a backup clears the destination panel's PIN, so set it again afterward.
+The PIN protects touchscreen controls. Anyone with access to web setup can change it, so use [web authentication](/getting-started/manual-esphome-setup#advanced-password-protect-the-web-page) to protect the setup page.
