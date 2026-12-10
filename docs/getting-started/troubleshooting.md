@@ -100,6 +100,8 @@ Next: [Setup](/features/setup)
 
 With a version of the EspControl companion integration that supports diagnostics, open **Settings > Devices & services > EspControl** and choose **Download diagnostics** from the panel's menu. The file reports whether Home Assistant could reach the configurator and whether it matched a native ESPHome device. A working configurator can still have a missing ESPHome connection. If entity search fails, also check that the panel may [perform Home Assistant actions](/getting-started/home-assistant-actions).
 
+When available, the report includes the installed firmware versions and which panel actions Home Assistant has registered. An unknown action status means Home Assistant could not identify the panel's native action names. A registered action can still be temporarily unavailable.
+
 The diagnostics report excludes the panel address, name, saved settings and credentials.
 
 ## Test entity search from Home Assistant
