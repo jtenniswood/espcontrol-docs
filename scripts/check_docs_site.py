@@ -286,8 +286,9 @@ def check_build(dist):
     for file in (dist / 'generated').rglob('*.html'):
         if file.relative_to(dist).with_suffix('').as_posix() not in redirects:
             errors.append(f'Generated fragment is still published: {file.relative_to(dist)}')
-    if (dist / 'robots.txt').exists():
-        errors.append('Project-path robots.txt cannot control crawling; publish the host-root template instead')
+    robots = dist / 'robots.txt'
+    if not robots.is_file() or f'Sitemap: {BASE}sitemap.xml' not in robots.read_text().splitlines():
+        errors.append('The public robots.txt must link to the HTTPS docs sitemap')
 
     if errors:
         raise SystemExit('\n'.join(sorted(set(errors))))
