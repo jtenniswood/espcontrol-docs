@@ -31,6 +31,12 @@ You can also right-click an empty space on the home screen and choose **Create S
 
 Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhook, Trigger, Sensor, Local Sensor, Doors & Windows, Presence, Slider, Fans, Vacuum, Lawn Mower, Cover, Garage Door, Lock, Alarm, Date & Time, Clock, World Clock, Weather, Camera, Media, Climate, Internal Switches, and Screen Lock cards. Subpages cannot contain another Subpage card.
 
+## Start a Room Folder from Home Assistant
+
+Right-click an empty Home cell in the web editor and choose **Suggest Room Layout**. Choose a Home Assistant area and click **Preview cards**. If the panel has an area assigned, the editor starts there. Confirm the suggested lights, thermostats, fans, and sensors you want, then click **Add room folder**. The folder uses the cell you selected and includes a **Back** card.
+
+Update the panel firmware and install the EspControl integration for area suggestions. With an older integration that supports area-filtered entity search, enter the exact Home Assistant area name when prompted. If the preview is empty, check the area assignments and availability of the entities in Home Assistant.
+
 ## Automate Panel Navigation and Controls
 
 Home Assistant actions let an automation put the panel on the page or controls
