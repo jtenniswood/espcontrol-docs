@@ -66,12 +66,26 @@ active alarm display takeover prevent remote opens.
 
 These are actions, not entities. If a newly installed action is missing from
 **Developer Tools > Actions**, update the panel firmware and reload the ESPHome
-integration. The panel logs rejected requests; Home Assistant actions do not
-return a result.
+integration. When you use the original per-device ESPHome actions, check the
+panel logs for rejected requests.
 
 ### Choose the panel in the automation editor
 
 With a version of the EspControl companion integration that includes panel actions, add **EspControl: Open subpage**, **EspControl: Open entity control** or **EspControl: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+
+With compatible firmware, these actions can return a result to your automation. **Accepted** means the panel accepted the request for display. It may still be finishing a screen transition. The panel can also report a locked screen, an active alarm, a missing page or a missing entity control. If you omit the response variable, a rejected request stops the action and appears in the automation trace.
+
+To branch on the result, give the action a response variable.
+
+```yaml
+- action: espcontrol.open_subpage
+  data:
+    device_id: "YOUR_ESPCONTROL_DEVICE_ID"
+    label: Entrance
+  response_variable: entrance_navigation
+```
+
+Use `entrance_navigation.status` in a condition. For example, continue on `accepted` or handle `unknown_page` separately. Older firmware returns `dispatched`, which means the command was sent without a panel result.
 
 For a doorbell automation, choose your doorbell as the trigger. Add **Open subpage**, select the kitchen panel and enter the label of its **Entrance** card. If you use the native action instead, this is the equivalent automation action:
 
@@ -81,7 +95,7 @@ data:
   label: Entrance
 ```
 
-If it is missing, check that the device and action appear under ESPHome. The automation can confirm that Home Assistant passed the request to ESPHome. Check the panel if its lock or alarm stopped the page from opening.
+If the native action is missing, check that the device and action appear under ESPHome. Use the companion action above if your automation needs the panel's result.
 
 ## Show State
 
