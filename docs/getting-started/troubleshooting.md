@@ -125,3 +125,11 @@ The response lists affected cards with their entity ID, saved label when availab
 - **Unavailable** means Home Assistant knows the entity but has no usable state for it. Check the source device before changing the card.
 
 Use **Visit** to open the panel configurator and edit the affected card or clock-bar item. Checking bindings leaves the panel layout unchanged.
+
+### Review a replacement
+
+If the report includes a `review_url`, open it in the panel configurator. The preview shows the card's location, the field, and both entity IDs. Choose **Apply replacement** to save that field, or close the preview to leave the layout as it is.
+
+To choose a different replacement, run **EspControl: Prepare panel binding repair** in Home Assistant. Copy the card ID, field and saved entity ID from the report, then choose an enabled entity of the same type. Open the returned `review_url` to preview and apply it. If someone saves another layout edit before you apply the replacement, run the check again to get a current link.
+
+The review link supports the main entity and sensor fields on home cards and cards inside folders. To change a clock-bar item, open the panel configurator and edit the item directly.
