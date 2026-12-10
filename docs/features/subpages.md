@@ -69,11 +69,35 @@ These are actions, not entities. If a newly installed action is missing from
 integration. The panel logs rejected requests; Home Assistant actions do not
 return a result.
 
+### Choose the panel in the automation editor
+
+With a version of the EspControl companion integration that includes panel actions, add **EspControl: Open subpage**, **EspControl: Open entity control** or **EspControl: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+
+For a doorbell automation, choose your doorbell as the trigger. Add **Open subpage**, select the kitchen panel and enter the label of its **Entrance** card. If you use the native action instead, this is the equivalent automation action:
+
+```yaml
+action: esphome.kitchen_panel_open_subpage
+data:
+  label: Entrance
+```
+
+If it is missing, check that the device and action appear under ESPHome. The automation can confirm that Home Assistant passed the request to ESPHome. Check the panel if its lock or alarm stopped the page from opening.
+
 ## Show State
 
-Turn on **Show State** if you want the Subpage card on the home screen to show state.
+Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
 
-Subpage cards can show state in three ways:
+| Type | What the tile shows |
+| --- | --- |
+| Alarm | The alarm panel state, such as **Disarmed**, **Armed Away**, or **Triggered**. |
+| Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. |
+| Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
+| Weather | The current condition and its weather icon. |
+| Camera/Image | A picture from the selected camera or image entity. A binary state entity can still serve as a motion indicator. |
+
+With the **Sensor** preset, choose a **Sensor Entity** to show its live value on the tile. Use **Numeric** for readings such as power and set **Unit** and **Unit Precision** as needed. Choose **Text** for values such as `on` or `off`. Tap the tile to open the subpage. Existing Sensor subpages keep their configured entity after updating.
+
+With the **Generic** type, turn on **Show State** and choose how the tile displays state.
 
 - **Icon** uses the card's **Icon** as the off icon and shows an **On Icon** when active. Enter a **State Entity** to track a specific Home Assistant entity, or leave it blank to keep the existing automatic behavior where the Subpage card lights up if any active-capable card inside it is on, open, playing, unlocked, or otherwise active.
 - **Numeric** shows a Home Assistant sensor value in the large number style used by Sensor cards. Choose a **Sensor Entity**, **Unit**, and **Unit Precision**.
