@@ -50,6 +50,44 @@ The configurator uses the panel's existing Home Assistant connection, so you do 
 
 You won't be able to control any devices, it will be in a read-only state, and entities such as lights, switches, fans, scenes, scripts, helpers, covers, locks, media players, and climate devices won't do anything when tapped. Weather cards set to **Today's Forecast**, **Tomorrow's Forecast**, or **Daily Forecast** also won't be able to fetch the daily forecast.
 
+## Send a notification to the panel
+
+On a display with notification support, open **Developer Tools > Actions** in Home Assistant and search for the display’s ESPHome actions. Choose the action, fill in its fields, and select **Perform action**. The same actions are available when editing an automation in the Home Assistant UI.
+
+Set the display’s default duration and image fit under [Screen > Display > Notifications](/settings/display#notifications). To try the default duration, choose the action ending in `send_notification`. Here is the same action in YAML, using `hall_panel` as the example ESPHome device name.
+
+```yaml
+action: esphome.hall_panel_send_notification
+data:
+  title: "Laundry"
+  message: "The washing machine has finished."
+  message_id: "laundry-done"
+```
+
+### Notification actions
+
+| Action suffix | Fields |
+| --- | --- |
+| `send_notification` | `title`, `message`, `message_id` |
+| `send_expiring_notification` | `title`, `message`, `message_id`, `timeout` |
+| `send_image_entity_notification` | `entity_id` |
+| `send_image_entity_notification_with_title` | `entity_id`, `title` |
+| `send_image_entity_notification_with_caption` | `entity_id`, `title`, `message` |
+| `send_image_url_notification` | `image_url`, `title`, `message` |
+| `send_image_notification` | `image_url`, `title`, `message`, `image_sizing`, `message_id` |
+| `send_expiring_image_notification` | `image_url`, `title`, `message`, `image_sizing`, `message_id`, `timeout` |
+
+- Use `timeout` in seconds to override the display’s default for one notification. For example, `5` shows it for five seconds and `0` keeps it visible until dismissed.
+- For an image or camera entity, enter its ID, such as `image.front_door` or `camera.front_door`. Use the title-only action if you only want a heading. Images are sized automatically. JPEGs from an entity can show a small preview before sharpening.
+- For an image URL, use an HTTP or HTTPS URL the display can reach, or a path on the configured Home Assistant artwork server such as `/local/front-door.jpg`. For a protected camera URL, use the current `entity_picture` path with its token.
+- The entity actions and `send_image_url_notification` use the display’s saved **Image fit**. For an action with `image_sizing`, enter `fit` to show the whole image or `fill` to fill the frame. Use an empty string (`""`) for an unused title, message, or message ID when the action asks for one.
+
+The panel prepares URL images and entity previews within 640 × 360 pixels in landscape or 360 × 640 in portrait. Use a smaller JPEG to shorten the download. The title and message appear at the bottom left and can scroll when needed. You can dismiss the popup while its image is loading.
+
+If an alarm is open, the notification waits for the alarm controls to close before its timeout starts. Sending a new notification replaces the current popup and cancels any image still loading.
+
+Tap the popup or **Back** on the display to dismiss a notification. When the panel has permission to perform Home Assistant actions, manual dismissal emits `esphome.notification_acknowledged` and auto-dismissal emits `esphome.notification_expired`. Each event includes `device_name` and `message_id`.
+
 ## Device Not Showing Up?
 
 If you don't see your EspControl device in the ESPHome integration, it may not have been added to Home Assistant yet. Head back to the [Install](/getting-started/install#add-to-home-assistant) guide to add it first.
