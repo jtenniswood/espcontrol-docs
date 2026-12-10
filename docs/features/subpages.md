@@ -69,7 +69,31 @@ These are actions, not entities. If a newly installed action is missing from
 integration. The panel logs rejected requests; Home Assistant actions do not
 return a result.
 
+### Choose the panel in the automation editor
+
+With a version of the EspControl companion integration that includes panel actions, add **EspControl: Open subpage**, **EspControl: Open entity control** or **EspControl: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+
+For a doorbell automation, choose your doorbell as the trigger. Add **Open subpage**, select the kitchen panel and enter the label of its **Entrance** card. If you use the native action instead, this is the equivalent automation action:
+
+```yaml
+action: esphome.kitchen_panel_open_subpage
+data:
+  label: Entrance
+```
+
+If it is missing, check that the device and action appear under ESPHome. The automation can confirm that Home Assistant passed the request to ESPHome. Check the panel if its lock or alarm stopped the page from opening.
+
 ## Show State
+
+Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
+
+| Type | What the tile shows |
+| --- | --- |
+| Alarm | The alarm panel state, such as **Disarmed**, **Armed Away**, or **Triggered**. |
+| Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. |
+| Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
+| Weather | The current condition and its weather icon. |
+| Camera/Image | A picture from the selected camera or image entity. A binary state entity can still serve as a motion indicator. |
 
 With the **Sensor** preset, choose a **Sensor Entity** to show its live value on the tile. Use **Numeric** for readings such as power and set **Unit** and **Unit Precision** as needed. Choose **Text** for values such as `on` or `off`. Tap the tile to open the subpage. Existing Sensor subpages keep their configured entity after updating.
 
