@@ -109,6 +109,16 @@ The **Last panel backup** timestamp appears under **Diagnostics** on the EspCont
 
 These files are part of the Home Assistant configuration directory. A [Home Assistant backup that includes settings](https://www.home-assistant.io/common-tasks/general/backups/) also includes the panel copies saved there. To apply one to a panel, use **Import** below.
 
+### Verify a saved panel backup before restoring it
+
+In Home Assistant, run **EspControl: Verify panel backup** under **Developer Tools > Actions**. Choose the panel and leave **Backup date** blank to check its latest saved file, or choose an earlier date within the retained backups.
+
+- `verified` means the file matches the SHA-256 checksum recorded when Home Assistant saved it. The result shows the filename and configuration format versions.
+- `mismatch` means the file's contents differ from the saved checksum. Use an earlier verified copy or take a new backup if the panel is reachable.
+- `unrecorded` means there is no matching saved checksum for an older file. You can still open it in the panel's importer.
+
+Home Assistant stores the checksum records in the panel backup folder's `integrity` subfolder and includes them in a Home Assistant backup that contains its configuration directory. Copy the dated configuration JSON to the panel's **Import** control.
+
 ### Automatic Backups
 
 Firmware with the backup API supports `GET /api/v1/backup`. Download a JSON backup without opening the setup page:
