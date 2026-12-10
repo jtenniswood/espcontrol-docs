@@ -31,6 +31,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.stylesheets = []
+        self.images = []
         self.schemas = []
         self.faq = []
         self.in_main = False
@@ -53,6 +54,11 @@ class Page(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'a' and attrs.get('href'):
             self.links.append(attrs['href'])
+        if tag == 'img':
+            self.images.append(attrs.get('src', ''))
+            for candidate in attrs.get('srcset', '').split(','):
+                if candidate.strip():
+                    self.images.append(candidate.split()[0])
         if tag == 'meta':
             self.meta[attrs.get('name', attrs.get('property', attrs.get('http-equiv', '')))] = attrs.get('content', '')
         if tag == 'link':
@@ -184,10 +190,10 @@ def check_build(dist):
     for url, page in pages.items():
         if not page.stylesheets:
             errors.append(f'No stylesheet links on {url}')
-        for href in page.stylesheets:
+        for href in page.stylesheets + page.images:
             asset = urlsplit(urljoin(url, href))
             if asset.netloc == urlsplit(BASE).netloc and not (dist / unquote(asset.path.lstrip('/'))).is_file():
-                errors.append(f'Missing stylesheet on {url}: {href}')
+                errors.append(f'Missing asset on {url}: {href}')
         for href in page.links:
             target = urlsplit(urljoin(url, href))
             if target.netloc != urlsplit(BASE).netloc:
@@ -293,7 +299,7 @@ def check_build(dist):
     if errors:
         raise SystemExit('\n'.join(sorted(set(errors))))
     report['faq_answers_verified'] = len(faq.faq)
-    print(f'Docs site checks passed: {len(pages)} canonical pages, {len(faq.faq)} matching FAQ answers, {len(redirects)} redirects; internal links, anchors, and stylesheets checked.')
+    print(f'Docs site checks passed: {len(pages)} canonical pages, {len(faq.faq)} matching FAQ answers, {len(redirects)} redirects; internal links, anchors, images, and stylesheets checked.')
     return report
 
 
