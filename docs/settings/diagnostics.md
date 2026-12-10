@@ -32,7 +32,7 @@ data:
 response_variable: touch_result
 ```
 
-For a hold, keep both points the same and increase the duration. For a swipe or slider drag, supply a different end point. Both points must be inside the image and the duration must be between 1 and 5000 milliseconds.
+For a long press, keep both points the same and use `3500` milliseconds to pass the panel’s three-second hold threshold. For a swipe or slider drag, supply a different end point. Both points must be inside the image and the duration must be between 1 and 5000 milliseconds.
 
 An `accepted` response means the panel started the gesture. Wait for the duration and any screen animation, then capture another frame to check the result. A `busy` response means a previous gesture is still running. For `invalid`, check the bounds and duration. For `disabled` or `not_ready`, enable Diagnostics or wake the display before trying again.
 
