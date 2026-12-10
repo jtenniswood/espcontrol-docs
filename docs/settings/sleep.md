@@ -72,6 +72,8 @@ Turning **Display Backlight** off in Home Assistant puts the panel to sleep manu
 1. Check that your player shows artwork in Home Assistant. Turn on **Show Cover Art** and enter its **Media Player Entity**, such as `media_player.living_room`.
 2. Set **Show After** (10 seconds by default). Start playback and leave the panel untouched until the artwork appears.
 
+To prepare the next track’s artwork during playback, set up the [preload automation](/card-types/media#preload-the-next-cover-with-music-assistant).
+
 <span id="screensaver-settings"></span>
 
 **Keep Screen Awake During Playback** is on by default. Turn it off to let the normal screensaver timer or presence sensor take effect during playback. **Show Track Controls** adds Previous, Pause and Next. On 4-inch square panels you can also choose how long track details appear and whether to keep the play/pause button visible.
