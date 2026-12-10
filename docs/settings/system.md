@@ -154,7 +154,7 @@ Nightlies are experimental prereleases. They stay separate from regular updates 
 
 ### Test the release channel selector
 
-On the selector test firmware, open the panel’s web setup page and choose **System > Firmware**. Open **Release channel**, directly below **Auto updates**. Choose **Stable**, **Normal (Latest)**, or **Nightly**, then wait for **Saved**. Stable is the initial choice. Reopen setup after restarting the panel to check the saved selection.
+On the selector test firmware, open the panel’s web setup page and choose **System > Firmware**. Open **Release channel**, directly below **Auto updates**. Choose **Stable**, **Normal (Latest)**, or **Nightly**. The selection saves automatically. Stable is the initial choice. Reopen setup after restarting the panel to check the saved selection.
 
 Changing the selection chooses the feed for the next update check. A channel needs a published feed for your exact display before it can offer an update. In this test build, an empty channel shows **Unavailable**.
 
