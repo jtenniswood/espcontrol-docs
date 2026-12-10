@@ -143,6 +143,17 @@ Nested-page backups require firmware that supports those pages and must be resto
 
 A backup from a compatible, different-sized panel can change the visible layout. Check it afterward. Restoring a name uses the destination panel's own hardware suffix and restarts it after the restore.
 
+### Copy a Layout to Another Panel
+
+1. Export the source panel's backup, or use a saved native panel backup from Home Assistant.
+2. On the destination panel, open **System > Backup > Copy layout** and select the file.
+3. Compare the current and proposed home screens, then review the card positions inside any folders. The preview uses the destination's screen size and orientation. It flags unsupported cards and layouts that cannot fit. It also lists Home Assistant entities that are disabled, unavailable, absent from the catalogue or could not be verified.
+4. Choose **Replace layout** to apply it. Save a backup of the destination first if you want to keep its existing layout. If someone edits the destination while you review, open the file again to get a fresh preview.
+
+The panel can copy nested folders when its firmware supports them. If the layout cannot fit at its saved card sizes, simplify it on the source panel and export a new file. To check entity availability, the destination needs a working ESPHome connection and the EspControl companion integration. You can also review or change the saved entity IDs in the editor after applying.
+
+Copy layout keeps the destination's panel name, display settings, clock bar and connection settings. It copies the saved card settings, which can include passwords, and references to artwork. Upload any local artwork files separately. Use **Import** above for a full restore.
+
 ### Compatibility Notes
 
 Older backup files are recognized automatically; keep the file as exported, without manually converting it.
