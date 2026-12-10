@@ -88,9 +88,19 @@ Confirm the firmware matches the exact panel revision and use a known-good power
 
 Next: [Setup](/features/setup)
 
-
 ## Check a panel from Home Assistant
 
 With a version of the EspControl companion integration that supports diagnostics, open **Settings > Devices & services > EspControl** and choose **Download diagnostics** from the panel's menu. The file reports whether Home Assistant could reach the configurator and whether it matched a native ESPHome device. A working configurator can still have a missing ESPHome connection. If entity search fails, also check that the panel may [perform Home Assistant actions](/getting-started/home-assistant-actions).
 
 The diagnostics report excludes the panel address, name, saved settings and credentials.
+
+## Test entity search from Home Assistant
+
+On a panel and companion integration that support entity search, open **Developer Tools > Actions** in Home Assistant. Run **EspControl: Test entity search** and select the panel. Home Assistant asks the selected panel to run a short search and checks that the same Home Assistant instance received it and the panel reports a valid response.
+
+- **Verified** means the complete round trip worked.
+- **Sign-in required** means the panel asked for its web credentials. Enter them in the panel's EspControl settings before retrying. Daily backups can stay off.
+- **Different instance** means the selected panel returned a response, but this Home Assistant instance did not receive the test search. Check which instance is connected to the panel through ESPHome.
+- For timeout or search errors, check the panel connection and [allow it to perform Home Assistant actions](/getting-started/home-assistant-actions). If the search endpoint is missing, also check the panel address and firmware version.
+
+The test uses a unique query and returns only the result and the time of the check.
