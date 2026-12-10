@@ -53,3 +53,21 @@ You won't be able to control any devices, it will be in a read-only state, and e
 ## Device Not Showing Up?
 
 If you don't see your EspControl device in the ESPHome integration, it may not have been added to Home Assistant yet. Head back to the [Install](/getting-started/install#add-to-home-assistant) guide to add it first.
+
+## Send a tracked panel reminder
+
+On compatible EspControl firmware, use **EspControl: Send panel reminder** in a Home Assistant automation. Select the panel, add a short message, set an expiry and give it a key such as `laundry`. The panel stays asleep unless you choose **Wake the display**. Scheduled screen-off, screen lock, setup, and higher-priority display activity can prevent presentation.
+
+The panel must be allowed to perform Home Assistant actions so it can report receipt events. If you send another reminder with the same key to that panel, the newer display replaces the old reminder. To use the result in another automation, listen for the Home Assistant event `espcontrol_notification` and filter its data by the panel's `device_id` and your `message_key`. The status is one of:
+
+| Status | Meaning |
+| --- | --- |
+| `sent` | Home Assistant passed the request to ESPHome. |
+| `displayed` | The panel reported presenting the message. |
+| `acknowledged` | Someone dismissed the message on the panel. |
+| `expired` | The panel reported that the message's time elapsed. |
+| `blocked` | The panel could not show or keep showing the message. |
+| `superseded` | Another message replaced it. |
+| `timed_out` | Home Assistant stopped waiting for a final event. |
+
+Tracked reminders expire and aren't replayed after a restart. Use them for household reminders such as laundry or low supplies.
