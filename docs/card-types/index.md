@@ -33,6 +33,7 @@ Use this page when you know what you want the panel to do but are not sure which
 | Lock or unlock a door lock | [Lock](/card-types/locks) | `lock` |
 | Arm, disarm, or show an alarm panel | [Alarm](/card-types/alarms) | `alarm_control_panel` |
 | Start, cancel, or resume a countdown | [Timer](/card-types/timers) | `timer` |
+| Browse calendar events or see what is happening now or next | [Calendar](/card-types/calendar-events) | `calendar` |
 | Show local date, time, or date and time | [Date & Time](/card-types/calendar) | No entity required for clock modes |
 | Show another city or timezone | [World Clock](/card-types/timezones) | No entity required |
 | Show current weather or daily high/low temperatures | [Weather](/card-types/weather) | `weather` |
