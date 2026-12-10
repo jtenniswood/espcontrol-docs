@@ -97,6 +97,12 @@ data:
 
 If the native action is missing, check that the device and action appear under ESPHome. Use the companion action above if your automation needs the panel's result.
 
+### Choose an exact folder
+
+When several folders share a name, open **Developer Tools > Actions** in Home Assistant and run **EspControl: List panel pages** on the target panel. The response shows each folder's full path and its matching key. If it gives you a `next_cursor`, run the action again with that value to see more folders.
+
+Copy the key for your chosen folder and paste it into **Exact page key** in **EspControl: Open subpage**. Leave the label field blank. A key stays valid through unrelated edits. If you rename or move its folder, list the panel's pages again and copy the new key. Older firmware can still open folders by their label.
+
 ## Track the Current Page in Home Assistant
 
 Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use the EspControl companion integration, the same sensor is also available on its EspControl device. Use either copy in an automation or dashboard.
