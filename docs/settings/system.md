@@ -152,6 +152,12 @@ For early testing, look for **Nightly** on the [GitHub releases page](https://gi
 
 Nightlies are experimental prereleases. They stay separate from regular updates and Stable. To try one, export a backup, turn off **Auto Update**, and download the `.ota.bin` for your exact display model and hardware revision. Install the file with native ESPHome OTA. For a fresh USB installation, use the matching `.factory.bin` instead. Check **Current version** after the panel restarts.
 
+### Test the release channel selector
+
+On the selector test firmware, open the panel’s web setup page and choose **System > Firmware > Updates > Release channel**. Choose **Stable**, **Normal (Latest)**, or **Nightly**. Stable is the initial choice. Reopen setup after restarting the panel to check the saved selection.
+
+Changing the selection chooses the feed for the next update check. A channel needs a published feed for your exact display before it can offer an update. In this test build, an empty channel shows **Unavailable**.
+
 ### Installing an Older Version
 
 Open **Previous firmware**, choose a **Version**, and press **Install**. The panel offers up to four previous stable versions when available. Keep the setup page open during download and upload, then confirm the selected version after restart. If upload or confirmation fails, check Current version before retrying.
