@@ -71,7 +71,7 @@ EspControl scales this output to the panel's resolution. **Photo fit → Show fu
 4. Under **Expanded Image**, choose **Show full image** (Fit) or **Crop to fit** (Fill). This sizes the companion's finished image on the panel.
 5. Finish editing the field to save automatically, then let the screensaver activate.
 
-On a 10.1-inch Guition JC8012P4A1, the Camera screensaver shows the first photo immediately. As each new still photo finishes loading, the panel blends into it over one second. The clock and photo details stay readable during the fade. Press **Next** on the frame’s Home Assistant device page to try it.
+On the 10.1-inch Guition JC8012P4A1 and the 4-inch Guition 4848S040 (ESP32-S3), the Camera screensaver shows the first photo immediately. As each new still photo finishes loading, the panel blends into it over one second. The clock and photo details stay readable during the fade. Press **Next** on the frame’s Home Assistant device page to try it.
 
 The companion's **Slideshow Timer** changes the photo; the panel's timer determines when the screensaver starts. Touch the screen to wake it. See [Screensaver](/settings/sleep#screensaver) for clock overlays and Night Schedule behaviour.
 
