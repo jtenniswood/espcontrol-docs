@@ -87,3 +87,10 @@ Confirm the firmware matches the exact panel revision and use a known-good power
 - For startup, WiFi, loading screen, or Home Assistant connection problems, include a USB log from the [Collect USB Logs](/reference/collect-usb-logs) guide.
 
 Next: [Setup](/features/setup)
+
+
+## Check a panel from Home Assistant
+
+With a version of the EspControl companion integration that supports diagnostics, open **Settings > Devices & services > EspControl** and choose **Download diagnostics** from the panel's menu. The file reports whether Home Assistant could reach the configurator and whether it matched a native ESPHome device. A working configurator can still have a missing ESPHome connection. If entity search fails, also check that the panel may [perform Home Assistant actions](/getting-started/home-assistant-actions).
+
+The diagnostics report excludes the panel address, name, saved settings and credentials.
