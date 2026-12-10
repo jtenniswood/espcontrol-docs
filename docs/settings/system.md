@@ -154,9 +154,9 @@ Nightlies are experimental prereleases. They stay separate from regular updates 
 
 ### Test the release channel selector
 
-On the selector test firmware, open the panel’s web setup page and choose **System > Firmware**. Open **Release channel**, directly below **Auto updates**. Choose **Stable**, **Normal (Latest)**, or **Nightly**. The selection saves automatically. Stable is the initial choice. Reopen setup after restarting the panel to check the saved selection.
+On the selector test firmware, open the panel’s web setup page and choose **System > Firmware**. Open **Release channel**, directly below **Auto updates**. Choose **Stable**, **Standard**, or **Nightly**. The selection saves automatically. Stable is the initial choice. Reopen setup after restarting the panel to check the saved selection.
 
-Open **Firmware updates** to see the available version for the selected channel. **Normal (Latest)** uses the regular release feed for your display. Choose **Install Update** to install the offered version. Installing a regular release that predates the test selector also restores that release’s setup interface. A channel needs a published feed for your exact display before it can offer an update. In this test build, an empty channel shows **Unavailable**.
+Open **Firmware updates** to see the available version for the selected channel. Each version number starts with its channel. Changing the selection only changes the channel shown for the available version. **Standard** uses the regular release feed for your display. Choose **Install Update** to install the offered version. Installing a regular release that predates the test selector also restores that release’s setup interface. A channel needs a published feed for your exact display before it can offer an update. In this test build, an empty channel shows **Unavailable**.
 
 ### Installing an Older Version
 
