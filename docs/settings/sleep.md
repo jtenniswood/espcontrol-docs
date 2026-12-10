@@ -29,6 +29,8 @@ To turn the screen off when nobody is using it, open **Screen > Sleep & Schedule
 | **Sensor value** | A live reading, such as an EV battery level. Choose a `sensor.*` entity and optionally enter a label and unit. It uses the clock brightness settings. |
 | **Camera** | A full-screen photo or camera snapshot. Choose the image source below. |
 
+For **Clock**, **Show Wallpaper** uses your [Appearance background](/features/appearance#background), including a solid colour. Turn it off for a black background. **Wallpaper Dimming** defaults to 25% and darkens only the clock background. The clock and date remain bright. This setting applies to Timer and Sensor modes and is included in backups.
+
 ### Show photos or a camera {#show-photos-or-a-camera}
 
 <span id="photos-from-immich"></span>
