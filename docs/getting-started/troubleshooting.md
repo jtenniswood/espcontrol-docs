@@ -37,6 +37,14 @@ If saving or importing a backup fails, try opening `http://YOUR-DISPLAY-IP/?espc
 - Make sure the display and Home Assistant are on the **same WiFi network** (not a guest network or a different VLAN).
 - In Home Assistant, go to **Settings > Devices & Services > Add Integration** and search for **ESPHome**. Enter the device's IP address manually.
 
+## Home Assistant Reports a Missing ESPHome Link
+
+If **Settings > System > Repairs** shows **Link [panel name] to ESPHome**, the companion integration reached the panel's configurator on repeated checks and could not find the matching ESPHome device.
+
+Open **Settings > Devices & services** in Home Assistant and [add or reconnect the panel under ESPHome](/getting-started/install#add-to-home-assistant). Enter the panel's native API encryption key if prompted. Keep the same panel configured in EspControl. Home Assistant clears the repair as soon as it finds the matching ESPHome device.
+
+The repair requires repeated checks of the panel's identity. A configurator sign-in prompt confirms web reachability. If the panel is already listed under ESPHome, use the connection checks below.
+
 ## The Screen Shows "Home Assistant disconnected"
 
 On an already configured display, this warning appears after 60 seconds with a network connection but no Home Assistant connection. It stays visible at reduced brightness instead of entering the screensaver and clears automatically when Home Assistant reconnects.
