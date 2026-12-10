@@ -42,9 +42,12 @@ The optional [EspControl companion integration](https://github.com/jtenniswood/e
 1. Keep the panel connected through ESPHome in Home Assistant and enable actions using the steps above.
 2. Add `jtenniswood/espcontrol-integration` to HACS as a custom **Integration** repository. Install **EspControl Integration** and restart Home Assistant.
 3. In **Settings → Devices & services**, confirm the discovered EspControl display. Open **Visit** on its device page to launch the panel configurator.
-4. Start typing an entity name when setting up a card or adding a clock bar sensor or weather item. Select the matching entity from the suggestions.
+4. Open an entity field in a card or the clock bar to browse compatible entities. For example, a light field lists lights. Scroll through the areas or type a name, entity ID, device or area to filter the list.
+5. Select a result to fill the field. If two entities in the same area have the same name, use the entity ID beneath the name to tell them apart.
 
-The configurator uses the panel's existing Home Assistant connection, so you do not need to paste a Home Assistant token. You can still enter an entity ID manually. If search fails, check that the companion integration is loaded, the panel is connected to ESPHome, and Home Assistant actions are enabled for that panel.
+Home Assistant uses the area assigned to the entity, then the area of its device. **No area** groups suggestions without a known area. Hidden and disabled entities stay out of the live list.
+
+The configurator uses the panel's existing Home Assistant connection, so you do not need a Home Assistant token. Without the companion integration, you can still choose remembered entities or enter an ID such as `light.kitchen` manually. If live results are missing, check that the integration is loaded, the panel is connected to ESPHome and Home Assistant actions are enabled.
 
 ## What If I Skip This?
 

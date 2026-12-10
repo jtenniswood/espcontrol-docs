@@ -22,6 +22,8 @@ If the panel goes to sleep, wake it and capture again.
 
 The export includes a limited history of recent entries collected while Diagnostics was enabled during the current boot. Download the file before restarting the display or turning Diagnostics off, since both clear that history.
 
+If you have an EspControl checkout, you can also [follow live logs over the network](/reference/device-runtime-tests#follow-live-device-logs) while reproducing an issue.
+
 If the device setup page is unreachable or you need to record logs from startup, [collect logs over USB](/reference/collect-usb-logs).
 
 If the dashboard asks you to update the display firmware, open [System > Firmware](/settings/system#firmware) to check for a version that includes Diagnostics.
