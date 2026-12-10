@@ -40,9 +40,11 @@ You only need to do this once per device. The setting persists across firmware u
 The optional [EspControl companion integration](https://github.com/jtenniswood/espcontrol-integration) adds automatic panel discovery and lets the panel configurator search for Home Assistant entities. It requires Home Assistant 2026.8 or newer and panel firmware with native entity search support.
 
 1. Keep the panel connected through ESPHome in Home Assistant and enable actions using the steps above.
-2. Add `jtenniswood/espcontrol-integration` to HACS as a custom **Integration** repository. Install **EspControl Integration** and restart Home Assistant.
+2. Add `jtenniswood/espcontrol-integration` to HACS as a custom **Integration** repository. Install the latest numbered release of **EspControl Integration** and restart Home Assistant.
 3. In **Settings → Devices & services**, confirm the discovered EspControl display. Open **Visit** on its device page to launch the panel configurator.
 4. Start typing an entity name when setting up a card or adding a clock bar sensor or weather item. Select the matching entity from the suggestions.
+
+When HACS offers an update, you can check what changed in the [integration release notes](https://github.com/jtenniswood/espcontrol-integration/releases).
 
 The configurator uses the panel's existing Home Assistant connection, so you do not need to paste a Home Assistant token. You can still enter an entity ID manually. If search fails, check that the companion integration is loaded, the panel is connected to ESPHome, and Home Assistant actions are enabled for that panel.
 
