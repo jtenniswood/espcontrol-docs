@@ -59,6 +59,8 @@ Camera and Media Cover Art cards share a panel-wide limit. Count cards on the ho
 
 JPEG, PNG, BMP and GIF images are supported. One visible card can play an animated GIF at a time. Other GIF cards show their first frame. Tap one to play it in the expanded view. The Camera screensaver also plays GIFs.
 
+On the 4-inch S3, if Home Assistant reports a GIF larger than 2 MiB, the panel can show a still preview when the first frame fits in the download buffer.
+
 For animated weather radar or other GIFs, keep the image within **409,600 pixels** in total (for example, 640 × 640), **1,024 pixels** per side and **512 frames**. A smaller image is easier for the panel to load.
 
 ## Troubleshooting
