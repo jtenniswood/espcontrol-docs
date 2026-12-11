@@ -73,6 +73,14 @@ On fixed-layout firmware, edit the existing **Temperature** item to choose its s
 
 <span id="system"></span>
 
+## Wi-Fi
+
+On a Wi-Fi display with supported firmware, open **System > Wi-Fi** while the display is reachable. The **Wi-Fi network** selector shows the configured network. Choose **Scan networks**, then open **Wi-Fi network** to select a result. The editor shows how many networks it found. If it finds none, it retries once and keeps the previous choices available. For a hidden network, select **Enter a network name…**. Leave the masked password untouched to keep it, type a replacement, or clear the field for an open network.
+
+Choose **Save network** to save the settings and restart the display. Join the selected network on your phone or computer and reopen the display’s setup page. The display may receive a new IP address. Your layout stays on the display, and Wi-Fi credentials are excluded from configuration backups.
+
+While the display is connecting to Wi-Fi, the touchscreen shows the connection status and the screensaver stays off. If the network is unavailable or the password is incorrect, the setup hotspot appears after about 90 seconds. Join the hotspot named on the touchscreen, open `http://192.168.4.1` if the setup page does not appear automatically, and save the correct network details. [Wi-Fi setup](/getting-started/install#connect-to-wifi)
+
 ## Device Name
 
 1. Open **System > General > Device Name** and enter a name such as **Kitchen**.
