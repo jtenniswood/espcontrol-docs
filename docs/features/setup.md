@@ -90,7 +90,7 @@ Use **System > Device Name > Save & Restart**. Follow [Rename your panel](/setti
 
 ## Home Assistant Settings
 
-Use **System > Home Assistant Settings** if camera images or media artwork fail to load. Follow [Connect images and artwork](/settings/system#home-assistant-settings).
+Use **System > Services > Home Assistant** if camera images or media artwork fail to load. Follow [Connect images and artwork](/settings/system#home-assistant-settings).
 
 ## Restart From Home Assistant
 
