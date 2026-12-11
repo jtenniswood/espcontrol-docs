@@ -71,7 +71,7 @@ On a Wi-Fi display with supported firmware, open **System > Wi-Fi** while the di
 
 Choose **Save network** to save the settings and restart the display. Join the selected network on your phone or computer and reopen the display’s setup page. The display may receive a new IP address. Your layout stays on the display, and Wi-Fi credentials are excluded from configuration backups.
 
-If the display cannot connect, wait about 90 seconds for the setup hotspot. Join the hotspot named on the touchscreen, open `http://192.168.4.1` if the setup page does not appear automatically, and save the correct network details. [Wi-Fi setup](/getting-started/install#connect-to-wifi)
+While the display is connecting to Wi-Fi, the touchscreen shows the connection status and the screensaver stays off. If the network is unavailable or the password is incorrect, the setup hotspot appears after about 90 seconds. Join the hotspot named on the touchscreen, open `http://192.168.4.1` if the setup page does not appear automatically, and save the correct network details. [Wi-Fi setup](/getting-started/install#connect-to-wifi)
 
 ## Device Name
 
