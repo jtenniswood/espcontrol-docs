@@ -48,3 +48,7 @@ If you have an EspControl checkout, you can also [follow live logs over the netw
 If the device setup page is unreachable or you need to record logs from startup, [collect logs over USB](/reference/collect-usb-logs).
 
 If the dashboard asks you to update the display firmware, open [System > Firmware](/settings/system#firmware) to check for a version that includes Diagnostics.
+
+## Check memory in Home Assistant
+
+On the device page provided by the EspControl Integration, **Memory: Heap Largest Block** and **Memory: PSRAM Largest Block** show the size of the largest free block in kilobytes (kB). **Memory: Heap Free** and **Memory: PSRAM Free** show the percentage of memory available in each pool.
