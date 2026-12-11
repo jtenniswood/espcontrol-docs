@@ -10,7 +10,7 @@ Open **System** on your [device setup page](/features/setup).
 | Section | Controls |
 | --- | --- |
 | **General** | Device Name, Language, Time, Temperature, Media |
-| **Services** | Home Assistant Settings, MCP Server |
+| **Services** | Home Assistant, MCP Server |
 | **Device** | Firmware, Backup, Battery (on supported displays), Diagnostics, Factory Reset |
 
 On older firmware, look for **Preferences** and **System** section headings.
@@ -211,9 +211,9 @@ Ethernet-only builds with the Wi-Fi co-processor disabled do not expose these co
 
 Refresh the setup page and check firmware availability for your model. New card types and settings can require both an updated editor and updated panel firmware.
 
-## Home Assistant Settings
+## Home Assistant {#home-assistant-settings}
 
-Leave **System > Services > Home Assistant Settings > Connection** on **Automatic** for normal local installations. The panel discovers a local Home Assistant image endpoint and shows its address, source, and health.
+Leave **System > Services > Home Assistant > Connection** on **Automatic** for normal local installations. The panel discovers a local Home Assistant image endpoint and shows its address, source, and health.
 
 If controls work but images do not:
 

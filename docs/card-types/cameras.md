@@ -66,7 +66,7 @@ For animated weather radar or other GIFs, keep the image within **409,600 pixels
 | What you see | What to check |
 |---|---|
 | **Configure** | Enter a `camera.*` or `image.*` entity and save the card. |
-| **Unavailable** or stuck on **Loading** | Open the entity in Home Assistant. If its picture works there, check that the panel can reach the configured host, protocol and port in [Home Assistant Settings](/settings/system#home-assistant-settings). |
+| **Unavailable** or stuck on **Loading** | Open the entity in Home Assistant. If its picture works there, check that the panel can reach the configured host, protocol and port in [Home Assistant](/settings/system#home-assistant-settings). |
 | HTTP 403 in the panel logs | Check whether Home Assistant has [banned the panel’s IP address](https://www.home-assistant.io/integrations/http/#ip-filtering-and-banning). If it is listed in `/config/ip_bans.yaml`, remove its entry and restart Home Assistant. |
 | **Too many** | Remove a Camera or Media Cover Art card to free a slot. Moving it to a subpage still counts toward the same limit. |
 | The picture is cropped | Choose **Image Settings > Image fit > Show full image**. |
