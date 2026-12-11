@@ -43,6 +43,34 @@ The entity picker labels verified duplicates as **EspControl mirror of** followe
 
 To choose another type for a new card, close its settings and start again from the empty slot. Local cards such as Clock, Screen Lock, and Internal Switches do not need a Home Assistant entity; check the [card guide](/card-types/) for requirements.
 
+## Supporting Information
+
+Some cards show a live value or status below the card name on the home screen and subpages. In **Layout**, select a card and choose **Edit**. Open the **Supporting Information** dropdown under **Card Settings**. **Off** is the first option and hides the supporting line. The other options depend on the card and mode.
+
+- [Climate](/card-types/climate) labels **Auto** with the reading it will show. You can also explicitly choose status, a temperature that differs from the top reading, fan mode, or preset.
+- [Cover](/card-types/covers) shows the open percentage in **All Controls** and **Slider: Position**, or the tilt percentage in **Slider: Tilt**. Choose **Supporting Information → Off** to hide the line.
+- [Lights](/card-types/lights) and [Fans](/card-types/fans) offer live readings in **All Controls**. [Timer](/card-types/timers) and [Media All Controls](/card-types/media) can show status. The defaults are **Brightness**, **Speed**, **Status**, and **Playback State**, respectively. Choose **Off** to hide the line.
+- [Doors & Windows](/card-types/doors-windows) and [Presence](/card-types/presence) have a **Show Status** toggle. One-tap [Garage Door](/card-types/garage-doors) and [Gate](/card-types/gates) cards offer **Supporting Information → Status**.
+- [Sliders](/card-types/sliders), [Option Select](/card-types/option-select), and [Fan Preset](/card-types/fans#how-it-works-on-the-panel) show the current value or selection below the name.
+
+| Card or mode | Additional options |
+|---|---|
+| **Switch**, **Action**, **Subpage**, **Sensor**, and **Local Sensor** | **Active reading** uses the Switch card’s **Active Display** sensor while the switch is active. **State entity reading** uses the entity configured on an Action or Subpage. **Sensor reading** and **Local reading** show the value from the selected sensor below the name. |
+| **Cover** | **All Controls** offers **Position**, **Tilt**, and **Status**. **Toggle** and one-tap commands can show the cover's reported status or position. |
+| **Climate** | **Fan Mode** and **Preset** show the mode reported by the climate entity. |
+| **Fan Switch**, **Direction**, **Oscillation**, **Light Switch**, and **Internal Relay Switch** | Switches can show **Power state**. Fan **Direction** and **Oscillation** cards can show their current values below the name. |
+| **Lock** and **Alarm** one-tap commands | **Status** shows the state reported by Home Assistant. |
+| [Vacuum](/card-types/vacuum) and [Lawn Mower](/card-types/lawn-mower) | **Status** shows the robot state. **Battery** uses the optional Home Assistant battery sensor or the robot’s legacy battery reading. |
+| [Media](/card-types/media) | **Speaker Group** offers **Speaker Count**. **Play/Pause** and **Track Position** offer **Playback State**. **Track Position** also offers **Track title**. Track, Album, and Playlist shortcuts offer **Source**, **Destination Player**, and **Media Type**. |
+| [Weather → Current Conditions](/card-types/weather) | **Temperature**, **Feels like**, and **Humidity** use readings available from the weather entity. |
+| [Camera / Image](/card-types/cameras) | **Last loaded** measures time since the panel loaded the picture. **Image age** uses the provider timestamp for the picture shown from an `image.*` entity. |
+| **Timer** | **Status** is the default. **Finishes at** shows the local finish time while the timer runs. |
+| **Screen Lock** | **Show Status** adds the local lock state below the name. |
+
+Brightness and colour temperature sliders, fan speed and preset cards, generic sliders, and Option Select can hide their existing supporting line with **Off**.
+
+On a **1×1** card, supporting information uses one line below a one-line title. The panel clips long text to keep it clear of the icon or main reading. With **Off** selected, the title can wrap onto additional lines within the available space. Larger cards can also fit more title lines.
+
 <span id="moving-cards"></span>
 <span id="card-sizes"></span>
 

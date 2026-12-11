@@ -18,6 +18,8 @@ Use a **Camera Card** to see the latest picture from a doorbell, driveway camera
 
 To identify the camera on screen, enter a **Name** and enable **Show Label**. The name also appears in the clock bar when you open the picture.
 
+Under **Card Settings > Supporting Information**, choose **Last loaded** to see when the panel last loaded the picture. For an `image.*` entity, **Image age** uses its Home Assistant image timestamp when available. Choose **Off** to hide the line.
+
 ## Refreshing Camera Images
 
 By default the panel updates the snapshot when Home Assistant reports a change. For a `camera.*` entity, use **Refresh Settings > Camera refresh** to choose when the panel requests another picture.
