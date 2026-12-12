@@ -12,7 +12,13 @@ A Weather card shows current conditions, a forecast or a reading from your own w
 1. On your panel’s [setup page](/features/setup#set-up-your-first-controls), open **Layout**, select an empty **+** slot and choose **Weather**.
 2. Choose a **Type**. For example, to see tomorrow’s high and low, choose **Forecast** and set **Period** to **Tomorrow**.
 3. Enter your **Weather Entity**, such as `weather.forecast_home`, or select your sensor if you chose **Sensor**. For forecasts and predicted rainfall, [enable Home Assistant actions for the panel](/getting-started/home-assistant-actions).
-4. Select **Save**, then **Apply Configuration**. Tap a forecast card on the panel to see daily highs and lows, wind and rain where available.
+4. Select **Save**, then **Apply Configuration**.
+
+## Read the daily forecast
+
+Tap a forecast card on the panel. Swipe left to see later days and right to go back. The forecast shows up to eight days. If your provider includes the current day, it appears as **Today**.
+
+The upper line connects daily highs and the lower line connects daily lows. The shaded band shows the temperature range. A gap means a reading is missing. Below the graph, the wind icon shows wind speed. The drop shows the chance of precipitation and the expected amount, when available.
 
 ![Example panel with current conditions, today’s and tomorrow’s forecasts, and a multi-day forecast](/images/weather-device-mockup.webp)
 
