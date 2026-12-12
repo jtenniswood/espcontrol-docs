@@ -35,7 +35,7 @@ For a numeric Home Assistant sensor, open **Card Settings**, select **Line** or 
 
 A small card shows a trend line or bars between the reading and its label. For scale and time labels, use a card at least two columns wide and two rows tall. The right edge is the latest reading. If the graph is missing, shorten a long label or turn off **Large Sensor Numbers** to free up space.
 
-The editor uses sample data. The panel builds its own history from live readings, including while you are on another page. It does not fetch past readings from Home Assistant. A new line starts with a dot. Wait one sampling interval for the first segment. Unavailable samples leave gaps. Restarting the panel or reloading the card configuration clears the history.
+The editor uses sample data. The panel builds its own history from live readings, including while you are on another page. It does not fetch past readings from Home Assistant. A new line starts with a dot. Wait one sampling interval for the first segment. The graph starts with space for five intervals and expands to the selected time span as readings arrive. For example, a one-hour graph shows five minutes at first. Unavailable samples leave gaps. Restarting the panel or reloading the card configuration clears the history.
 
 
 ## Conditional Colours
