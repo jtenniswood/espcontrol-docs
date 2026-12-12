@@ -1,26 +1,44 @@
 ---
 title: "GPIO Relay Cards"
-description: "Configure opt-in GPIO controls for external relay modules on the 7-inch JC1060P470."
+description: "Reserve ESPHome pins for external relay modules on compatible EspControl panels."
 ---
 
 # GPIO Relay
 
 GPIO Relay cards control external relay modules locally, without Home Assistant. They are separate from [Internal Switches](/card-types/internal-relays), which operate a panel's built-in relays.
 
-This feature supports the **7-inch JC1060P470 original and V2 panels**. GPIO relay support is disabled by default and no pins are assigned automatically.
+GPIO Relay is an advanced option for [manual ESPHome installs](/getting-started/manual-esphome-setup). The standard EspControl firmware leaves the feature off.
+
+## Reserve pins in ESPHome
+
+| Display | Expansion GPIOs supported by EspControl |
+| --- | --- |
+| Guition JC1060P470 (7-inch original, V2 and V3) | GPIO1, GPIO2, GPIO3 |
+| Guition JC8012P4A1 (10.1-inch original, V2 and V3) | GPIO2, GPIO3, GPIO4 |
+| Waveshare ESP32-P4-86 Panel | GPIO2, GPIO3, GPIO4 |
+
+In ESPHome Device Builder, edit the panel's existing manual-install YAML. Add the pins you plan to use to a top-level `espcontrol:` section. If the file already has that section, add the setting to it. For example, to reserve two pins:
+
+```yaml
+espcontrol:
+  gpio_relay_pins:
+    - GPIO2
+    - GPIO3
+```
+
+Reserve only the pins you intend to use. ESPHome checks for conflicts with other components in the YAML. Validate the configuration and install the resulting firmware. Keep using your manual YAML to build future updates so the pin reservation stays in effect.
 
 ## Set up the controls
 
-1. Open **System → Advanced → GPIO Relays**.
-2. Enable **GPIO relay controls**.
-3. Choose a **GPIO pin** for each control you need and optionally give it a name. GPIO **1, 2, and 3** are supported; each pin can belong to only one control. Leave unused controls **Not configured**.
-4. Enable **Active low** only if the connected relay module requires a low signal to turn on.
-5. Select **Save GPIO settings**. Saving turns all GPIO controls off.
-6. Add a **GPIO Relay** card and choose the configured control. Select **Switch** to toggle it or **Push Button** for a 200 ms pulse.
+1. On the display's web page, open **System → Advanced → GPIO Relays**.
+2. Enable **Arm GPIO relay outputs** and assign one of your reserved pins to each control you need. Each pin can belong to one control. Leave unused controls **Not configured**.
+3. Optionally name each control. Enable **Active low** if the relay module turns on at a low signal.
+4. Select **Save GPIO settings**. Saving turns all GPIO controls off.
+5. Add a **GPIO Relay** card and choose the configured control. Select **Switch** to toggle it or **Push Button** for a 200 ms pulse.
 
 Use a compatible external relay driver or module. GPIO pins provide control signals and cannot power a relay coil directly. Check your exact board's connector pinout and relay module requirements before connecting hardware. These pins cannot simultaneously serve another custom ESPHome peripheral.
 
-Outputs start off after a restart. Disabling the feature turns outputs off and releases the pins. Unassigned controls do nothing. The card becomes available after at least one pin is configured and support is enabled.
+EspControl initializes assigned outputs to their off level at startup. Disarming in the web editor turns outputs off and releases them with a pull in the inactive direction. The card picker offers GPIO Relay after at least one output is armed. To remove the feature, disarm the outputs first, remove `gpio_relay_pins` from YAML, and reinstall the firmware. If a new pin list excludes a previously assigned pin, configure the controls again.
 
 GPIO assignments and polarity settings stay on the physical display and are not included in card configuration backups. A restored GPIO Relay card refers to the destination display's control number; check its pin assignment before using it. Factory/customization resets clear GPIO settings.
 

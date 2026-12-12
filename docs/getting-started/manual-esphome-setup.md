@@ -134,6 +134,10 @@ substitutions:
 
 This protects the local web page, but it is not a replacement for normal network security, so do not expose the display directly to the internet.
 
+## Advanced GPIO Relay Cards
+
+On a compatible panel, add `espcontrol.gpio_relay_pins` to your device YAML to reserve expansion pins for external relays. See the [GPIO Relay guide](/card-types/gpio-relays) for supported display models and setup.
+
 ## Advanced: Add Your Own Icons
 
 The icon picker includes about 500 built-in icons. When you compile the firmware yourself, you can add any other icon from [Material Design Icons](https://pictogrammers.com/library/mdi/).
