@@ -27,6 +27,8 @@ A Weather card shows current conditions, a forecast or a reading from your own w
 | Rainfall | **Rainfall → Forecast** for today’s predicted amount, or **Rainfall → Sensor** for a measured amount, such as `sensor.rainfall_today`. |
 | Visibility | **Visibility** with your weather entity. |
 
+On a **Current Conditions** card, choose **Temperature**, **Feels like** or **Humidity** under **Supporting Information** to show that reading below the condition. **Off** hides the line.
+
 ## If a reading is missing
 
 **Forecast unavailable** means the panel has no forecast for the selected day. Check that your weather entity has a daily forecast in Home Assistant and that actions are enabled for this panel. **Last forecast** means the panel is showing the last successful update.

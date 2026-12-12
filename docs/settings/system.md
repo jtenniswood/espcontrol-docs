@@ -5,17 +5,25 @@ description: Configure EspControl language, time, temperature units, device nami
 
 # System Settings
 
-Open **System** on your [device setup page](/features/setup) to manage preferences and device controls.
+Open **System** on your [device setup page](/features/setup).
+
+| Section | Controls |
+| --- | --- |
+| **General** | Device Name, Language, Time, Temperature, Media |
+| **Services** | Home Assistant, MCP Server |
+| **Device** | Firmware, Backup, Battery (on supported displays), Diagnostics, Factory Reset |
+
+On older firmware, look for **Preferences** and **System** section headings.
 
 Set your timezone first. Use **Apply Configuration** for changes that require a restart. Export a backup before resetting or changing firmware versions. Naming, firmware installation, and reset controls have their own restart steps; some controls require supported hardware or firmware.
 
-## Preferences
+<span id="preferences"></span>
 
-Open **System > Preferences** for language, local time, temperature units, and forecast order.
+## General
 
 ### Language
 
-1. Open **System > Preferences > Language** on your [device setup page](/features/setup).
+1. Open **System > General > Language** on your [device setup page](/features/setup).
 2. Choose a language from the list included in your firmware.
 3. Choose **Apply Configuration**, then check the panel's built-in labels.
 
@@ -27,7 +35,7 @@ For a missing language or incorrect translation, [open a GitHub issue](https://g
 
 ### Time
 
-Open **System > Preferences > Time** on your [device setup page](/features/setup).
+Open **System > General > Time** on your [device setup page](/features/setup).
 
 1. Set **Timezone** to **Auto (Home Assistant)** to follow Home Assistant, or choose a fixed timezone.
 2. Choose **Clock Format > 12-hour** or **24-hour**. The 12-hour display has no AM/PM suffix; 24-hour is the default.
@@ -46,11 +54,11 @@ Add or remove a **Clock** element in **Layout** to show or hide the time. On fix
 
 ### Temperature
 
-Open **System > Preferences > Temperature** on your [device setup page](/features/setup). Set **Temperature Unit** to **Auto**, **°C**, or **°F**. Auto selects °F for US and US-territory timezones, otherwise °C.
+Open **System > General > Temperature** on your [device setup page](/features/setup). Set **Temperature Unit** to **Auto**, **°C**, or **°F**. Auto selects °F for US and US-territory timezones, otherwise °C.
 
 #### Forecast Order
 
-In **System > Preferences > Temperature**, find **Forecast Order** directly below **Temperature Unit**.
+In **System > General > Temperature**, find **Forecast Order** directly below **Temperature Unit**.
 
 - **High/Low** is the default and shows the high first, for example **19°/10°**.
 - **Low/High** shows the low first, for example **10°/19°**.
@@ -65,9 +73,17 @@ On fixed-layout firmware, edit the existing **Temperature** item to choose its s
 
 <span id="system"></span>
 
+## Wi-Fi
+
+On a Wi-Fi display with supported firmware, open **System > Wi-Fi** while the display is reachable. The **Wi-Fi network** selector shows the configured network. Choose **Scan networks**, then open **Wi-Fi network** to select a result. The editor shows how many networks it found. If it finds none, it retries once and keeps the previous choices available. For a hidden network, select **Enter a network name…**. Leave the masked password untouched to keep it, type a replacement, or clear the field for an open network.
+
+Choose **Save network** to save the settings and restart the display. Join the selected network on your phone or computer and reopen the display’s setup page. The display may receive a new IP address. Your layout stays on the display, and Wi-Fi credentials are excluded from configuration backups.
+
+While the display is connecting to Wi-Fi, the touchscreen shows the connection status and the screensaver stays off. If the network is unavailable or the password is incorrect, the setup hotspot appears after about 90 seconds. Join the hotspot named on the touchscreen, open `http://192.168.4.1` if the setup page does not appear automatically, and save the correct network details. [Wi-Fi setup](/getting-started/install#connect-to-wifi)
+
 ## Device Name
 
-1. Open **System > Device Name** and enter a name such as **Kitchen**.
+1. Open **System > General > Device Name** and enter a name such as **Kitchen**.
 2. Check the address preview, then choose **Save & Restart**.
 3. Reopen the setup page using the new address or the current IP shown before restart.
 
@@ -77,11 +93,11 @@ Home Assistant entity IDs stay unchanged, and a name set manually in Home Assist
 
 ## MCP Server
 
-Open **System > MCP Server** and turn on **Allow AI layout access** to let your AI assistant read the layout and draft changes for this display. The switch is off by default and saves immediately. Turning it off also blocks review and approval of pending drafts. Open **Setup prompt** and select **Copy prompt** to paste it into your AI assistant. Open **Manual setup** for the server URL or use the **Setup guide** for client-specific steps.
+Open **System > Services > MCP Server** and turn on **Allow AI layout access** to let your AI assistant read the layout and draft changes for this display. The switch is off by default and saves immediately. Turning it off also blocks review and approval of pending drafts. Open **Setup prompt** and select **Copy prompt** to paste it into your AI assistant. Open **Manual setup** for the server URL or use the **Setup guide** for client-specific steps.
 
 ## Backup
 
-Open **System > Backup** on your [device setup page](/features/setup).
+Open **System > Device > Backup** on your [device setup page](/features/setup).
 
 ### Save a Backup
 
@@ -97,7 +113,7 @@ With the EspControl companion integration installed, Home Assistant can save eac
 2. Turn on **Save a daily panel backup**. If the panel's web configurator requires sign-in, enter its web username and password.
 3. Save the settings. Home Assistant attempts the first backup immediately and checks hourly. If the panel is offline or busy, it retries while Home Assistant is running. After a restart it catches up for the current day.
 
-The settings dialog shows this panel's folder under `espcontrol_backups/` in the Home Assistant configuration directory. On Home Assistant OS, find it under `/config/espcontrol_backups/` using your usual configuration file access. Each panel keeps its seven most recent successful daily files, named `YYYY-MM-DD.json`. To recover a layout, copy the dated file to your computer and select it under **System > Backup > Import** on the panel. Keep these files private because card settings can contain passwords.
+The settings dialog shows this panel's folder under `espcontrol_backups/` in the Home Assistant configuration directory. On Home Assistant OS, find it under `/config/espcontrol_backups/` using your usual configuration file access. Each panel keeps its seven most recent successful daily files, named `YYYY-MM-DD.json`. To recover a layout, copy the dated file to your computer and select it under **System > Device > Backup > Import** on the panel. Keep these files private because card settings can contain passwords.
 
 To stop scheduled backups, turn the option off for that panel. Existing files remain available. If today's file is missing, check **Settings > System > Logs** for the panel's backup error. HTTP 401 means its web credentials need attention. If Home Assistant reports an invalid native layout document, the export did not pass the saved-layout checks. The previous backup stays available. Check the panel's firmware and try **Back up panel now** again.
 
@@ -146,7 +162,7 @@ A backup from a compatible, different-sized panel can change the visible layout.
 ### Copy a Layout to Another Panel
 
 1. Export the source panel's backup, or use a saved native panel backup from Home Assistant.
-2. On the destination panel, open **System > Backup > Copy layout** and select the file.
+2. On the destination panel, open **System > Device > Backup > Copy layout** and select the file.
 3. Compare the current and proposed home screens, then review the card positions inside any folders. The preview uses the destination's screen size and orientation. It flags unsupported cards and layouts that cannot fit. It also lists Home Assistant entities that are disabled, unavailable, absent from the catalogue or could not be verified.
 4. Choose **Replace layout** to apply it. Save a backup of the destination first if you want to keep its existing layout. If someone edits the destination while you review, open the file again to get a fresh preview.
 
@@ -166,7 +182,7 @@ A backup must also fit the destination panel's saved-configuration storage. If I
 
 ## Firmware
 
-Open **System > Firmware** on your [device setup page](/features/setup). [Export a backup](/settings/system#backup) before changing versions.
+Open **System > Device > Firmware** on your [device setup page](/features/setup). [Export a backup](/settings/system#backup) before changing versions.
 
 ### Update Your Panel
 
@@ -203,9 +219,9 @@ Ethernet-only builds with the Wi-Fi co-processor disabled do not expose these co
 
 Refresh the setup page and check firmware availability for your model. New card types and settings can require both an updated editor and updated panel firmware.
 
-## Home Assistant Settings
+## Home Assistant {#home-assistant-settings}
 
-Leave **System > Home Assistant Settings > Connection** on **Automatic** for normal local installations. The panel discovers a local Home Assistant image endpoint and shows its address, source, and health.
+Leave **System > Services > Home Assistant > Connection** on **Automatic** for normal local installations. The panel discovers a local Home Assistant image endpoint and shows its address, source, and health.
 
 If controls work but images do not:
 
@@ -222,7 +238,7 @@ For HTTPS, use a host matching its certificate. A self-signed certificate must b
 
 Some Guition JC8012P4A1 (10.1") units ship with an IP5306-based battery add-on board. EspControl can show a battery icon in the top bar for these units, but the wiring (GPIO52, post-divider voltage range) is based on community and third-party BSP reports and has **not** been confirmed by the firmware maintainer. It may not work, or may read incorrectly, on every unit.
 
-Because of this, the feature is off by default and only appears in **System > Battery** on JC8012P4A1 panels.
+Because of this, the feature is off by default and only appears in **System > Device > Battery** on JC8012P4A1 panels.
 
 - **Enable battery support** - turns battery readings and the battery icon in the top bar on or off. While this setting is off, the "Battery" diagnostic entity in Home Assistant is unavailable. When enabled, its percentage is estimated from the raw ADC voltage using a linear approximation between an empty and full voltage.
 
@@ -230,11 +246,11 @@ If the icon shows the wrong level, or your unit does not have the battery add-on
 
 ## Diagnostics
 
-Open **System > Diagnostics** to save a screenshot of the physical display or download recent device logs. [Enable and use Diagnostics](/settings/diagnostics)
+Open **System > Device > Diagnostics** to save a screenshot of the physical display or download recent device logs. [Enable and use Diagnostics](/settings/diagnostics)
 
 ## Factory Reset {#reset-the-display}
 
-Open **System > Factory Reset**, choose **Save backup**, then select and confirm a reset:
+Open **System > Device > Factory Reset**, choose **Save backup**, then select and confirm a reset:
 
 | Option | What is removed | What is kept |
 |---|---|---|

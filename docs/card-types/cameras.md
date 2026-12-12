@@ -18,6 +18,8 @@ Use a **Camera Card** to see the latest picture from a doorbell, driveway camera
 
 To identify the camera on screen, enter a **Name** and enable **Show Label**. The name also appears in the clock bar when you open the picture.
 
+Under **Card Settings > Supporting Information**, choose **Last loaded** to see when the panel last loaded the picture. For an `image.*` entity, **Image age** uses its Home Assistant image timestamp when available. Choose **Off** to hide the line.
+
 ## Refreshing Camera Images
 
 By default the panel updates the snapshot when Home Assistant reports a change. For a `camera.*` entity, use **Refresh Settings > Camera refresh** to choose when the panel requests another picture.
@@ -66,7 +68,7 @@ For animated weather radar or other GIFs, keep the image within **409,600 pixels
 | What you see | What to check |
 |---|---|
 | **Configure** | Enter a `camera.*` or `image.*` entity and save the card. |
-| **Unavailable** or stuck on **Loading** | Open the entity in Home Assistant. If its picture works there, check that the panel can reach the configured host, protocol and port in [Home Assistant Settings](/settings/system#home-assistant-settings). |
+| **Unavailable** or stuck on **Loading** | Open the entity in Home Assistant. If its picture works there, check that the panel can reach the configured host, protocol and port in [Home Assistant](/settings/system#home-assistant-settings). |
 | HTTP 403 in the panel logs | Check whether Home Assistant has [banned the panel’s IP address](https://www.home-assistant.io/integrations/http/#ip-filtering-and-banning). If it is listed in `/config/ip_bans.yaml`, remove its entry and restart Home Assistant. |
 | **Too many** | Remove a Camera or Media Cover Art card to free a slot. Moving it to a subpage still counts toward the same limit. |
 | The picture is cropped | Choose **Image Settings > Image fit > Show full image**. |
