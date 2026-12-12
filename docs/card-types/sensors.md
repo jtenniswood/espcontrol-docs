@@ -25,6 +25,30 @@ A Sensor card is read-only. It displays a Home Assistant `sensor`, `binary_senso
 
 Choose **Lit When Active** when an active status should use the on colour. It is not available for Time cards. Numeric cards treat values above zero as active; Text and Icon cards follow recognised Home Assistant active states.
 
+## Show a trend graph
+
+For a numeric Home Assistant sensor, open **Card Settings**, select **Line** or **Bars** under **Graph** and save the card. Leave **Graph** set to **Off** to show only the reading and label.
+
+- **Time span** sets how much history fits on the card. Choose **1 hour** for one-minute samples, **6 hours** for five-minute samples, or **24 hours** for twenty-minute samples.
+- **Graph colour** follows the reading colour automatically. Choose **Custom** to pick a different colour.
+- **Graph scale** adjusts to the values by default. Choose **Fixed** and enter a minimum and maximum to compare readings against the same range over time. Values beyond the range appear at the edge of the graph. The number still shows the actual reading.
+
+A small card shows a trend line or bars between the reading and its label. For scale and time labels, use a card at least two columns wide and two rows tall. The right edge is the latest reading. If the graph is missing, shorten a long label or turn off **Large Sensor Numbers** to free up space.
+
+### Where the graph data comes from
+
+The editor shows sample data. On the display, the number and the rightmost point follow the live sensor.
+
+With the matching **EspControl integration** installed alongside ESPHome, the panel requests past readings from Home Assistant History when it connects or the layout changes. Home Assistant sends up to 72 samples per graph over the existing ESPHome connection. The panel checks again about every five minutes. You do not need to enter a Home Assistant token on the display.
+
+The integration also samples each requested sensor once a minute, even if the panel disconnects. It keeps up to 24 hours of readings in Home Assistant’s memory. This lets the panel recover recent readings on reconnect when History is delayed. If a value has stayed steady, the graph can show it back to the time Home Assistant says it last changed.
+
+Sampling starts with the first graph request. It stops when no linked panel has requested that sensor for the selected time span. The integration can track 128 distinct sensors at once. Restarting Home Assistant clears these in-memory samples. Older gaps can only be filled if History later supplies the missing readings.
+
+Keep the panel linked in both integrations and make sure the sensor has data in Home Assistant’s **History** view. Home Assistant must be able to reach its own History endpoint locally. For direct HTTPS installations, configure a trusted internal HTTPS URL. The panel clock needs to be synchronised.
+
+The panel keeps collecting live readings while you view other pages. These fill any gaps in the integration’s response and work even without the companion. A new graph with no history starts with a dot and space for five intervals. Wait one interval for the first line segment. Gaps remain where neither source has a reading. Restarting the panel or reloading its configuration clears local samples and prompts another history request.
+
 ## Conditional Colours
 
 Open **Colours** on a Home Assistant Sensor card and select **Conditional**. Numeric cards offer a **Thresholds** mode. Enter a lower and upper threshold in the sensor's reported units and pick a colour for each range. Both boundaries belong to the middle range. For example, set 35 and 65 on a humidity sensor, with red outside that range and green within it. Select **Static** and save to use the card’s regular colours.
