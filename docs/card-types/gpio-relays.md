@@ -15,9 +15,10 @@ GPIO Relay is an advanced option for [manual ESPHome installs](/getting-started/
 | --- | --- |
 | Guition JC1060P470 (7-inch original, V2 and V3) | GPIO1, GPIO2, GPIO3 |
 | Guition JC8012P4A1 (10.1-inch original, V2 and V3) | GPIO2, GPIO3, GPIO4 |
+| Guition JC4880P443 (4.3-inch original and V3) | GPIO28, GPIO29, GPIO30 |
 | Waveshare ESP32-P4-86 Panel | GPIO2, GPIO3, GPIO4 |
 
-In ESPHome Device Builder, edit the panel's existing manual-install YAML. Add the pins you plan to use to a top-level `espcontrol:` section. If the file already has that section, add the setting to it. For example, to reserve two pins:
+In ESPHome Device Builder, edit the panel's existing manual-install YAML. Add the pins you plan to use to a top-level `espcontrol:` section. If the file already has that section, add the setting to it. For example, a 7-inch panel can reserve two pins:
 
 ```yaml
 espcontrol:
