@@ -35,8 +35,15 @@ For a numeric Home Assistant sensor, open **Card Settings**, select **Line** or 
 
 A small card shows a trend line or bars between the reading and its label. For scale and time labels, use a card at least two columns wide and two rows tall. The right edge is the latest reading. If the graph is missing, shorten a long label or turn off **Large Sensor Numbers** to free up space.
 
-The editor uses sample data. The panel builds its own history from live readings, including while you are on another page. It does not fetch past readings from Home Assistant. A new line starts with a dot. Wait one sampling interval for the first segment. The graph starts with space for five intervals and expands to the selected time span as readings arrive. For example, a one-hour graph shows five minutes at first. Unavailable samples leave gaps. Restarting the panel or reloading the card configuration clears the history.
+### Where the graph data comes from
 
+The editor shows sample data. On the display, the number and the rightmost point follow the live sensor.
+
+With the matching **EspControl integration** installed alongside ESPHome, the panel requests past readings from Home Assistant History when it connects or the layout changes. Home Assistant sends up to 72 samples per graph over the existing ESPHome connection. The panel checks again about every five minutes. You do not need to enter a Home Assistant token on the display.
+
+Keep the panel linked in both integrations and make sure the sensor has data in Home Assistant’s **History** view. Home Assistant must be able to reach its own History endpoint locally. For direct HTTPS installations, configure a trusted internal HTTPS URL. The panel clock needs to be synchronised.
+
+If the companion is missing, History is unavailable or part of the requested time span is missing, the panel uses live readings it has collected, even when you are viewing another page. A new graph with no history starts with a dot and space for five intervals. Wait one interval for the first line segment. Gaps remain where neither source has a reading. Restarting the panel or reloading its configuration clears local samples and prompts another history request.
 
 ## Conditional Colours
 
