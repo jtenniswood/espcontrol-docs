@@ -203,6 +203,12 @@ Built-in updates install released binaries. For custom ESPHome YAML, turn **Auto
 
 **JC8012P4A1 V3** rejects browser OTA uploads; follow the [V3 native ESPHome OTA instructions](/screens/jc8012p4a1-v3).
 
+### Try a Nightly Build
+
+For early testing, look for **Nightly** on the [GitHub releases page](https://github.com/jtenniswood/espcontrol/releases?q=nightly). At 02:00 UTC each day, EspControl checks for new commits on `main` and builds a prerelease if there are changes. If nothing has changed, the previous Nightly stays available.
+
+Nightlies are experimental prereleases. They stay separate from regular updates and Stable. To try one, export a backup, turn off **Auto Update**, and download the `.ota.bin` for your exact display model and hardware revision. Install the file with native ESPHome OTA. For a fresh USB installation, use the matching `.factory.bin` instead. Check **Current version** after the panel restarts.
+
 ### Installing an Older Version
 
 Open **Previous firmware**, choose a **Version**, and press **Install**. The panel offers up to four previous stable versions when available. Keep the setup page open during download and upload, then confirm the selected version after restart. If upload or confirmation fails, check Current version before retrying.
