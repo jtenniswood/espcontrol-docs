@@ -37,6 +37,14 @@ If saving or importing a backup fails, try opening `http://YOUR-DISPLAY-IP/?espc
 - Make sure the display and Home Assistant are on the **same WiFi network** (not a guest network or a different VLAN).
 - In Home Assistant, go to **Settings > Devices & Services > Add Integration** and search for **ESPHome**. Enter the device's IP address manually.
 
+## Home Assistant Reports a Missing ESPHome Link
+
+If **Settings > System > Repairs** shows **Link [panel name] to ESPHome**, the companion integration reached the panel's configurator on repeated checks and could not find the matching ESPHome device.
+
+Open **Settings > Devices & services** in Home Assistant and [add or reconnect the panel under ESPHome](/getting-started/install#add-to-home-assistant). Enter the panel's native API encryption key if prompted. Keep the same panel configured in EspControl. Home Assistant clears the repair as soon as it finds the matching ESPHome device.
+
+The repair requires repeated checks of the panel's identity. A configurator sign-in prompt confirms web reachability. If the panel is already listed under ESPHome, use the connection checks below.
+
 ## The Screen Shows "Home Assistant disconnected"
 
 On an already configured display, this warning appears after 60 seconds with a network connection but no Home Assistant connection. It stays visible at reduced brightness instead of entering the screensaver and clears automatically when Home Assistant reconnects.
@@ -87,3 +95,41 @@ Confirm the firmware matches the exact panel revision and use a known-good power
 - For startup, WiFi, loading screen, or Home Assistant connection problems, include a USB log from the [Collect USB Logs](/reference/collect-usb-logs) guide.
 
 Next: [Setup](/features/setup)
+
+## Check a panel from Home Assistant
+
+With a version of the EspControl companion integration that supports diagnostics, open **Settings > Devices & services > EspControl** and choose **Download diagnostics** from the panel's menu. The file reports whether Home Assistant could reach the configurator and whether it matched a native ESPHome device. A working configurator can still have a missing ESPHome connection. If entity search fails, also check that the panel may [perform Home Assistant actions](/getting-started/home-assistant-actions).
+
+When available, the report includes the installed firmware versions and which panel actions Home Assistant has registered. An unknown action status means Home Assistant could not identify the panel's native action names. A registered action can still be temporarily unavailable.
+
+The diagnostics report excludes the panel address, name, saved settings and credentials.
+
+## Test entity search from Home Assistant
+
+On a panel and companion integration that support entity search, open **Developer Tools > Actions** in Home Assistant. Run **EspControl: Test entity search** and select the panel. Home Assistant asks the selected panel to run a short search and checks that the same Home Assistant instance received it and the panel reports a valid response.
+
+- **Verified** means the complete round trip worked.
+- **Sign-in required** means the panel asked for its web credentials. Enter them in the panel's EspControl settings before retrying. Daily backups can stay off.
+- **Different instance** means the selected panel returned a response, but this Home Assistant instance did not receive the test search. Check which instance is connected to the panel through ESPHome.
+- For timeout or search errors, check the panel connection and [allow it to perform Home Assistant actions](/getting-started/home-assistant-actions). If the search endpoint is missing, also check the panel address and firmware version.
+
+The test uses a unique query and returns only the result and the time of the check.
+## Check Home Assistant entity IDs saved on a panel
+
+With a compatible EspControl firmware and companion integration, open **Developer Tools > Actions** in Home Assistant. Run **EspControl: Check panel bindings** and select your panel. If the panel's web configurator requires sign-in, enter its web credentials in the panel's EspControl settings. You can leave daily backups off.
+
+The response lists each affected entity ID and where it appears on the panel. On current firmware, the path shows the saved folder and card names, such as **Home → Kitchen → Temperature**. Unnamed cards and folders use their slot numbers. The report also checks state indicators on Action cards and Home Assistant items in the editable clock bar. Edit these fields in the panel configurator if the report suggests a replacement. Older supported firmware lists page and slot numbers.
+
+- **Missing** means Home Assistant cannot find the saved ID. If Home Assistant saw the entity get renamed during this session, the response can suggest its current ID.
+- **Disabled** means the entity is registered but has been disabled.
+- **Unavailable** means Home Assistant knows the entity but has no usable state for it. Check the source device before changing the card.
+
+Use **Visit** to open the panel configurator and edit the affected card or clock-bar item. Checking bindings leaves the panel layout unchanged.
+
+### Review a replacement
+
+If the report includes a `review_url`, open it in the panel configurator. The preview shows the card's location, the field, and both entity IDs. Choose **Apply replacement** to save that field, or close the preview to leave the layout as it is.
+
+To choose a different replacement, run **EspControl: Prepare panel binding repair** in Home Assistant. Copy the card ID, field and saved entity ID from the report, then choose an enabled entity of the same type. Open the returned `review_url` to preview and apply it. If someone saves another layout edit before you apply the replacement, run the check again to get a current link.
+
+The review link supports the main entity and sensor fields on home cards and cards inside folders. To change a clock-bar item, open the panel configurator and edit the item directly.

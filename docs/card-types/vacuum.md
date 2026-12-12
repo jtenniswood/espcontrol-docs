@@ -20,11 +20,13 @@ Use a Vacuum card when you want to show the vacuum state, start or stop cleaning
 
 For **Clean Area**, also enter the Home Assistant **Area ID**, such as `kitchen`.
 
+To show the charge percentage, choose **Supporting Information → Battery** and select the robot’s Home Assistant **Battery sensor**. If the sensor is unset or has no usable reading, the panel falls back to the robot’s legacy `battery_level` attribute. The **Status** card shows robot state by default. Choose **Off** to hide the line.
+
 ## Vacuum Types
 
 | Type | What it does |
 |---|---|
-| **Status** | Shows the vacuum state, such as cleaning, docked, paused, returning, or error. |
+| **Status** | Shows the vacuum state below the card name. With the label left blank, it uses the Home Assistant friendly name when available. |
 | **Start / Stop** | Starts cleaning when the vacuum is not cleaning, and stops when it is cleaning. |
 | **Start / Dock** | Starts or resumes cleaning when the vacuum is docked, idle, or paused, and sends it back to the dock when it is cleaning. |
 | **Dock** | Sends the vacuum back to its base. |

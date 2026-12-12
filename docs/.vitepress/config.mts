@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { responsiveImages } from './images'
 import { usbInstallerReset } from './usb-installer-reset.mjs'
 import { faqSchema, hostname, jsonLd, writeRedirects } from './discovery'
 
@@ -185,7 +186,12 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ['generated/**'],
-  markdown: { config: faqSchema },
+  markdown: {
+    config(md) {
+      faqSchema(md)
+      responsiveImages(md)
+    },
+  },
   buildEnd: ({ outDir }) => writeRedirects(outDir),
 
   sitemap: {

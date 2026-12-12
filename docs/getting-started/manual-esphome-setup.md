@@ -145,7 +145,7 @@ The icon picker includes about 500 built-in icons. When you compile the firmware
    font:
      - id: !extend font_icon_main
        extras:
-         - file: "https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/fonts/materialdesignicons-webfont.ttf"
+         - file: "https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.4.47/fonts/materialdesignicons-webfont.ttf"
            glyphs:
              - "\U000F0EFA"  # home-flood
              - "\U000F1234"  # beaker-remove-outline

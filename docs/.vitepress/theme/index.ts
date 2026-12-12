@@ -1,8 +1,6 @@
-import { h } from 'vue'
+import { defineAsyncComponent, h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import './styles.css'
-import EspInstallButton from './components/EspInstallButton.vue'
-import EspInstallSelector from './components/EspInstallSelector.vue'
 import GitHubStars from './components/GitHubStars.vue'
 
 export default {
@@ -13,8 +11,8 @@ export default {
     })
   },
   enhanceApp({ app }) {
-    app.component('EspInstallButton', EspInstallButton)
-    app.component('EspInstallSelector', EspInstallSelector)
+    app.component('EspInstallButton', defineAsyncComponent(() => import('./components/EspInstallButton.vue')))
+    app.component('EspInstallSelector', defineAsyncComponent(() => import('./components/EspInstallSelector.vue')))
     app.component('GitHubStars', GitHubStars)
   },
 }

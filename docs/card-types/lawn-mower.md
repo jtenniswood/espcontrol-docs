@@ -18,11 +18,13 @@ Use a Lawn Mower card when you want to show the mower state, start mowing, send 
 4. Set a **Label** if you want custom text on the card.
 5. Choose an **Icon**.
 
+To show the charge percentage, choose **Supporting Information → Battery** and select the robot’s Home Assistant **Battery sensor**. If the sensor is unset or has no usable reading, the panel falls back to the robot’s legacy `battery_level` attribute. The **Status** card shows robot state by default. Choose **Off** to hide the line.
+
 ## Lawn Mower Types
 
 | Type | What it does |
 |---|---|
-| **Status** | Shows the mower state, such as mowing, docked, paused, returning, error, unavailable, or unknown. |
+| **Status** | Shows the mower state below the card name. With the label left blank, it uses the Home Assistant friendly name when available. |
 | **Start Mowing** | Sends `lawn_mower.start_mowing`. |
 | **Dock** | Sends `lawn_mower.dock`. |
 | **Pause / Resume** | Sends `lawn_mower.pause` while the mower is mowing, and `lawn_mower.start_mowing` otherwise. |
