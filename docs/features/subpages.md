@@ -31,6 +31,12 @@ You can also right-click an empty space on the home screen and choose **Create S
 
 Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhook, Trigger, Sensor, Local Sensor, Doors & Windows, Presence, Slider, Fans, Vacuum, Lawn Mower, Cover, Garage Door, Lock, Alarm, Date & Time, Clock, World Clock, Weather, Camera, Media, Climate, Internal Switches, and Screen Lock cards. Subpages cannot contain another Subpage card.
 
+## Start a Room Folder from Home Assistant
+
+Right-click an empty Home cell in the web editor and choose **Suggest Room Layout**. Choose a Home Assistant area and click **Preview cards**. If the panel has an area assigned, the editor starts there. Confirm the suggested lights, thermostats, fans, and sensors you want, then click **Add room folder**. The folder uses the cell you selected and includes a **Back** card.
+
+Update the panel firmware and install the EspControl integration for area suggestions. With an older integration that supports area-filtered entity search, enter the exact Home Assistant area name when prompted. If the preview is empty, check the area assignments and availability of the entities in Home Assistant.
+
 ## Automate Panel Navigation and Controls
 
 Home Assistant actions let an automation put the panel on the page or controls
@@ -66,10 +72,62 @@ active alarm display takeover prevent remote opens.
 
 These are actions, not entities. If a newly installed action is missing from
 **Developer Tools > Actions**, update the panel firmware and reload the ESPHome
-integration. The panel logs rejected requests; Home Assistant actions do not
-return a result.
+integration. When you use the original per-device ESPHome actions, check the
+panel logs for rejected requests.
+
+### Choose the panel in the automation editor
+
+With a version of the EspControl companion integration that includes panel actions, add **EspControl: Open subpage**, **EspControl: Open entity control** or **EspControl: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+
+With compatible firmware, these actions can return a result to your automation. **Accepted** means the panel accepted the request for display. It may still be finishing a screen transition. The panel can also report a locked screen, an active alarm, a missing page or a missing entity control. If you omit the response variable, a rejected request stops the action and appears in the automation trace.
+
+To branch on the result, give the action a response variable.
+
+```yaml
+- action: espcontrol.open_subpage
+  data:
+    device_id: "YOUR_ESPCONTROL_DEVICE_ID"
+    label: Entrance
+  response_variable: entrance_navigation
+```
+
+Use `entrance_navigation.status` in a condition. For example, continue on `accepted` or handle `unknown_page` separately. Older firmware returns `dispatched`, which means the command was sent without a panel result.
+
+For a doorbell automation, choose your doorbell as the trigger. Add **Open subpage**, select the kitchen panel and enter the label of its **Entrance** card. If you use the native action instead, this is the equivalent automation action:
+
+```yaml
+action: esphome.kitchen_panel_open_subpage
+data:
+  label: Entrance
+```
+
+If the native action is missing, check that the device and action appear under ESPHome. Use the companion action above if your automation needs the panel's result.
+
+### Choose an exact folder
+
+When several folders share a name, open **Developer Tools > Actions** in Home Assistant and run **EspControl: List panel pages** on the target panel. The response shows each folder's full path and its matching key. If it gives you a `next_cursor`, run the action again with that value to see more folders.
+
+Copy the key for your chosen folder and paste it into **Exact page key** in **EspControl: Open subpage**. Leave the label field blank. A key stays valid through unrelated edits. If you rename or move its folder, list the panel's pages again and copy the new key. Older firmware can still open folders by their label.
+
+## Track the Current Page in Home Assistant
+
+Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use the EspControl companion integration, the same sensor is also available on its EspControl device. Use either copy in an automation or dashboard.
+
+The sensor reports `Home` or the full folder path, such as `Home / Heating / Upstairs`. It updates within about a second when someone taps a folder or an automation opens a page. It keeps the last dashboard page while the panel is locked, asleep, or showing a temporary screen.
+
+For example, open the **Entrance** folder after a doorbell press, then wait for **Current page** to become `Home / Entrance` before running the next action. Compare full paths for folders in different branches. Same-named folders on the same page include their slot numbers.
 
 ## Show State
+
+Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
+
+| Type | What the tile shows |
+| --- | --- |
+| Alarm | The alarm panel state, such as **Disarmed**, **Armed Away**, or **Triggered**. |
+| Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. |
+| Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
+| Weather | The current condition and its weather icon. |
+| Camera/Image | A picture from the selected camera or image entity. A binary state entity can still serve as a motion indicator. |
 
 With the **Sensor** preset, choose a **Sensor Entity** to show its live value on the tile. Use **Numeric** for readings such as power and set **Unit** and **Unit Precision** as needed. Choose **Text** for values such as `on` or `off`. Tap the tile to open the subpage. Existing Sensor subpages keep their configured entity after updating.
 

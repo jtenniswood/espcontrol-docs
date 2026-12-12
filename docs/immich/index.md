@@ -71,6 +71,12 @@ EspControl scales this output to the panel's resolution. **Photo fit → Show fu
 4. Under **Expanded Image**, choose **Show full image** (Fit) or **Crop to fit** (Fill). This sizes the companion's finished image on the panel.
 5. Finish editing the field to save automatically, then let the screensaver activate.
 
+On the 10.1-inch Guition JC8012P4A1, the 4.3-inch Guition JC4880P443, and the 4-inch Guition 4848S040 (ESP32-S3), the Camera screensaver shows the first photo immediately. As each new still photo finishes loading, the panel blends into it at the frame’s selected speed. The clock and photo details stay readable during the fade.
+
+**Crossfade** is on by default for new and existing Immich frames. On the frame’s device page in Home Assistant, open **Configuration → Crossfade speed**. Choose **Slow** (2 seconds), **Medium** (1 second, the default), or **Fast** (0.5 seconds). Press **Next** to try it. Turn off **Crossfade** for instant photo changes. The frame remembers its speed when you turn crossfades back on.
+
+If the controls are missing, update the Immich Companion integration. If the panel keeps using the same speed, update its firmware.
+
 The companion's **Slideshow Timer** changes the photo; the panel's timer determines when the screensaver starts. Touch the screen to wake it. See [Screensaver](/settings/sleep#screensaver) for clock overlays and Night Schedule behaviour.
 
 ### Add photo details

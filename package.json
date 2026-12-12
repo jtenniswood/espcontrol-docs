@@ -13,6 +13,7 @@
     "esp-web-tools": "10.5.2",
     "playwright": "^1.60.0",
     "postcss": "^8.5.15",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.0",
     "vitepress": "^1.6.3"
   },
