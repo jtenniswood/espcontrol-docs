@@ -25,6 +25,19 @@ A Sensor card is read-only. It displays a Home Assistant `sensor`, `binary_senso
 
 Choose **Lit When Active** when an active status should use the on colour. It is not available for Time cards. Numeric cards treat values above zero as active; Text and Icon cards follow recognised Home Assistant active states.
 
+## Show a trend graph
+
+For a numeric Home Assistant sensor, open **Card Settings**, select **Line** or **Bars** under **Graph** and save the card. Leave **Graph** set to **Off** to show only the reading and label.
+
+- **Time span** sets how much history fits on the card. Choose **1 hour** for one-minute samples, **6 hours** for five-minute samples, or **24 hours** for twenty-minute samples.
+- **Graph colour** follows the reading colour automatically. Choose **Custom** to pick a different colour.
+- **Graph scale** adjusts to the values by default. Choose **Fixed** and enter a minimum and maximum to compare readings against the same range over time. Values beyond the range appear at the edge of the graph. The number still shows the actual reading.
+
+A small card shows a trend line or bars between the reading and its label. For scale and time labels, use a card at least two columns wide and two rows tall. The right edge is the latest reading. If the graph is missing, shorten a long label or turn off **Large Sensor Numbers** to free up space.
+
+The editor uses sample data. The panel builds its own history from live readings, including while you are on another page. It does not fetch past readings from Home Assistant. A new line starts with a dot. Wait one sampling interval for the first segment. Unavailable samples leave gaps. Restarting the panel or reloading the card configuration clears the history.
+
+
 ## Conditional Colours
 
 Open **Colours** on a Home Assistant Sensor card and select **Conditional**. Numeric cards offer a **Thresholds** mode. Enter a lower and upper threshold in the sensor's reported units and pick a colour for each range. Both boundaries belong to the middle range. For example, set 35 and 65 on a humidity sensor, with red outside that range and green within it. Select **Static** and save to use the card’s regular colours.
