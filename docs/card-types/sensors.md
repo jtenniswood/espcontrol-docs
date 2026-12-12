@@ -41,9 +41,13 @@ The editor shows sample data. On the display, the number and the rightmost point
 
 With the matching **EspControl integration** installed alongside ESPHome, the panel requests past readings from Home Assistant History when it connects or the layout changes. Home Assistant sends up to 72 samples per graph over the existing ESPHome connection. The panel checks again about every five minutes. You do not need to enter a Home Assistant token on the display.
 
+The integration also samples each requested sensor once a minute, even if the panel disconnects. It keeps up to 24 hours of readings in Home Assistant’s memory. This lets the panel recover recent readings on reconnect when History is delayed. If a value has stayed steady, the graph can show it back to the time Home Assistant says it last changed.
+
+Sampling starts with the first graph request. It stops when no linked panel has requested that sensor for the selected time span. The integration can track 128 distinct sensors at once. Restarting Home Assistant clears these in-memory samples. Older gaps can only be filled if History later supplies the missing readings.
+
 Keep the panel linked in both integrations and make sure the sensor has data in Home Assistant’s **History** view. Home Assistant must be able to reach its own History endpoint locally. For direct HTTPS installations, configure a trusted internal HTTPS URL. The panel clock needs to be synchronised.
 
-If the companion is missing, History is unavailable or part of the requested time span is missing, the panel uses live readings it has collected, even when you are viewing another page. A new graph with no history starts with a dot and space for five intervals. Wait one interval for the first line segment. Gaps remain where neither source has a reading. Restarting the panel or reloading its configuration clears local samples and prompts another history request.
+The panel keeps collecting live readings while you view other pages. These fill any gaps in the integration’s response and work even without the companion. A new graph with no history starts with a dot and space for five intervals. Wait one interval for the first line segment. Gaps remain where neither source has a reading. Restarting the panel or reloading its configuration clears local samples and prompts another history request.
 
 ## Conditional Colours
 
