@@ -16,7 +16,7 @@ A Weather card shows current conditions, a forecast or a reading from your own w
 
 ## Read the daily forecast
 
-Tap a forecast card on the panel. Swipe left to see later days and right to go back. The forecast shows up to eight days and highlights **Today** when your provider includes it.
+Tap a forecast card on the panel. Swipe left to see later days and right to go back. The forecast shows up to eight days. If your provider includes the current day, it appears as **Today**.
 
 The upper line connects daily highs and the lower line connects daily lows. The shaded band shows the temperature range. A gap means a reading is missing. Below the graph, the wind icon shows wind speed. The drop shows the chance of precipitation and the expected amount, when available.
 
