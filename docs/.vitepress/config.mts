@@ -185,6 +185,10 @@ export default defineConfig({
   base: '/',
   lang: 'en-US',
   cleanUrls: true,
+  appearance: {
+    // @ts-expect-error VitePress 1.6 only types 'dark', but accepts 'light' at runtime.
+    initialValue: 'light',
+  },
   lastUpdated: true,
   srcExclude: ['generated/**'],
   markdown: {
