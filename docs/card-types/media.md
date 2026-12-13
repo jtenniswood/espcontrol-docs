@@ -6,17 +6,17 @@ description:
 
 # Media {#control-home-assistant-media-players}
 
-A Media card controls a Home Assistant `media_player`. Choose a small one-job card, or use **All Controls** for the main playback screen.
+Use a Media card as a remote for a player you already use in Home Assistant. Start with **All Controls** for playback and volume in one place.
 
-Add your Sonos, Spotify, Apple TV, Plex, Music Assistant, or other player integration in Home Assistant first. EspControl uses the entities and capabilities that integration exposes; it does not connect a speaker or streaming account for you.
+## Set up a media card
+
+1. In **Layout**, choose an empty slot and select **Media**.
+2. Choose **All Controls** under **Type**. In **Entity**, select your player or enter its ID, such as `media_player.living_room`.
+3. Enter a **Name**, save the card and select **Apply Configuration**. Tap the card to open the player controls.
+
+Playback and artwork depend on what the player supports in Home Assistant. Choose **Cover Art** if you want the artwork on the card itself.
 
 ![Wide media card showing now-playing title and artist](/images/card-media.png)
-
-## Set Up a Media Card
-
-1. Select a card and change its type to **Media**. New Media cards start as **Cover Art**.
-2. Choose a **Type** and enter the player entity, such as `media_player.living_room`.
-3. For **Cover Art** and **All Controls**, enter a **Name** below Entity. This appears in the clock bar while the media popup is open. All Controls also uses it on the card when **Title → Card name** or **Supporting Information → Playback State** is selected. Other types offer a label or icon where supported.
 
 | Type | Best for |
 |---|---|

@@ -339,7 +339,7 @@ export default defineConfig({
     nav: [
       { text: 'Screens', link: '/screens/' },
       { text: 'Install', link: '/getting-started/install' },
-      { text: 'Configure', link: '/features/setup' },
+      { text: 'First card', link: '/features/setup' },
     ],
 
     sidebar: [
@@ -349,7 +349,8 @@ export default defineConfig({
         items: [
           { text: 'Overview', link: '/' },
           { text: 'Install', link: '/getting-started/install' },
-          { text: 'Enable Actions', link: '/getting-started/home-assistant-actions' },
+          { text: 'Allow device controls', link: '/getting-started/home-assistant-actions' },
+          { text: 'Add your first card', link: '/features/setup' },
         ],
       },
       {
@@ -391,10 +392,9 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Configure',
+        text: 'Panel settings',
         collapsed: true,
         items: [
-          { text: 'Configure Your Device', link: '/features/setup' },
           { text: 'Appearance', link: '/features/appearance' },
           { text: 'Display', link: '/settings/display' },
           { text: 'Sleep & Schedule', link: '/settings/sleep' },
@@ -409,7 +409,8 @@ export default defineConfig({
         text: 'Guides',
         collapsed: true,
         items: [
-          { text: 'Practical guides', link: '/guides/' },
+          { text: 'What you can do', link: '/guides/' },
+          { text: 'Find devices by name', link: '/guides/entity-search' },
           { text: 'Arrange with AI', link: '/guides/ai-layout-setup' },
           { text: 'Speaker playback', link: '/guides/speaker-playback' },
           { text: 'Migrate media players', link: '/getting-started/migrate-esphome-media-player' },

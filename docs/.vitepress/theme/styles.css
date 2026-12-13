@@ -1,15 +1,3 @@
-.screen-comparison-hint {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .screen-comparison-hint {
-    display: block;
-    color: var(--vp-c-text-2);
-    font-size: 14px;
-  }
-}
-
 .github-stars {
   display: inline-flex;
   align-items: center;

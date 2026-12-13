@@ -11,39 +11,28 @@ Switch a light on or off, adjust brightness and colour temperature, or pick a co
 
 ## Set up a light card {#setting-up-a-light-card}
 
-1. Select a card and change its type to **Lights**.
-2. Choose the light **Type**:
-   - **All Controls** opens a full-screen light control with brightness, colour temperature, and colour preset tabs.
-   - **Switch** turns the light on or off with a tap.
-   - **Brightness** lets you drag a vertical slider from 0 to 100 percent.
-   - **Colour Temperature** lets you drag a vertical slider between warm and cool white.
-3. Enter the Home Assistant `light` entity, for example `light.living_room`.
-4. Set a **Label** if you want custom text. If left blank, the friendly name from Home Assistant is used.
-5. Choose the icon fields shown for the selected type. With **Auto**, an off light shows the crossed-out bulb (**Lightbulb Off**) and an on light shows the outlined bulb (**Lightbulb**).
+1. In **Layout**, choose an empty slot and select **Lights**.
+2. Choose **Switch** for one-tap on/off or **All Controls** for dimming and colour options your light supports.
+3. Select your light or enter its Home Assistant entity ID, such as `light.living_room`.
+4. Save the card, select **Apply Configuration**, then try it on the panel.
+
+Leave the label blank to use the name from Home Assistant. If the card shows the state but won’t control the light, check [Home Assistant actions](/getting-started/home-assistant-actions).
 
 ## All Controls
 
-All Controls gives one card a full-screen popup for the main light controls.
+Tap the card to open the light controls. Use the power button or adjust brightness, warm or cool white, and colour presets where the bulb supports them.
 
-- Tapping the card opens tabs for brightness, colour temperature, and colour presets.
-- Under **Card Settings**, choose **Supporting Information → Brightness**, **Colour Temperature**, or **Power state** below the name. Colour temperature appears when the light reports a Kelvin reading in that mode. **Brightness** is the default. Choose **Off** to hide the line.
-- The power tab toggles the light when you tap anywhere on its on/off control.
-- The brightness tab lets you drag from 0 to 100 percent.
-- The colour temperature tab lets you move between warm and cool white.
-- The colour tab provides preset colour swatches for RGB-capable lights.
-- The card uses separate **Off Icon** and **On Icon** settings and lights up while Home Assistant reports the light as on.
+::: details Change the label below the card name or choose icons
 
-Use this when one light should be adjustable without needing separate brightness, colour temperature, and colour buttons on the home screen.
+Under **Card Settings → Supporting Information**, choose **Brightness** (the default), **Colour Temperature**, **Power state** or **Off**. Colour temperature appears when the light reports a Kelvin reading in that mode.
+
+Use separate **Off Icon** and **On Icon** values, or leave them on **Auto** for the default bulb icons. The card lights up while Home Assistant reports the light is on.
+
+:::
 
 ## Switch
 
-Switch mode is a light-specific version of a normal [Switch](/card-types/switches) card.
-
-- Tapping the card toggles the light through Home Assistant.
-- The card uses separate **Off Icon** and **On Icon** settings.
-- The card lights up while Home Assistant reports the light as on.
-
-Use this when you only need quick on/off control.
+Tap once to turn the light on or off. The card lights up while the device is on.
 
 ## Brightness
 
@@ -52,7 +41,6 @@ Use this when you only need quick on/off control.
 Brightness mode gives the card a vertical fill bar and shows the current percentage below the card name.
 
 - Drag the fill bar to set brightness from 0 to 100 percent.
-- Releasing the slider sends `light.turn_on` with `brightness_pct`.
 - Dragging to 0 turns the light off.
 - The fill bar follows brightness changes made elsewhere in Home Assistant.
 
@@ -65,14 +53,9 @@ Colour Temperature mode controls the white temperature of a light and shows the 
 - Drag the fill bar to move between the configured minimum and maximum Kelvin values.
 - The default range is **2000 K** to **6500 K**.
 - The bottom of the slider is warmer; the top is cooler.
-- Releasing the slider sends `light.turn_on` with `color_temp_kelvin`.
 
 This mode needs a Home Assistant light that supports colour temperature. If a light only supports on/off or brightness, use **Switch**, **Brightness**, or **All Controls** without relying on the colour temperature tab.
 
 ## Lights vs Slider
 
 Use **Lights** for light-specific controls. Use [Slider](/card-types/sliders) when you want a generic slider for a light or fan, especially fan speed control.
-
-::: info Requires Home Assistant actions
-Light cards send Home Assistant actions from the panel. If tapping or dragging a card does nothing, check [Enable Actions](/getting-started/home-assistant-actions).
-:::
