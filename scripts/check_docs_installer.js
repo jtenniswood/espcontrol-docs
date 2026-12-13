@@ -269,9 +269,14 @@ async function checkBrowser() {
       console.log(`Weather image at ${width}px: ${bytes} bytes (original ${originalBytes}).`);
     }
 
-    await page.goto(`${base}/`);
+    const repoUrl = 'https://github.com/jtenniswood/espcontrol';
     await page.locator('.github-stars__count').getByText('321', { exact: true }).waitFor();
-    assert.equal(await page.locator('.github-stars').getAttribute('href'), 'https://github.com/jtenniswood/espcontrol');
+    assert.equal(await page.locator('.github-stars').getAttribute('href'), repoUrl);
+
+    await page.goto(`${base}/`);
+    const homeStars = page.getByRole('link', { name: 'EspControl on GitHub, 321 stars', exact: true });
+    await homeStars.getByText('321', { exact: true }).waitFor();
+    assert.equal(await homeStars.getAttribute('href'), repoUrl);
     assert.deepEqual(errors, []);
     assert.deepEqual(externalScripts, [], 'USB installer must work without third-party scripts');
     console.log('Built-site installer checks passed (mocked Web Serial, no physical flashing).');

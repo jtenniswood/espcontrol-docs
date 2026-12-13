@@ -2,21 +2,14 @@
 title: "EspControl: No-Code Home Assistant Touchscreen"
 titleTemplate: :title
 description: "No-code Home Assistant touchscreen controller for supported ESP32 panels. Install from a browser, configure cards from the panel web page, and control your home locally."
+layout: false
 ---
 
-<p>
-  <img
-    src="/images/home_screen_hero-960.webp"
-    srcset="/images/home_screen_hero-480.webp 480w, /images/home_screen_hero-672.webp 672w, /images/home_screen_hero-960.webp 960w, /images/home_screen_hero-1440.webp 1440w"
-    sizes="(min-width: 1440px) 688px, (min-width: 960px) 624px, (min-width: 768px) 688px, calc(100vw - 48px)"
-    width="1600"
-    height="1288"
-    fetchpriority="high"
-    alt="EspControl touchscreens showing colourful Home Assistant controls, temperature, weather, and media cards"
-  />
-</p>
+<script setup>
+import HomePage from './.vitepress/theme/home/HomePage.vue'
+</script>
 
-# EspControl: No-Code Home Assistant Touchscreen
+<HomePage>
 
 **A no-code touchscreen controller for Home Assistant.** EspControl turns affordable ESP32 touchscreens into dedicated panels for the lights, scenes, sensors, heating, garage doors, media players, cameras, alarms, and routines you use every day.
 
@@ -92,3 +85,5 @@ If you find this project useful, consider buying me a coffee to support ongoing 
 - **Configure** — [open device setup](/features/setup), then adjust [Appearance](/features/appearance), [Display](/settings/display), [Sleep & Schedule](/settings/sleep), or [System settings](/settings/system).
 - **Card Types** — [choose controls and information to display](/card-types/).
 - **Reference** — find [common answers](/reference/faq) or [troubleshoot a problem](/getting-started/troubleshooting).
+
+</HomePage>
