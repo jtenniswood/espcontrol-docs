@@ -297,6 +297,24 @@ async function checkBrowser() {
     assert.equal(await page.locator('.doc-outline').evaluate(el => el.open), false);
 
     await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto(`${base}/card-types/`);
+    const directory = page.locator('.card-directory');
+    const filter = directory.getByRole('searchbox');
+    const guides = directory.getByRole('link').filter({ has: page.locator('strong') });
+    const allGuides = await guides.count();
+    assert(allGuides >= 31, 'Keep the existing card guides in the directory');
+    await filter.fill('brightness');
+    assert.deepEqual(await guides.locator('strong').allTextContents(), ['Lights', 'Slider']);
+    await filter.fill('media_player.living_room');
+    assert.equal(await guides.count(), 1);
+    assert.equal(await guides.getAttribute('href'), '/card-types/media');
+    await directory.getByRole('switch', { name: 'Show entities' }).check();
+    await guides.getByText('media_player', { exact: true }).waitFor();
+    await filter.fill('nonexistent');
+    await directory.getByRole('button', { name: 'Show all cards' }).click();
+    assert.equal(await guides.count(), allGuides);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Fit card details on phones');
+
     await page.goto(`${base}/getting-started/manual-esphome-setup`);
     assert.equal(await page.locator('.doc-outline').isVisible(), false);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Keep code examples within the page');
