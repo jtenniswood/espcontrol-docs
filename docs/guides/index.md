@@ -3,7 +3,7 @@ title: Home Assistant Touchscreen Setup and Control Guides
 description: Set up an EspControl room panel, media remote, or camera display with practical guides and clear hardware requirements.
 ---
 
-# What Would You Like to Control?
+# Practical guides {#what-would-you-like-to-control}
 
 EspControl uses devices and entities already connected to Home Assistant. Install the relevant Home Assistant integration first, then choose the matching card on your panel. For your first screen, follow **[Choose a screen](/screens/)**, **[Install](/getting-started/install)**, and **[Configure](/features/setup)**.
 

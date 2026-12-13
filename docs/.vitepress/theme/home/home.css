@@ -1939,6 +1939,3 @@
 .esp-home .hero:has(.scene.fallback) .explore {
   visibility: visible;
 }
-body:has(.esp-home) .sp-support-btn {
-  display: none;
-}

@@ -5,7 +5,7 @@ description:
   How to add EspControl to ESPHome manually, compile the firmware, and install it by USB or OTA.
 ---
 
-# Install EspControl with ESPHome Device Builder
+# Manual ESPHome setup {#install-espcontrol-with-esphome-device-builder}
 
 The normal [browser install](/getting-started/install) is the easiest route. Use this page if you prefer to manage EspControl from ESPHome, want to compile the firmware yourself, or need to install from the ESPHome Device Builder dashboard.
 

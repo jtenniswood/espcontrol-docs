@@ -273,6 +273,24 @@ async function checkBrowser() {
     await page.locator('.github-stars__count').getByText('321', { exact: true }).waitFor();
     assert.equal(await page.locator('.github-stars').getAttribute('href'), repoUrl);
 
+    await page.goto(`${base}/card-types/lights`);
+    const heading = page.locator('.doc-chapter h1');
+    assert.equal(await heading.getAttribute('id'), 'control-home-assistant-lights-with-espcontrol');
+    assert.equal(await page.locator('.doc-chapter nav a').last().getAttribute('href'), '/card-types/');
+    await page.locator('.doc-outline summary').click();
+    await page.locator('.doc-outline a[href="#brightness"]').click();
+    await page.waitForURL('**/card-types/lights#brightness');
+    assert.equal(await page.locator('.doc-outline').evaluate(el => el.open), false);
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto(`${base}/getting-started/manual-esphome-setup`);
+    assert.equal(await page.locator('.doc-outline').isVisible(), false);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Keep code examples within the page');
+    await page.locator('.VPLocalNav .menu').click();
+    await page.locator('.VPSidebar.open .is-active a[href="/getting-started/manual-esphome-setup"]').waitFor();
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+
     await page.goto(`${base}/`);
     const homeStars = page.getByRole('link', { name: 'EspControl on GitHub, 321 stars', exact: true });
     await homeStars.getByText('321', { exact: true }).waitFor();

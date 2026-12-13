@@ -5,9 +5,9 @@ description:
   How to flash EspControl firmware to a supported ESP32 touchscreen, connect it to WiFi, and add it to Home Assistant.
 ---
 
-# Install EspControl on a Home Assistant Touchscreen
+# Install EspControl {#install-espcontrol-on-a-home-assistant-touchscreen}
 
-Flash the EspControl firmware to your supported ESP32 display directly from your browser — no special software or technical knowledge required.
+Install the firmware from your browser, connect the display to WiFi and pair it with Home Assistant.
 
 ## Before You Start
 

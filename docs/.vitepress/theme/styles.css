@@ -8,32 +8,6 @@
     color: var(--vp-c-text-2);
     font-size: 14px;
   }
-
-  body .sp-support-btn {
-    position: static;
-    display: block;
-    width: max-content;
-    margin: 24px auto;
-  }
-}
-
-.VPSidebarItem .text .sidebar-static-header {
-  display: block;
-  margin-top: 18px;
-  color: var(--vp-c-text-3);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 20px;
-  text-transform: uppercase;
-}
-
-.VPNavBarTitle .VPImage.logo {
-  filter: invert(1);
-}
-
-.dark .VPNavBarTitle .VPImage.logo {
-  filter: none;
 }
 
 .github-stars {
@@ -84,5 +58,364 @@
 @media (max-width: 767px) {
   .github-stars {
     display: none;
+  }
+}
+
+/* The marketing page uses layout: false and keeps its own scene colours. */
+:root:has(.VPDoc) {
+  --vp-c-bg: #fffefa;
+  --vp-c-bg-alt: #f8f7f2;
+  --vp-c-bg-soft: #f8f7f2;
+  --vp-c-divider: #e7e6dd;
+  --vp-c-text-1: #172e3e;
+  --vp-c-text-2: #526575;
+  --vp-c-brand-1: #145da7;
+  --vp-c-brand-2: #0965d5;
+  --vp-c-brand-3: #0965d5;
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-sidebar-width: 244px;
+  --vp-nav-logo-height: 30px;
+  --vp-c-brand-soft: var(--chapter-bg);
+  --chapter-bg: #deecff;
+  --chapter-accent: #0965d5;
+  --chapter-text: #304456;
+  --chapter-font: 'Arial Rounded MT Bold', ui-rounded, 'Avenir Next', var(--vp-font-family-base);
+}
+
+:root.dark:has(.VPDoc) {
+  --vp-c-bg: #151e26;
+  --vp-c-bg-alt: #1b2731;
+  --vp-c-bg-soft: #1b2731;
+  --vp-c-divider: #324350;
+  --vp-c-text-1: #f3f5f9;
+  --vp-c-text-2: #b3c3d3;
+  --vp-c-brand-1: #86bdff;
+  --vp-c-brand-2: #aed4ff;
+  --chapter-bg: #223f60;
+  --chapter-accent: #8fc1ff;
+  --chapter-text: #d9e2e9;
+}
+
+.VPNavBarTitle .VPImage.logo {
+  margin-right: 5px;
+  filter: brightness(0) saturate(100%) invert(15%) sepia(16%) saturate(1540%) hue-rotate(162deg);
+}
+
+.dark .VPNavBarTitle .VPImage.logo {
+  filter: none;
+}
+
+.Layout .VPNavBarTitle .title {
+  font-synthesis: weight;
+  font: 800 22px/1.2 var(--chapter-font);
+  letter-spacing: -1.1px;
+}
+
+.Layout .VPNavBarMenuLink {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .VPNavBarSearch .DocSearch-Button {
+    justify-content: space-between;
+    border-color: var(--vp-c-divider);
+    border-radius: 24px;
+    background: var(--vp-c-bg);
+    width: clamp(160px, 23vw, 326px);
+    height: 36px;
+  }
+}
+
+/* Section navigation */
+.Layout .VPSidebar {
+  border-right: 1px solid var(--vp-c-divider);
+  padding-right: 14px;
+}
+
+#VPSidebarNav {
+  padding-top: 16px;
+  margin-left: -16px;
+}
+
+#VPSidebarNav .group {
+  width: 100%;
+  border: 0;
+  padding: 0;
+}
+
+#VPSidebarNav .level-0 {
+  padding-bottom: 0;
+}
+
+#VPSidebarNav .item {
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 9px;
+}
+
+#VPSidebarNav .level-0 > .item {
+  min-height: 40px;
+}
+
+#VPSidebarNav .text {
+  font-size: 13px;
+  line-height: 20px;
+  padding: 7px 0;
+}
+
+#VPSidebarNav .level-0 > .item > .text {
+  font-weight: 650;
+}
+
+#VPSidebarNav .level-0 > .items {
+  margin: 2px 0 9px;
+}
+
+#VPSidebarNav .level-1 > .item {
+  padding-left: 32px;
+}
+
+#VPSidebarNav .item:hover {
+  background: var(--vp-c-bg-soft);
+}
+
+#VPSidebarNav .is-active > .item {
+  background: var(--chapter-bg);
+}
+
+#VPSidebarNav .is-active > .item .text {
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+
+#VPSidebarNav .is-active:not(.collapsible) > .item .indicator {
+  left: auto;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--chapter-accent);
+}
+
+#VPSidebarNav .is-active:not(.collapsible) > .item {
+  padding-right: 23px;
+}
+
+/* A single reading column with a compact chapter outline. */
+.Layout .VPDoc {
+  padding-top: 24px;
+}
+
+.VPDoc .content-container {
+  max-width: 700px;
+}
+
+.VPDoc .vp-doc {
+  color: var(--chapter-text);
+  font-size: 15px;
+  line-height: 1.63;
+  letter-spacing: -0.007em;
+  overflow-wrap: anywhere;
+}
+
+.VPDoc .vp-doc p {
+  line-height: 1.63;
+}
+
+.VPDoc .vp-doc :is(h1, h2, h3) {
+  font-synthesis: weight;
+  font-family: var(--chapter-font);
+  font-weight: 750;
+  color: var(--vp-c-text-1);
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+  line-height: 1.23;
+}
+
+.VPDoc .vp-doc h2 {
+  margin: 26px 0 14px;
+  font-size: 22px;
+}
+
+.VPDoc .vp-doc h3 {
+  margin: 20px 0 10px;
+  font-size: 18px;
+}
+
+.VPDoc .vp-doc strong,
+.VPDoc .vp-doc ol > li::marker {
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+}
+
+.VPDoc .vp-doc li {
+  padding-left: 3px;
+}
+
+.VPDoc .vp-doc :is(td, th) {
+  padding: 10px;
+  vertical-align: top;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+
+.VPDoc .vp-doc tr:nth-child(even) {
+  background: var(--vp-c-bg);
+}
+
+.VPDoc .doc-chapter {
+  padding: 21px 24px 22px;
+  border-radius: 18px;
+  background: var(--chapter-bg);
+  color: var(--vp-c-text-1);
+}
+
+.VPDoc .doc-chapter nav,
+.VPDoc .doc-outline summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.VPDoc .doc-chapter nav {
+  font-size: 12px;
+}
+
+.VPDoc .vp-doc .doc-chapter h1 {
+  margin: 8px 0;
+  font-size: clamp(34px, 4vw, 41px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.VPDoc .doc-chapter h1::after {
+  content: '.';
+  color: var(--chapter-accent);
+}
+
+.VPDoc .doc-chapter .header-anchor {
+  font-size: 20px;
+  line-height: 2;
+}
+
+.VPDoc .doc-chapter p {
+  max-width: 68ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.VPDoc .doc-chapter nav a,
+.VPDoc .doc-outline a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.VPDoc .doc-outline {
+  margin: 14px 0 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding-bottom: 8px;
+}
+
+.VPDoc .doc-outline summary {
+  min-height: 36px;
+  margin: 0;
+  list-style: none;
+}
+
+.VPDoc .doc-outline summary::-webkit-details-marker {
+  display: none;
+}
+
+.doc-outline summary span {
+  font-size: 16px;
+}
+
+.doc-outline .vpi-chevron-down {
+  margin-left: auto;
+}
+
+.doc-outline[open] .vpi-chevron-down {
+  transform: rotate(180deg);
+}
+
+.VPDoc .doc-outline a {
+  display: block;
+  font-size: 14px;
+  padding: 5px 8px;
+}
+
+.VPDoc .doc-outline .subsection {
+  margin-left: 16px;
+  font-weight: 400;
+}
+
+.VPDoc .doc-chapter nav a:hover,
+.VPDoc .doc-outline :is(a, summary):hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.VPDoc :is(.doc-outline, .doc-chapter) + h2 {
+  border: 0;
+  margin-top: 0;
+}
+
+.VPDoc .support-link {
+  display: inline-block;
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 960px) {
+  .Layout .VPNavBarTitle.has-sidebar .title {
+    border: 0;
+  }
+
+  .Layout .VPNavBar.has-sidebar .divider {
+    padding-left: 0;
+  }
+
+  .Layout .VPLocalNav.has-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  /* Keep VitePress's sticky menu and outline on small screens. */
+  .VPDoc .doc-outline {
+    display: none;
+  }
+
+  #VPSidebarNav .text {
+    padding-block: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .Layout .VPDoc {
+    padding: 19px 16px 80px;
+  }
+
+  .VPDoc .vp-doc div[class*='language-'],
+  .VPDoc .vp-block {
+    margin-inline: 0;
+    border-radius: 8px;
+  }
+
+  .VPDoc .doc-chapter {
+    padding: 17px;
+  }
+
+  .Layout .VPNavBarTitle .title {
+    font-size: 19px;
   }
 }

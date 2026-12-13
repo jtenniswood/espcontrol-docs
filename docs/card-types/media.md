@@ -4,7 +4,7 @@ description:
   How to use media cards on your EspControl panel to control Home Assistant media players.
 ---
 
-# Control Home Assistant Media Players
+# Media {#control-home-assistant-media-players}
 
 A Media card controls a Home Assistant `media_player`. Choose a small one-job card, or use **All Controls** for the main playback screen.
 

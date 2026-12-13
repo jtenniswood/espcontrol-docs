@@ -5,13 +5,11 @@ description:
   How to use light cards on your EspControl panel for light switching, brightness, colour temperature, and colour presets.
 ---
 
-# Control Home Assistant Lights with EspControl
+# Lights {#control-home-assistant-lights-with-espcontrol}
 
-The Lights card is a guided card type for Home Assistant `light` entities. It keeps the common light controls together, so you can choose whether a light should behave like a switch, a brightness slider, a colour temperature slider, or a full light control popup.
+Switch a light on or off, adjust brightness and colour temperature, or pick a colour from your panel.
 
-![Light brightness card showing a lightbulb icon and dimmer fill bar](/images/card-light-brightness.png)
-
-## Setting Up a Light Card
+## Set up a light card {#setting-up-a-light-card}
 
 1. Select a card and change its type to **Lights**.
 2. Choose the light **Type**:
@@ -19,7 +17,7 @@ The Lights card is a guided card type for Home Assistant `light` entities. It ke
    - **Switch** turns the light on or off with a tap.
    - **Brightness** lets you drag a vertical slider from 0 to 100 percent.
    - **Colour Temperature** lets you drag a vertical slider between warm and cool white.
-3. Enter the Home Assistant light entity, for example `light.living_room`.
+3. Enter the Home Assistant `light` entity, for example `light.living_room`.
 4. Set a **Label** if you want custom text. If left blank, the friendly name from Home Assistant is used.
 5. Choose the icon fields shown for the selected type. With **Auto**, an off light shows the crossed-out bulb (**Lightbulb Off**) and an on light shows the outlined bulb (**Lightbulb**).
 
@@ -48,6 +46,8 @@ Switch mode is a light-specific version of a normal [Switch](/card-types/switche
 Use this when you only need quick on/off control.
 
 ## Brightness
+
+![Light brightness card showing a lightbulb icon and dimmer fill bar](/images/card-light-brightness.png)
 
 Brightness mode gives the card a vertical fill bar and shows the current percentage below the card name.
 

@@ -4,7 +4,7 @@ description: Community questions about EspControl setup, supported screens, Sono
 outline: [2, 3]
 ---
 
-# Home Assistant Touchscreen Questions and Answers
+# FAQ {#home-assistant-touchscreen-questions-and-answers}
 
 Quick answers to common questions, with links to the detailed setup guides. Answers describe the current documentation; check [firmware release status](/settings/system#stable-releases-development-builds-and-custom-firmware) when a control is missing on an older panel.
 

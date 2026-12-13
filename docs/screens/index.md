@@ -3,7 +3,7 @@ title: Choose an ESP32 Touchscreen for Home Assistant
 description: Compare supported EspControl touchscreens by size, card capacity, cameras, networking, and hardware revision before buying or installing.
 ---
 
-# Choose a Home Assistant Touchscreen
+# Choose a screen {#choose-a-home-assistant-touchscreen}
 
 ![EspControl touchscreen panels showing colourful control cards, temperatures, media, and radar images](/images/screens-hero.jpg)
 
