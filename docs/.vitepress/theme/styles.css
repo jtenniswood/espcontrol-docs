@@ -475,6 +475,17 @@
 }
 
 @media (min-width: 960px) {
+  /* Start the scroll area below the responsive header. VitePress's sticky
+     curtain assumes a 64px header and otherwise covers the first link. */
+  .Layout .VPSidebar {
+    top: calc(var(--vp-layout-top-height, 0px) + var(--vp-nav-height));
+    padding-top: 0;
+  }
+
+  .Layout .VPSidebar .curtain {
+    display: none;
+  }
+
   .Layout .VPNavBar.has-sidebar .divider {
     padding-left: 0;
   }

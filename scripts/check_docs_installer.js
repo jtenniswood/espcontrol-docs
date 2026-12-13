@@ -296,8 +296,15 @@ async function checkBrowser() {
     await page.waitForURL('**/card-types/lights#brightness');
     assert.equal(await page.locator('.doc-outline').evaluate(el => el.open), false);
 
-    await page.setViewportSize({ width: 320, height: 720 });
+    await page.setViewportSize({ width: 1600, height: 1024 });
     await page.goto(`${base}/card-types/`);
+    const firstGroup = page.locator('#VPSidebarNav .level-0 > .item').first();
+    assert(await firstGroup.evaluate(item => {
+      const { left, top, width } = item.getBoundingClientRect();
+      return item.contains(document.elementFromPoint(left + width / 2, top + 4));
+    }), 'The header must leave the top of the first sidebar item clickable');
+
+    await page.setViewportSize({ width: 320, height: 720 });
     const directory = page.locator('.card-directory');
     const filter = directory.getByRole('searchbox');
     const guides = directory.getByRole('link').filter({ has: page.locator('strong') });
