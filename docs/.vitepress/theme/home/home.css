@@ -129,29 +129,14 @@
   transition: color 0.25s;
 }
 .esp-home .inner {
-  width: min(89%, 1440px);
+  width: var(--esp-content-width);
   margin: auto;
 }
 .esp-home header {
-  height: clamp(74px, 6vw, 99px);
+  height: var(--esp-header-height);
   gap: 32px;
   position: relative;
   z-index: 6;
-}
-.esp-home .brand img {
-  height: auto;
-  filter: brightness(0) saturate(100%) invert(15%) sepia(16%) saturate(1540%) hue-rotate(162deg);
-}
-.esp-home .brand {
-  font-family: var(--title);
-  font-size: 25px;
-  letter-spacing: -1.2px;
-  font-weight: 800;
-  gap: 7px;
-}
-.esp-home .brand img {
-  width: 36px;
-  height: 36px;
 }
 .esp-home header nav {
   margin: auto;
@@ -432,9 +417,6 @@
   .esp-home .copy {
     padding-top: 1vw;
   }
-  .esp-home header {
-    height: 73px;
-  }
   .esp-home .copy p {
     margin-top: 10px;
   }
@@ -447,12 +429,8 @@
   }
 }
 @media (max-width: 960px) {
-  .esp-home .inner {
-    width: 91%;
-  }
   .esp-home header {
     gap: 16px;
-    height: 74px;
   }
   .esp-home header nav {
     gap: 17px;
@@ -460,13 +438,6 @@
   .esp-home nav a,
   .esp-home .primary {
     font-size: 14px;
-  }
-  .esp-home .brand {
-    font-size: 22px;
-  }
-  .esp-home .brand img {
-    width: 31px;
-    height: 31px;
   }
   .esp-home .primary {
     padding: 0 16px;
@@ -564,20 +535,7 @@
   }
 }
 @media (max-width: 660px) {
-  .esp-home .inner {
-    width: 90%;
-  }
-  .esp-home .brand {
-    font-size: 20px;
-    letter-spacing: -0.85px;
-    gap: 6px;
-  }
-  .esp-home .brand img {
-    width: 27px;
-    height: 27px;
-  }
   .esp-home header {
-    height: 66px;
     gap: 12px;
   }
   .esp-home header .primary {
@@ -1850,7 +1808,6 @@
 }
 @media (max-width: 455px) {
   .esp-home header.inner {
-    width: 93%;
     gap: 9px;
   }
   .esp-home header .primary {
@@ -1860,27 +1817,10 @@
     display: none;
   }
 }
-@media (max-width: 359px) {
-  .esp-home header .brand {
-    font-size: 0;
-    gap: 0;
-  }
-  .esp-home header .brand img {
-    width: 31px;
-    height: 31px;
-  }
-}
 @media (min-width: 360px) and (max-width: 389px) {
-  .esp-home header .brand {
-    font-size: 18px;
-    gap: 4px;
-  }
-  .esp-home header .brand img {
-    width: 24px;
-    height: 24px;
-  }
+  .esp-home header.inner,
   .esp-home header .header-actions {
-    gap: 9px;
+    gap: 6px;
   }
   .esp-home header .primary {
     padding-inline: 10px;

@@ -74,7 +74,7 @@
   --vp-c-brand-3: #0965d5;
   --vp-sidebar-bg-color: var(--vp-c-bg);
   --vp-sidebar-width: 244px;
-  --vp-nav-logo-height: 30px;
+  --vp-nav-height: var(--esp-header-height);
   --vp-c-brand-soft: var(--chapter-bg);
   --chapter-bg: #deecff;
   --chapter-accent: #0965d5;
@@ -96,8 +96,30 @@
   --chapter-text: #d9e2e9;
 }
 
+/* Both pages use the same header frame, independent of the docs sidebar. */
+:root {
+  --esp-content-width: min(89%, 1440px);
+  --esp-logo-size: 36px;
+  --esp-name-size: 25px;
+  --esp-header-height: clamp(74px, 6vw, 99px);
+}
+
+.esp-home .brand,
+.Layout .VPNavBarTitle .title {
+  font-family: 'Arial Rounded MT Bold', Inter, Arial, sans-serif;
+  font-size: var(--esp-name-size);
+  letter-spacing: -1.2px;
+  font-weight: 800;
+  line-height: normal;
+  gap: 7px;
+  border: 0;
+}
+
+.esp-home .brand img,
 .VPNavBarTitle .VPImage.logo {
-  margin-right: 5px;
+  margin: 0;
+  width: var(--esp-logo-size);
+  height: var(--esp-logo-size);
   filter: brightness(0) saturate(100%) invert(15%) sepia(16%) saturate(1540%) hue-rotate(162deg);
 }
 
@@ -105,15 +127,92 @@
   filter: none;
 }
 
-.Layout .VPNavBarTitle .title {
-  font-synthesis: weight;
-  font: 800 22px/1.2 var(--chapter-font);
-  letter-spacing: -1.1px;
+@media (min-width: 961px) and (min-aspect-ratio: 5/3) {
+  :root {
+    --esp-header-height: 73px;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --esp-content-width: 91%;
+    --esp-logo-size: 31px;
+    --esp-name-size: 22px;
+  }
+}
+
+@media (max-width: 660px) {
+  :root {
+    --esp-content-width: 90%;
+    --esp-header-height: 66px;
+    --esp-logo-size: 27px;
+    --esp-name-size: 20px;
+  }
+
+  .esp-home .brand,
+  .Layout .VPNavBarTitle .title {
+    letter-spacing: -0.85px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 389px) {
+  .esp-home header .brand,
+  .Layout .VPNavBarTitle .title {
+    --esp-logo-size: 24px;
+    --esp-name-size: 18px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 359px) {
+  .esp-home header .brand,
+  .Layout .VPNavBarTitle .title {
+    --esp-logo-size: 31px;
+    --esp-name-size: 0px;
+    gap: 0;
+  }
+}
+
+.Layout .VPNavBar {
+  background-color: var(--vp-nav-bg-color);
+}
+
+.Layout .VPNavBar .wrapper {
+  padding: 0;
+}
+
+.Layout .VPNavBar .wrapper > .container {
+  width: var(--esp-content-width);
+}
+
+@media (max-width: 455px) {
+  .esp-home header.inner,
+  .Layout .VPNavBar .wrapper > .container {
+    width: 93%;
+  }
+}
+
+.Layout .VPNavBar .container > .title,
+.Layout .VPNavBar .container > .content {
+  position: static;
+  padding: 0;
+  width: auto;
 }
 
 .Layout .VPNavBarMenuLink {
   font-size: 13px;
   font-weight: 600;
+}
+
+@media (min-width: 768px) and (max-width: 840px) {
+  .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+
+  .Layout .VPNavBarSearch .DocSearch-Button {
+    width: 136px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -122,7 +221,7 @@
     border-color: var(--vp-c-divider);
     border-radius: 24px;
     background: var(--vp-c-bg);
-    width: clamp(160px, 23vw, 326px);
+    width: min(23vw, 326px);
     height: 36px;
   }
 }
@@ -376,10 +475,6 @@
 }
 
 @media (min-width: 960px) {
-  .Layout .VPNavBarTitle.has-sidebar .title {
-    border: 0;
-  }
-
   .Layout .VPNavBar.has-sidebar .divider {
     padding-left: 0;
   }
@@ -415,7 +510,9 @@
     padding: 17px;
   }
 
-  .Layout .VPNavBarTitle .title {
-    font-size: 19px;
+  /* Align the menu icon with the homepage while retaining its tap area. */
+  .Layout .VPNavBarHamburger {
+    justify-content: flex-end;
+    padding-right: 4px;
   }
 }

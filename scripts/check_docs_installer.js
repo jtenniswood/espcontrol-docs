@@ -273,7 +273,21 @@ async function checkBrowser() {
     await page.locator('.github-stars__count').getByText('321', { exact: true }).waitFor();
     assert.equal(await page.locator('.github-stars').getAttribute('href'), repoUrl);
 
+    async function headerSizes(row, brand) {
+      const sizes = [];
+      for (const width of [320, 390, 768, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.evaluate(() => document.fonts.ready);
+        const frame = await page.locator(row).boundingBox();
+        const logo = await page.locator(brand + ' img').boundingBox();
+        const wordmark = await page.locator(brand).boundingBox();
+        sizes.push({ width, frame, logo, brandWidth: wordmark.width });
+      }
+      return sizes;
+    }
+
     await page.goto(`${base}/card-types/lights`);
+    const docsHeader = await headerSizes('.VPNavBar .wrapper > .container', '.VPNavBarTitle .title');
     const heading = page.locator('.doc-chapter h1');
     assert.equal(await heading.getAttribute('id'), 'control-home-assistant-lights-with-espcontrol');
     assert.equal(await page.locator('.doc-chapter nav a').last().getAttribute('href'), '/card-types/');
@@ -288,13 +302,13 @@ async function checkBrowser() {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Keep code examples within the page');
     await page.locator('.VPLocalNav .menu').click();
     await page.locator('.VPSidebar.open .is-active a[href="/getting-started/manual-esphome-setup"]').waitFor();
-    await page.setViewportSize({ width: 1280, height: 800 });
-
 
     await page.goto(`${base}/`);
     const homeStars = page.getByRole('link', { name: 'EspControl on GitHub, 321 stars', exact: true });
     await homeStars.getByText('321', { exact: true }).waitFor();
     assert.equal(await homeStars.getAttribute('href'), repoUrl);
+    const homeHeader = await headerSizes('.esp-home header', 'header .brand');
+    assert.deepEqual(docsHeader, homeHeader, 'Keep the header and branding aligned across pages');
     assert.deepEqual(errors, []);
     assert.deepEqual(externalScripts, [], 'USB installer must work without third-party scripts');
     console.log('Built-site installer checks passed (mocked Web Serial, no physical flashing).');
