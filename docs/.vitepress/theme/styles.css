@@ -98,7 +98,8 @@
 
 /* Both pages use the same header frame, independent of the docs sidebar. */
 :root {
-  --esp-content-width: min(89%, 1440px);
+  --esp-gutter: max(5.5%, calc((100% - 1440px) / 2));
+  --esp-content-width: calc(100% - 2 * var(--esp-gutter));
   --esp-logo-size: 36px;
   --esp-name-size: 25px;
   --esp-header-height: clamp(74px, 6vw, 99px);
@@ -135,7 +136,7 @@
 
 @media (max-width: 960px) {
   :root {
-    --esp-content-width: 91%;
+    --esp-gutter: 4.5%;
     --esp-logo-size: 31px;
     --esp-name-size: 22px;
   }
@@ -143,7 +144,7 @@
 
 @media (max-width: 660px) {
   :root {
-    --esp-content-width: 90%;
+    --esp-gutter: 5%;
     --esp-header-height: 66px;
     --esp-logo-size: 27px;
     --esp-name-size: 20px;
@@ -478,9 +479,33 @@
 @media (min-width: 960px) {
   /* Start the scroll area below the responsive header. VitePress's sticky
      curtain assumes a 64px header and otherwise covers the first link. */
+  .Layout:has(.VPDoc) {
+    --docs-sidebar-width: calc(var(--esp-gutter) + 214px);
+  }
+
   .Layout .VPSidebar {
     top: calc(var(--vp-layout-top-height, 0px) + var(--vp-nav-height));
+    width: var(--docs-sidebar-width);
     padding-top: 0;
+    /* The nav's -16px margin and the rows' 10px padding offset this by 6px. */
+    padding-left: calc(var(--esp-gutter) + 6px);
+  }
+
+  .Layout .VPContent.has-sidebar {
+    padding-left: var(--docs-sidebar-width);
+    padding-right: var(--esp-gutter);
+  }
+
+  .Layout .VPDoc.has-sidebar {
+    padding-inline: 32px 0;
+  }
+
+  .VPDoc.has-sidebar .content {
+    padding-inline: 0;
+  }
+
+  .VPDoc.has-sidebar .content-container {
+    margin-left: 0;
   }
 
   .Layout .VPSidebar .curtain {
