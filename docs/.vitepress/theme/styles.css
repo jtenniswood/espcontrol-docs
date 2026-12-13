@@ -289,8 +289,9 @@
 }
 
 #VPSidebarNav .is-active:not(.collapsible) > .item .indicator {
-  left: auto;
-  right: 10px;
+  inset-inline-start: auto;
+  /* Centre the dot on the 32px caret (10px row padding, -7px margin). */
+  inset-inline-end: 16px;
   top: 50%;
   transform: translateY(-50%);
   width: 6px;
@@ -300,7 +301,7 @@
 }
 
 #VPSidebarNav .is-active:not(.collapsible) > .item {
-  padding-right: 23px;
+  padding-inline-end: 26px;
 }
 
 /* A single reading column with a compact chapter outline. */
