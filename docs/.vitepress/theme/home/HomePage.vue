@@ -19,9 +19,9 @@ const steps = [
   ],
   [
     'grid',
-    'Arrange your cards',
-    'Drag the controls you use most into place in the browser editor.',
-    '/features/setup',
+    'Add your first card',
+    'Try one light or switch before building out the rest of your panel.',
+    '/features/setup#set-up-your-first-controls',
   ],
 ]
 

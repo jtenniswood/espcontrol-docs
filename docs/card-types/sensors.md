@@ -6,15 +6,17 @@ description:
 
 # Sensor
 
-A Sensor card is read-only. It displays a Home Assistant `sensor`, `binary_sensor`, or `text_sensor`; it can also use a [Local Sensor](/card-types/local-sensors) from the panel itself.
+Put a reading such as room temperature, humidity or battery level on your panel. For readings from the panel itself, use a [Local Sensor](/card-types/local-sensors).
 
 ![Sensor card showing 0 kph wind speed](/images/card-sensor.png)
 
 ## Set Up a Sensor Card
 
-1. Select a card and change its type to **Sensor**.
-2. Leave **Source** as **Home Assistant**, choose the display type, and enter the sensor entity.
-3. Set a label, unit, and icon as needed.
+1. In **Layout**, choose an empty slot and select **Sensor**.
+2. Keep **Source** on **Home Assistant** and choose **Numeric** for a reading. Select your sensor or enter its ID, such as `sensor.living_room_temperature`.
+3. Save and select **Apply Configuration**. Check the reading on the panel.
+
+Choose a different type for a duration, text or a status icon.
 
 | Type | What it shows |
 |---|---|
