@@ -6,15 +6,17 @@ description:
 
 # Sensor
 
-A Sensor card is read-only. It displays a Home Assistant `sensor`, `binary_sensor`, or `text_sensor`; it can also use a [Local Sensor](/card-types/local-sensors) from the panel itself.
+Put a reading such as room temperature, humidity or battery level on your panel. For readings from the panel itself, use a [Local Sensor](/card-types/local-sensors).
 
 ![Sensor card showing 0 kph wind speed](/images/card-sensor.png)
 
 ## Set Up a Sensor Card
 
-1. Select a card and change its type to **Sensor**.
-2. Leave **Source** as **Home Assistant**, choose the display type, and enter the sensor entity.
-3. Set a label, unit, and icon as needed.
+1. In **Layout**, choose an empty slot and select **Sensor**.
+2. Keep **Source** on **Home Assistant** and choose **Numeric** for a reading. Select your sensor or enter its ID, such as `sensor.living_room_temperature`.
+3. Save and select **Apply Configuration**. Check the reading on the panel.
+
+Choose a different type for a duration, text or a status icon.
 
 | Type | What it shows |
 |---|---|
@@ -37,7 +39,7 @@ A small card shows a trend line or bars between the reading and its label. For s
 
 ### Where the graph data comes from
 
-The editor shows sample data. On the display, the number and the rightmost point follow the live sensor.
+The editor uses sample readings to show the selected graph style, scale and time span. On the display, the number and the rightmost point follow the live sensor.
 
 With the matching **EspControl integration** installed alongside ESPHome, the panel requests past readings from Home Assistant History when it connects or the layout changes. Home Assistant sends up to 72 samples per graph over the existing ESPHome connection. The panel checks again about every five minutes. You do not need to enter a Home Assistant token on the display.
 

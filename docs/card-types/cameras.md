@@ -3,7 +3,7 @@ title: "Show Home Assistant Camera Snapshots on Your Touchscreen"
 description: Add a camera snapshot to your EspControl panel, refresh it on motion or a doorbell press, and fix missing images.
 ---
 
-# Show Home Assistant Camera Snapshots
+# Camera {#show-home-assistant-camera-snapshots}
 
 Use a **Camera Card** to see the latest picture from a doorbell, driveway camera or Home Assistant image entity. Tap the card for a larger snapshot. For a photo that fills the screen while the panel is idle, use the [Camera screensaver](/settings/sleep#show-photos-or-a-camera).
 

@@ -6,27 +6,24 @@ description:
 
 # Cover
 
-A cover card lets you control a Home Assistant cover entity — blinds, shutters, roller shades, gates, or garage doors — from one all-controls card, as a direct slider, as a toggle, or as a one-tap command.
+Open or close blinds, shutters and shades from your panel. Start with **All Controls** to put the supported options in one place.
+
+## Set up a cover {#setting-up-a-cover}
+
+1. In **Layout**, choose an empty slot and select **Cover**.
+2. Choose **All Controls** and select your cover in **Entity**, or enter an ID such as `cover.office_blind`.
+3. Save and select **Apply Configuration**. Tap the card on the panel to try the cover controls.
 
 ![Cover card showing a blinds icon with a position fill bar](/images/card-cover.png)
 
-## Setting Up a Cover
+::: details Choose a slider, shortcut or custom appearance
 
-1. Select a card and change its type to **Cover**.
-2. Choose the interaction:
-   - **All Controls** opens a full-screen control with tabs for simple controls, position, tilt, and position presets.
-   - **Slider: Position** lets you drag to a precise cover position.
-   - **Slider: Tilt** lets you drag to a precise cover tilt position.
-   - **Toggle** opens or closes the cover with a tap.
-   - **Open**, **Close**, and **Stop** send that cover command, or the tilt version when the entity only supports tilt.
-   - **Set Position** sends the cover to the fixed percentage you enter, or the tilt position when the entity only supports tilt.
-3. Your Home Assistant cover entity needs to support tilt for **Slider: Tilt** mode to work.
-4. Enter an **Entity** — the Home Assistant cover entity you want to control (for example, `cover.office_blind`).
-5. Set a **Label** (optional) — shown at the bottom of the card. If left blank, the entity's friendly name from Home Assistant is used.
-6. Under **Supporting Information**, **All Controls** offers **Position**, **Tilt**, and **Status**. **Position** is the default. **Slider: Position** and **Slider: Tilt** show their respective percentages. **Toggle** and one-tap commands can show **Status** or **Position**. Choose **Off** to hide the line.
-7. Choose icons:
-   - Slider and Toggle modes use **Closed Icon** and **Open Icon**.
-   - Open, Close, Stop, and Set Position use one **Icon**.
+- **Slider: Position** or **Slider: Tilt** puts that control directly on the card. Tilt needs support from your cover.
+- **Toggle** opens or closes with a tap. **Open**, **Close**, **Stop** and **Set Position** run one command. For tilt-only covers, the commands use tilt where supported.
+- **Supporting Information** can show position, tilt or status as supported by the chosen mode. Choose **Off** to hide it. **All Controls** defaults to Position.
+- Leave **Label** blank to use the Home Assistant name. Sliders and Toggle use **Closed Icon** and **Open Icon**. One-tap commands use one **Icon**.
+
+:::
 
 ## How It Works on the Panel
 
