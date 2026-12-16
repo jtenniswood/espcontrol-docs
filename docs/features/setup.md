@@ -14,7 +14,7 @@ Add one control for a device you already use in Home Assistant. A light or switc
 ## Add your first card {#set-up-your-first-controls}
 
 1. On your phone or computer, join the same network as the panel and open the address shown on its screen. On a panel that is already set up, tap the connectivity icon in the top bar to see the address.
-2. In **Layout**, select an empty **+** slot and choose **Lights** or **Switch**. For Lights, choose **Switch** for one-tap on/off or **All Controls** for dimming and colour where supported.
+2. In **Layout**, select an empty **+** slot. Scroll the **Choose a card** list to find **Lights** or **Switch**. For Lights, choose **Switch** for one-tap on/off or **All Controls** for dimming and colour where supported.
 3. In **Entity**, select the device you want to control or paste its Home Assistant entity ID, such as `light.kitchen`. Leave the label and icon at their defaults to start.
 4. Save the card and select **Apply Configuration**. Wait for the panel to restart, then tap the new card. Check that the real light or switch responds.
 
