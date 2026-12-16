@@ -60,6 +60,7 @@ export const groups = [
       guide('Local Sensor', 'local-sensors', 'thermometer', 'Read a sensor on the panel', 'ESPHome sensor or text sensor'),
       guide('Local Action', 'local-actions', 'flash', 'Run a callback on the panel', 'Registered action key'),
       guide('Internal Switches', 'internal-relays', 'light-switch', 'Control a built-in relay', 'Panel relay'),
+      guide('GPIO Relay', 'gpio-relays', 'light-switch', 'Control an external relay through a GPIO pin', 'Configured GPIO control'),
     ],
   },
 ]
