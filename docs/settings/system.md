@@ -237,6 +237,8 @@ Leave **System > Services > Home Assistant > Connection** on **Automatic** for n
 
 When you switch from **Manual** to **Automatic**, the panel immediately starts checking the connection and tries to download a small built-in Home Assistant image. A successful download replaces the endpoint details with a green **✓ Images received** banner. You can run this check without opening a camera or playing media.
 
+When the Home Assistant card is collapsed, a green **Connected** badge appears after the automatic connection check succeeds or the panel receives an image. Open the card for the detailed status.
+
 If controls work but images do not:
 
 1. Check that the camera image or player artwork appears in Home Assistant.
