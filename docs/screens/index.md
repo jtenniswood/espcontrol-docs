@@ -3,37 +3,47 @@ title: Choose an ESP32 Touchscreen for Home Assistant
 description: Compare supported EspControl touchscreens by size, card capacity, cameras, networking, and hardware revision before buying or installing.
 ---
 
-# Choose a Home Assistant Touchscreen
+# Choose a screen {#choose-a-home-assistant-touchscreen}
 
-![EspControl touchscreen panels showing colourful control cards, temperatures, media, and radar images](/images/screens-hero.jpg)
+For a few everyday controls, start with the 4-inch Guition 4848S040. If you want more room for controls and readings, choose a 7-inch or 10.1-inch screen. Every supported panel uses the same browser setup.
 
-EspControl turns a supported ESP32 touchscreen into a dedicated Home Assistant controller. Choose the **4-inch S3 for a compact, lower-cost panel** or a **7- or 10.1-inch P4 for more controls at once**. All use the same browser-based card editor.
+## Compare supported screens
 
-You need a working Home Assistant installation, a supported screen, a suitable power supply, and a USB data cable for the first install. EspControl has its own interface; it cannot display or import your existing Lovelace dashboard cards.
+| Screen | Standard layout | Good for |
+|---|---|---|
+| [4-inch Guition 4848S040](/screens/4848s040) | 9 slots, square | A bedside panel or a few favourite controls |
+| [4.3-inch Guition JC4880P443](/screens/jc4880p443) ([V3 guide](/screens/jc4880p443-v3)) | 6 slots, portrait | A tall, narrow space |
+| [4-inch P4 86 Panel ETH-2RO](/screens/p4-86) | 9 slots, square | A compact panel with more room for camera snapshots and album art |
+| [7-inch Guition JC1060P470](/screens/jc1060p470) | 15 slots, landscape | Most of a room’s controls on one screen |
+| [10.1-inch Guition JC8012P4A1](/screens/jc8012p4a1) | 20 slots, landscape | A larger dashboard with controls and readings together |
 
-## Compare Supported Screens
+Larger cards take up more than one slot. Each [subpage](/features/subpages) uses one slot for **Back**.
 
-These are the standard home-screen layouts. A larger card occupies several slots. Each [subpage](/features/subpages) reserves one slot for Back.
+## Check the model before you buy or install {#identify-the-hardware-revision-before-installing}
 
-<p class="screen-comparison-hint">Swipe the table sideways to compare card capacity and image slots.</p>
+Pick the exact model in the table and check its guide. The 4.3-inch, 7-inch and 10.1-inch Guition screens have hardware revisions that can look alike but need different installers. For the 4-inch P4, look for **ESP32-P4-86-Panel-ETH-2RO**.
 
-| Screen and installation guide | Processor | Resolution and default layout | Home slots | Shared image slots |
-|---|---|---|---:|---:|
-| [4-inch Guition 4848S040](/screens/4848s040) | ESP32-S3 | 480 × 480, square | 9 | 2 |
-| 4.3-inch Guition JC4880P443 ([original](/screens/jc4880p443) / [V3](/screens/jc4880p443-v3)) | ESP32-P4 | 480 × 800, portrait | 6 | 6 |
-| [4-inch P4 86 Panel, ETH-2RO](/screens/p4-86) | ESP32-P4 | 720 × 720, square | 9 | 6 |
-| [7-inch Guition JC1060P470](/screens/jc1060p470) | ESP32-P4 | 1024 × 600, landscape | 15 | 6 |
-| [10.1-inch Guition JC8012P4A1](/screens/jc8012p4a1) | ESP32-P4 | 1280 × 800, landscape | 20 | 6 |
+The guide also links to a seller and shows what to check for power. For a stand or wall mount, match the exact rear board and cable clearance. [Browse stands and mounts](/reference/3d-printable-stands).
 
-Camera and Media Cover Art cards share the image-slot limit **across all pages**. Moving one into a subpage does not free a slot. Cameras display still snapshots, not live video. Read the [camera limits](/card-types/cameras#practical-limits) before planning a camera-heavy layout.
+<span id="buy-mount-and-install"></span>
 
-## S3 or P4?
+**Already have a supported screen?** [Install EspControl](/getting-started/install).
 
-The S3 supports lights, climate, media controls, speaker groups, and camera snapshots. It suits a bedside panel or a small set of everyday controls. Its two image slots allow one Camera card alongside one Media Cover Art card.
+## What you’ll need
 
-Choose a P4 when you need more image cards or a larger screen. The 4.3-inch model fits a narrow portrait layout; the 7- and 10.1-inch models provide more room for rooms, scenes, and sensor readings. Media cards control external Home Assistant players.
+Have Home Assistant running with your devices already added. You’ll need a USB data cable to install EspControl and a suitable power supply for your screen. EspControl uses its own touchscreen cards, so you’ll build the layout on the panel using devices you already have in Home Assistant.
 
-## Networking and Power
+<span id="s3-or-p4"></span>
+
+::: details Camera and album art capacity
+
+The 4-inch Guition 4848S040 has two image slots. The P4 models have six. Camera and Media Cover Art cards share those slots across the whole panel, including subpages. Cameras show snapshots. See the [camera guide](/card-types/cameras#practical-limits) if you’re planning several image cards.
+
+:::
+
+<span id="networking-and-power"></span>
+
+::: details Networking and power
 
 All standard browser installs use **2.4 GHz WiFi**. The JC1060P470 and P4 86 Panel also have documented **advanced Ethernet-only builds** on their model guides. These require manual ESPHome installation, disable WiFi setup, and use different update settings. Switch between networking variants over USB.
 
@@ -41,17 +51,4 @@ Use the model's USB programming port and a data-capable cable for installation. 
 
 The Waveshare **ESP32-P4-86-Panel-ETH-2RO** supports USB-C power or its separate DC 6–30 V input, as documented in the [manufacturer's power guidance](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4B/FAQ). This specification applies to that exact board, not the Guition panels. An Ethernet socket does not by itself establish PoE support. Battery measurement is only documented for [compatible JC8012P4A1 battery hardware](/settings/system#battery).
 
-## Identify the Hardware Revision Before Installing
-
-- **10.1-inch JC8012P4A1:** check chip information first. ESP32-P4 v3.x production silicon needs the [JC8012P4A1 V3 installer](/screens/jc8012p4a1-v3), regardless of the case date. Otherwise, rear-case markings `2627` or lower use [V1](/screens/jc8012p4a1-v1), and `2628` or higher use [V2](/screens/jc8012p4a1-v2).
-- **7-inch JC1060P470:** check chip information first: ESP32-P4 v3.1–v3.99 production silicon uses [V3](/screens/jc1060p470-v3) (v3.2 tested). For older silicon, a case marked `V2`, or a screen-board date `2622` or higher, identifies [V2](/screens/jc1060p470-v2). An unmarked case with an earlier board date identifies [V1](/screens/jc1060p470-v1). Follow the [identification guide](/screens/jc1060p470) if uncertain.
-- **4.3-inch JC4880P443** uses the [original JC4880P443 installer](/screens/jc4880p443) for ESP32-P4 revisions below v3.0. Panels with v3.x silicon, including SKU 10150002-V3, use the [JC4880P443 V3 installer](/screens/jc4880p443-v3).
-- **4-inch P4:** EspControl targets **ESP32-P4-86-Panel-ETH-2RO**. Other rear boards or similarly named camera variants are not automatically supported.
-
-Matching screen size, resolution, or processor is not sufficient. The common Cheap Yellow Display and other unlisted boards do not have ready-to-install EspControl firmware.
-
-## Buy, Mount, and Install
-
-Each model guide above links to its seller and installation instructions. Seller prices and revisions can change; confirm the exact model before ordering. Match [printable stands and mounts](/reference/3d-printable-stands) to the rear board and cable clearance as well as the screen size.
-
-Once you have the correct screen, follow **[Install EspControl](/getting-started/install)**. After pairing it with Home Assistant, add one control and confirm it works before building the rest of your layout.
+:::
