@@ -31,10 +31,10 @@ The configurator uses the panel’s existing Home Assistant connection. You can 
 
 When Marketplace or HACS offers an update, you can check what changed in the [integration release notes](https://github.com/jtenniswood/espcontrol-integration/releases).
 
-## Search by room {#find-more-entities-or-narrow-results-by-room}
+## Browse entities across rooms {#find-more-entities-or-narrow-results-by-room}
 
-On a panel with room-aware search, assign the panel's ESPHome device to an area in Home Assistant. The entity picker starts in **This room** and shows that area's name. You can choose **All rooms** to include other areas and entities without an area. If the ESPHome device has no area, the picker uses the EspControl device's area if one is assigned. The picker starts in **All rooms** when it cannot determine a room.
+The entity picker lists compatible entities from every Home Assistant area, including entities without an area. Type an area name to find matches in that room.
 
-Choose a suggestion or select **More results** to see more matches. When two entities share a name, check their device, area or entity ID before selecting one. Entering an exact entity ID manually is also available. Older firmware or companion versions start in the all-rooms view.
+Choose a suggestion or select **More results** to see more matches. When two entities share a name, check their device, area or entity ID before selecting one. Entering an exact entity ID manually is also available.
 
 You can still enter an entity ID manually, including when Home Assistant is offline.

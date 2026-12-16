@@ -12,12 +12,12 @@ The normal [browser install](/getting-started/install) is the easiest route. Use
 ## What You Need
 
 - A supported ESP32 panel.
-- ESPHome 2026.11.2, using Device Builder in Home Assistant or the ESPHome command line on your computer.
+- ESPHome 2026.12.0, using Device Builder in Home Assistant or the ESPHome command line on your computer.
 - A USB-C data cable for the first install.
 - Your WiFi name and password, unless you are using an advanced wired Ethernet option.
 
 ::: tip First install or update?
-Use USB for a blank screen or a screen that is not already running EspControl. Once EspControl is installed and connected to WiFi, later ESPHome installs can usually be done wirelessly with OTA.
+Use USB for a blank screen or a screen that is not already running EspControl. Once EspControl is installed and connected to WiFi, later ESPHome installs can usually be done wirelessly with OTA. Before upgrading from ESPHome 2026.11 or earlier, [back up your panel configuration](/settings/system#backup). ESPHome 2026.12 changes how some device preferences are stored, so preferences changed after upgrading may return to their defaults if you downgrade. [ESPHome preference storage change](https://github.com/esphome/esphome/pull/22127)
 :::
 
 ## Choose the Correct Package File
