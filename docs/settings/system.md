@@ -224,12 +224,16 @@ Refresh the setup page and check firmware availability for your model. New card 
 
 Leave **System > Services > Home Assistant > Connection** on **Automatic** for normal local installations. The panel discovers a local Home Assistant image endpoint and shows its address, source, and health.
 
+When you switch from **Manual** to **Automatic**, the panel immediately starts checking the connection and tries to download a small built-in Home Assistant image. A successful download replaces the endpoint details with a green **✓ Images received** banner. You can run this check without opening a camera or playing media.
+
+When the Home Assistant card is collapsed, a green **Connected** badge appears after the automatic connection check succeeds or the panel receives an image. Open the card for the detailed status.
+
 If controls work but images do not:
 
 1. Check that the camera image or player artwork appears in Home Assistant.
 2. Compare the panel's displayed endpoint with **Home Assistant > Settings > System > Network > Home Assistant URL > Local network**.
 3. If needed, choose **Manual** and enter **Home Assistant Host**, **Home Assistant Protocol**, and **Home Assistant Port**. Leave Host blank to use the connected Home Assistant API address. Use Manual for a hostname-based proxy or a proxy on another host.
-4. Retry the image. **Connection checked** means Home Assistant responded; **Images received** confirms a successful image download.
+4. Retry the camera image or player artwork. **Connection checked** confirms Home Assistant responded. **Images received** confirms a successful image download, including the built-in test image. Check permissions for the camera or media player if its artwork still does not load.
 
 Automatic discovery accepts an advertised local URL only on the connected Home Assistant server's IP. If it is unreachable, the panel checks advertised/configured protocol and port fallbacks; it does not scan ports. The separate Internet URL is not used. Image access errors do not trigger a server switch.
 
