@@ -32,7 +32,7 @@ Use separate **Off Icon** and **On Icon** values, or leave them on **Auto** for 
 
 ## Switch
 
-Tap once to turn the light on or off. The card lights up while the device is on.
+In **Switch** mode, the panel sends the on/off command as soon as you touch the card. Sliding away won't cancel it. The card lights up when Home Assistant reports that the light is on.
 
 ## Brightness
 

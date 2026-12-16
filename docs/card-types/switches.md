@@ -20,8 +20,8 @@ The card uses the name from Home Assistant and picks an icon for you. Edit the *
 
 ## How It Works on the Panel
 
-- Tapping a Switch card sends a Home Assistant toggle action for the entity.
-- If **Confirmation Required** is on, the panel asks before changing the entity in the direction you choose: off, on, or both.
+- The panel sends the toggle command to Home Assistant as soon as you touch the card. Holding your finger down or lifting it won't toggle the switch again. Sliding away won't cancel the command.
+- With **Confirmation Required** enabled, the panel waits until you lift your finger. It asks for confirmation when turning the device on, off or both, depending on your settings.
 - The card lights up when Home Assistant reports an active state such as `on`, `open`, `opening`, `closing`, `playing`, `home`, or `unlocked`.
 - If the entity is changed somewhere else, such as in Home Assistant or by an automation, the card updates to match.
 
