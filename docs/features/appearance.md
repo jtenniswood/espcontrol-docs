@@ -23,7 +23,7 @@ In a card's **Custom Colours**, choose its **Active state colour**:
 
 | Choice | Result |
 |---|---|
-| **Matching** | Uses a lighter or darker shade of the card colour; default cards use the global active colour. |
+| **Matching** | The active state uses a lighter or darker shade of the card colour. A switch with a custom card colour shows a darker shade while you press it. Cards with the default background use the global active colour. |
 | **Global** | Uses the colour from **Screen > Appearance > Active Colour**. |
 | **Custom** | Lets you pick a separate active colour. |
 
