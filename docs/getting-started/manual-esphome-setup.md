@@ -17,7 +17,7 @@ The normal [browser install](/getting-started/install) is the easiest route. Use
 - Your WiFi name and password, unless you are using an advanced wired Ethernet option.
 
 ::: tip First install or update?
-Use USB for a blank screen or a screen that is not already running EspControl. Once EspControl is installed and connected to WiFi, later ESPHome installs can usually be done wirelessly with OTA. Before upgrading from ESPHome 2026.11 or earlier, [back up your panel configuration](/screens/backup). ESPHome 2026.12 changes how some device preferences are stored, so preferences changed after upgrading may return to their defaults if you downgrade. [ESPHome preference storage change](https://github.com/esphome/esphome/pull/22127)
+Use USB for a blank screen or a screen that is not already running EspControl. Once EspControl is installed and connected to WiFi, later ESPHome installs can usually be done wirelessly with OTA. Before upgrading from ESPHome 2026.11 or earlier, [back up your panel configuration](/settings/system#backup). ESPHome 2026.12 changes how some device preferences are stored, so preferences changed after upgrading may return to their defaults if you downgrade. [ESPHome preference storage change](https://github.com/esphome/esphome/pull/22127)
 :::
 
 ## Choose the Correct Package File
