@@ -134,3 +134,14 @@ Record the panel and your finger in the same constant-frame-rate clip at 120 or 
 ```
 
 Use the same video frame rate for both runs. Physical latency comparisons allow at least two camera frames of variation. Turn off Diagnostics when finished if it was previously off.
+
+## Run benchmarks overnight
+
+The EspControl nightly lab runner can run the same benchmark after installing
+and verifying its firmware. Enroll each dedicated panel with its calibrated
+fixture. The first complete run can become its fixed reference, or you can
+supply a saved reference from the same panel. The job repeats a timing slowdown
+and opens or reuses a GitHub issue when the same metric regresses on both runs.
+Reports and screenshots stay on the lab host. See the [nightly lab setup
+guide](https://github.com/jtenniswood/espcontrol/blob/main/.github/nightly-panel-testing.md)
+for enrollment and GitHub reporting.
