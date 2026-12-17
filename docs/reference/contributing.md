@@ -84,6 +84,10 @@ observe API health, restart evidence, crash logs, and memory while optionally
 opening and closing a configured card. CI checks the runner itself with offline
 fixtures; live device tests run separately against an explicit address.
 
+For changes that may affect the feel of the panel, run the optional
+[device performance tests](./device-performance-tests) with the same test
+layout on the reference and candidate builds.
+
 A successful compile or CI run confirms that the project builds. It does not
 replace testing on the affected display when the change touches the on-device
 experience.
