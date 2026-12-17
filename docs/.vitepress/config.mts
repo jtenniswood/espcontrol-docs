@@ -465,6 +465,7 @@ export default defineConfig({
           { text: 'Troubleshooting', link: '/getting-started/troubleshooting' },
           { text: 'Collect USB Logs', link: '/reference/collect-usb-logs' },
           { text: 'Device Runtime Tests', link: '/reference/device-runtime-tests' },
+          { text: 'Device Performance Tests', link: '/reference/device-performance-tests' },
           { text: 'Manual Setup', link: '/getting-started/manual-esphome-setup' },
           { text: 'Contributing', link: '/reference/contributing' },
         ],
