@@ -47,6 +47,10 @@ Choose a mode:
 
 Automatic keeps the last appearance while time or solar data is unavailable, and starts in Dark after a fresh boot until that data is known. The clock screensaver keeps its black background and saved text colour.
 
+## Subpages
+
+In **Screen > Appearance > Subpages**, turn on **Show Subpage Chevron on Panel** to mark Subpage tiles in the bottom-right corner of the physical display. In the web editor, click a Subpage card’s chevron to open it. [Subpage cards](/features/subpages)
+
 ## Idle
 
 If you navigate to a [subpage](/features/subpages) or leave a popup open and walk away, the panel can automatically return to the home screen after a set amount of time. This keeps the display on the main card grid so it's ready to use the next time you glance at it.
