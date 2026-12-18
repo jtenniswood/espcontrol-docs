@@ -1,29 +1,26 @@
 ---
 title: Find Home Assistant Entities in EspControl
-description: Add the optional EspControl companion integration to search for your Home Assistant lights, switches and other devices from the panel editor.
+description: Add the optional EspControl Assistant integration to search for your Home Assistant lights, switches and other devices from the panel editor.
 ---
 
 # Find devices in the panel editor
 
-The optional [EspControl companion integration](https://github.com/jtenniswood/espcontrol-integration) adds automatic panel discovery and lets the panel configurator search for Home Assistant entities. It requires Home Assistant 2026.8 or newer and panel firmware with native entity search support.
+[EspControl Assistant](https://github.com/jtenniswood/espcontrol-assistant) adds automatic panel discovery and lets the panel configurator search for Home Assistant entities. Live search requires panel firmware with native entity search support.
 
-## Install the companion integration
+## Install EspControl Assistant {#install-the-companion-integration}
 
-[Open EspControl in Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=jtenniswood&repository=espcontrol-integration&category=integration). Confirm adding the repository if prompted, then choose **Install** in Marketplace or **Download** in HACS.
+The [Home Assistant Marketplace](https://www.home-assistant.io/integrations/marketplace/) is available in Home Assistant **2026.11 and later**.
 
-To add the repository manually, use `https://github.com/jtenniswood/espcontrol-integration`.
+[Open EspControl Assistant in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jtenniswood&repository=espcontrol-assistant&category=integration). You can also open **Settings → Marketplace → Add from link** and enter `jtenniswood/espcontrol-assistant`. Connect GitHub if prompted, then open the repository and select **Install**.
 
-- On Home Assistant **2026.11 and later**, open **Settings → Marketplace → Add from link** and connect GitHub if prompted.
-- On Home Assistant **2026.8 through 2026.10**, open **HACS → ⋮ → Custom repositories** and add the repository as an **Integration**.
-
-Restart Home Assistant after downloading with HACS, or if Marketplace prompts you.
+Restart Home Assistant if the Marketplace prompts you.
 
 ## Set up live search
 
 1. Keep the panel connected through ESPHome and [allow Home Assistant actions](/getting-started/home-assistant-actions).
-2. In **Settings → Devices & services**, confirm the discovered EspControl display. Select your display under the **EspControl Integration** and use **Visit** to open the panel configurator.
+2. In **Settings → Devices & services**, confirm the discovered EspControl display. If it doesn't appear, choose **Add integration → EspControl Assistant** and enter the display's device ID and network address. Open the display under **EspControl Assistant** and select **Visit** to open the panel configurator.
 3. Open an entity field in a card or the clock bar to browse compatible entities. For example, a light field lists lights. Scroll through the areas or type a name, entity ID, device or area to filter the list.
-4. Select a result to fill the field. If two entities in the same area have the same name, use the entity ID beneath the name to tell them apart.
+4. Select a result to fill the field. Each row shows the entity name and, when available, its parent device.
 
 Home Assistant uses the area assigned to the entity, then the area of its device. **No area** groups suggestions without a known area. Hidden and disabled entities stay out of the live list.
 
@@ -31,12 +28,10 @@ The configurator uses the panel’s existing Home Assistant connection. You can 
 
 If you use legacy firmware that asks for a catalog pairing token, sign in to Home Assistant as an administrator to pair the display or issue a new token.
 
-When Marketplace or HACS offers an update, you can check what changed in the [integration release notes](https://github.com/jtenniswood/espcontrol-integration/releases).
+Marketplace updates appear under **Settings → Updates**. See what changed in the [EspControl Assistant release notes](https://github.com/jtenniswood/espcontrol-assistant/releases).
 
 ## Browse entities across rooms {#find-more-entities-or-narrow-results-by-room}
 
-The entity picker lists compatible entities from every Home Assistant area, including entities without an area. Type an area name to find matches in that room.
-
-Choose a suggestion or select **More results** to see more matches. When two entities share a name, check their device, area or entity ID before selecting one. Entering an exact entity ID manually is also available.
+The entity picker groups compatible entities by Home Assistant area and loads the full list automatically. Type an area name to find matches in that room. If entities share a name, use the parent device to tell them apart or search by entity ID.
 
 You can still enter an entity ID manually, including when Home Assistant is offline.

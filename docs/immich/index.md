@@ -14,17 +14,16 @@ EspControl Immich Companion turns your Immich library into a slideshow for EspCo
 
 ## Installation
 
-You need **Home Assistant**, an **Immich 3.2 or later** server reachable from it, and a read-only API key. The integration provides Home Assistant entities; MQTT and a separate add-on are not required.
+Marketplace installation requires **Home Assistant 2026.11 or later**. To connect your library, you need an **Immich 3.2 or later** server reachable from Home Assistant and a read-only API key. The integration provides Home Assistant entities without a separate app or MQTT.
 
 <span id="installation-status"></span>
-<span id="hacs-installation"></span>
 
-1. Open **HACS → ⋮ → Custom repositories** and add `https://github.com/jtenniswood/espcontrol-immich` as an **Integration**.
-2. Download **EspControl Immich Companion** and restart Home Assistant.
-3. Open **Settings → Devices & services → Add integration → EspControl Immich Companion**.
+1. [Open EspControl Immich Companion in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jtenniswood&repository=espcontrol-immich&category=integration). You can also open **Settings → Marketplace → Add from link** and enter `jtenniswood/espcontrol-immich`. Connect GitHub if prompted.
+2. Open the repository and select **Install**. Restart Home Assistant if prompted.
+3. If the setup screen doesn't open, go to **Settings → Devices & services → Add integration → EspControl Immich Companion**.
 4. Enter your Immich server address and API key, choose a photo source and name your frame.
 
-Check the [companion releases](https://github.com/jtenniswood/espcontrol-immich/releases) for availability. If HACS offers no download, use the manual route below. Companion releases are separate from EspControl firmware.
+Check the [companion releases](https://github.com/jtenniswood/espcontrol-immich/releases) for availability. If the Marketplace offers no compatible release, use the manual installation steps below. Companion releases are separate from EspControl firmware.
 
 ### Manual installation
 
@@ -78,6 +77,12 @@ On the 10.1-inch Guition JC8012P4A1, the 4.3-inch Guition JC4880P443, and the 4-
 If the controls are missing, update the Immich Companion integration. If the panel keeps using the same speed, update its firmware.
 
 The companion's **Slideshow Timer** changes the photo; the panel's timer determines when the screensaver starts. Touch the screen to wake it. See [Screensaver](/settings/sleep#screensaver) for clock overlays and Night Schedule behaviour.
+
+### Show time until the next photo
+
+In **Screen → Sleep & Schedule → Screensaver**, choose the Immich Companion’s `image.*` entity under **Camera**. **Slideshow Progress Ring** appears once the panel detects that the image supports slideshow timing. Turn it on to see a ring in the upper-right corner that fills as the companion’s **Slideshow Timer** runs. It is off by default.
+
+The ring follows the companion even if the screensaver starts partway through a photo. Press **Next** on the frame’s Home Assistant device page to check that the ring restarts with the next photo. The ring hides while the slideshow is paused or timing is unavailable. It can finish filling while the next photo is still loading.
 
 ### Add photo details
 
@@ -147,7 +152,7 @@ The companion requests full-size photos, resizes them and renders a high-quality
 
 ### Updates and outages
 
-Update through HACS and restart Home Assistant; settings and entity IDs are retained. Older device presets migrate to screen shapes, but automations selecting those old values need updating: `jc1060p470` → `landscape`, `jc4880p443` → `portrait`, `4848s040` → `square`.
+Apply Marketplace updates under **Settings → Updates**, then restart Home Assistant. Settings and entity IDs are retained. Older device presets migrate to screen shapes, but automations selecting those old values need updating: `jc1060p470` → `landscape`, `jc4880p443` → `portrait`, `4848s040` → `square`.
 
 During an outage, the last complete compatible slide can remain visible and survive a restart. This saves one slide, not your library. Its account, source and display rules must still match, and Memories or date-limited photos must remain valid. Clear cache removes this restart fallback until another slide is saved.
 

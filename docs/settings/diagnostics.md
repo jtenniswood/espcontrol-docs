@@ -51,4 +51,4 @@ If the dashboard asks you to update the display firmware, open [System > Firmwar
 
 ## Check memory in Home Assistant
 
-On the device page provided by the EspControl Integration, **Memory: Heap Largest Block** and **Memory: PSRAM Largest Block** show the size of the largest free block in kilobytes (kB). **Memory: Heap Free** and **Memory: PSRAM Free** show the percentage of memory available in each pool.
+On the device page provided by EspControl Assistant, **Memory: Heap Largest Block** and **Memory: PSRAM Largest Block** show the size of the largest free block in kilobytes (kB). **Memory: Heap Free** and **Memory: PSRAM Free** show the percentage of memory available in each pool.

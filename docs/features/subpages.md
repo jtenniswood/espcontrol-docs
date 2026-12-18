@@ -71,7 +71,7 @@ panel logs for rejected requests.
 
 ### Choose the panel in the automation editor
 
-With a version of the EspControl companion integration that includes panel actions, add **EspControl: Open subpage**, **EspControl: Open entity control** or **EspControl: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+With a version of EspControl Assistant that includes panel actions, add **EspControl Assistant: Open subpage**, **EspControl Assistant: Open entity control** or **EspControl Assistant: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
 
 With compatible firmware, these actions can return a result to your automation. **Accepted** means the panel accepted the request for display. It may still be finishing a screen transition. The panel can also report a locked screen, an active alarm, a missing page or a missing entity control. If you omit the response variable, a rejected request stops the action and appears in the automation trace.
 
@@ -99,13 +99,13 @@ If the native action is missing, check that the device and action appear under E
 
 ### Choose an exact folder
 
-When several folders share a name, open **Developer Tools > Actions** in Home Assistant and run **EspControl: List panel pages** on the target panel. The response shows each folder's full path and its matching key. If it gives you a `next_cursor`, run the action again with that value to see more folders.
+When several folders share a name, open **Developer Tools > Actions** in Home Assistant and run **EspControl Assistant: List panel pages** on the target panel. The response shows each folder's full path and its matching key. If it gives you a `next_cursor`, run the action again with that value to see more folders.
 
-Copy the key for your chosen folder and paste it into **Exact page key** in **EspControl: Open subpage**. Leave the label field blank. A key stays valid through unrelated edits. If you rename or move its folder, list the panel's pages again and copy the new key. Older firmware can still open folders by their label.
+Copy the key for your chosen folder and paste it into **Exact page key** in **EspControl Assistant: Open subpage**. Leave the label field blank. A key stays valid through unrelated edits. If you rename or move its folder, list the panel's pages again and copy the new key. Older firmware can still open folders by their label.
 
 ## Track the Current Page in Home Assistant
 
-Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use the EspControl companion integration, the same sensor is also available on its EspControl device. Use either copy in an automation or dashboard.
+Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use EspControl Assistant, the same sensor is also available on the device page it provides. Use either copy in an automation or dashboard.
 
 The sensor reports `Home` or the full folder path, such as `Home / Heating / Upstairs`. It updates within about a second when someone taps a folder or an automation opens a page. It keeps the last dashboard page while the panel is locked, asleep, or showing a temporary screen.
 

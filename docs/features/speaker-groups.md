@@ -17,13 +17,13 @@ The panel must also be allowed to run `media_player.join`, `media_player.unjoin`
 
 ## Set Up Speaker Discovery in Home Assistant
 
-1. Open **Settings > Devices & services > EspControl** and find a configured panel.
+1. Open **Settings > Devices & services > EspControl Assistant** and find a configured panel.
 2. Choose **Add speaker group** on that panel's integration entry.
-3. Select your music system. EspControl looks for integrations with at least two media players that advertise grouping support. Systems such as Sonos, Denon HEOS, and Music Assistant can appear here when their players support grouping.
+3. Select your music system. EspControl Assistant looks for integrations with at least two media players that advertise grouping support. Systems such as Sonos, Denon HEOS, and Music Assistant can appear here when their players support grouping.
 4. Name the helper and choose the speakers that can play together. Include the main speaker you plan to use on the card. If you use Music Assistant, select its versions of those speakers.
 5. Save the helper. Home Assistant creates a sensor with the selected speakers' names, availability, and volume levels. Open the speaker group entry to find its sensor and copy the entity ID.
 
-You can use the sensor from any EspControl panel. To change the music system or add speakers later, choose **Reconfigure** on the speaker group entry. The helper belongs to the panel's EspControl integration entry and is removed if you delete that entry from Home Assistant.
+You can use the sensor from any EspControl panel. To change the music system or add speakers later, choose **Reconfigure** on the speaker group entry. The helper belongs to the panel's EspControl Assistant entry and is removed if you delete that entry from Home Assistant.
 
 ## Add the Card in EspControl
 

@@ -47,4 +47,4 @@ Without this permission, the panel can still display readings. Tapping controls 
 
 ## Search for Home Assistant entities
 
-You can enter entity IDs directly when adding cards. To browse your devices by name or room in the panel editor, [set up live search](/guides/entity-search) with the optional EspControl companion integration.
+You can enter entity IDs directly when adding cards. To browse your devices by name or room in the panel editor, [set up live search](/guides/entity-search) with the optional EspControl Assistant integration.
