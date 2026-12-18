@@ -78,6 +78,12 @@ If the controls are missing, update the Immich Companion integration. If the pan
 
 The companion's **Slideshow Timer** changes the photo; the panel's timer determines when the screensaver starts. Touch the screen to wake it. See [Screensaver](/settings/sleep#screensaver) for clock overlays and Night Schedule behaviour.
 
+### Show time until the next photo
+
+In **Screen → Sleep & Schedule → Screensaver**, choose the Immich Companion’s `image.*` entity under **Camera**. **Slideshow Progress Ring** appears once the panel detects that the image supports slideshow timing. Turn it on to see a ring in the upper-right corner that fills as the companion’s **Slideshow Timer** runs. It is off by default.
+
+The ring follows the companion even if the screensaver starts partway through a photo. Press **Next** on the frame’s Home Assistant device page to check that the ring restarts with the next photo. The ring hides while the slideshow is paused or timing is unavailable. It can finish filling while the next photo is still loading.
+
 ### Add photo details
 
 Enable **Display Metadata** and set **Photo Metadata Entity** to one companion `sensor.*` entity, such as **Date** or **Location**. Copy its actual ID from Home Assistant. The panel accepts one sensor and hides missing details; paired photos use details from the **left photo**. See [Photo metadata](/settings/sleep#photo-metadata) for positioning.
