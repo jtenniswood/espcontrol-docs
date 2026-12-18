@@ -76,7 +76,7 @@ On firmware with the fixed clock bar, temperature, time and connectivity stay in
 ### Add and arrange elements
 
 1. Hover over blank space in the clock bar and click **+** beside the **Left**, **Centre**, or **Right** group. You can also right-click blank space and choose **Add element**, or focus the bar and press **Shift+F10** to open the same menu.
-2. Choose a tile in the element picker, fill in its settings, and select **Add element**.
+2. Choose an element from the list, fill in any settings, and select **Add element**.
 3. Drag an element to reorder it or move it to another group. A vertical line marks where it will land.
 
 Select an element and choose **Edit** to change its settings. To use a different type, add that type from the picker. To select several elements, drag a box from blank clock bar space, use Ctrl-click or Command-click to toggle individual items, or Shift-click to select a range.
