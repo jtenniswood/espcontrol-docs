@@ -16,7 +16,7 @@ It does not read, reveal, or share the Wifi network used by the EspControl panel
 
 1. Add **Wifi Sharing**, then choose **Connect Card** or **QR Card** from its **Type** setting. Enter a **Name** directly below Type (default: **Connect**).
 2. Under **Wifi Network**, enter the **Network name (SSID)** exactly as it is broadcast, including any meaningful spaces.
-3. Choose **WPA/WPA2 Personal** and enter its password, or choose **Open** for a password-free network.
+3. Choose **WPA/WPA2 Personal** and enter its Wi-Fi password, or choose **Open** if guests can join without a Wi-Fi password. For an open network that asks for a password on a sign-in page after joining, fill in **Portal password (optional)**.
 4. Turn on **Hidden network** only when the network does not broadcast its name.
 5. Save the card, then tap it on the panel. Scan the black-and-white code with a current iPhone or Android phone.
 
@@ -27,7 +27,9 @@ The **Name** appears on the Connect Card and in the clock bar while either cardâ
 Under **Modal Settings**, choose which tabs appear when you tap the card:
 
 - **QR Code** - shows the code visitors scan to join the network.
-- **Connection Details** - shows the network name and password for visitors to enter manually.
+- **Connection Details** - shows the network name and password for visitors to enter manually. For open networks, it shows the portal password when set and **None** when the field is blank.
+
+The QR code for an open network only joins the network. Visitors enter the portal password separately on the network's sign-in page.
 
 Both tabs are enabled by default. You can reorder them or hide either one, but at least one must stay enabled. These settings affect the popup; the QR Card still shows its code on the dashboard.
 
