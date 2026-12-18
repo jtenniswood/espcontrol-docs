@@ -107,9 +107,9 @@ Backups do not include Wi-Fi login details, the Home Assistant encryption key, o
 
 ### Daily backups in Home Assistant
 
-With the EspControl companion integration installed, Home Assistant can save each panel's configuration once per local calendar day. The panel needs firmware with the backup API and must be reachable from Home Assistant.
+With EspControl Assistant installed, Home Assistant can save each panel's configuration once per local calendar day. The panel needs firmware with the backup API and must be reachable from Home Assistant.
 
-1. In Home Assistant, open **Settings > Devices & services > EspControl** and choose **Configure** for the panel.
+1. In Home Assistant, open **Settings > Devices & services > EspControl Assistant** and choose **Configure** for the panel.
 2. Turn on **Save a daily panel backup**. If the panel's web configurator requires sign-in, enter its web username and password.
 3. Save the settings. Home Assistant attempts the first backup immediately and checks hourly. If the panel is offline or busy, it retries while Home Assistant is running. After a restart it catches up for the current day.
 
@@ -119,15 +119,15 @@ To stop scheduled backups, turn the option off for that panel. Existing files re
 
 ### Back up a panel now and check recent backups
 
-Open **Developer Tools > Actions** in Home Assistant and choose **EspControl: Back up panel now**. Select a panel and run the action. This works with daily backups turned off. A successful run replaces today's dated copy and reports the filename, format version and SHA-256 checksum. An unsuccessful run leaves the previous file available.
+Open **Developer Tools > Actions** in Home Assistant and choose **EspControl Assistant: Back up panel now**. Select a panel and run the action. This works with daily backups turned off. A successful run replaces today's dated copy and reports the filename, format version and SHA-256 checksum. An unsuccessful run leaves the previous file available.
 
-The **Last panel backup** timestamp appears under **Diagnostics** on the EspControl device page. You can use it to build a dashboard or alert when a backup is old. Run **EspControl: List panels** to compare firmware versions, connection status and backup times across your panels. Firmware details are shown when the linked ESPHome device reports them.
+The **Last panel backup** timestamp appears under **Diagnostics** on the panel's EspControl Assistant device page. You can use it to build a dashboard or alert when a backup is old. Run **EspControl Assistant: List panels** to compare firmware versions, connection status and backup times across your panels. Firmware details are shown when the linked ESPHome device reports them.
 
 These files are part of the Home Assistant configuration directory. A [Home Assistant backup that includes settings](https://www.home-assistant.io/common-tasks/general/backups/) also includes the panel copies saved there. To apply one to a panel, use **Import** below.
 
 ### Verify a saved panel backup before restoring it
 
-In Home Assistant, run **EspControl: Verify panel backup** under **Developer Tools > Actions**. Choose the panel and leave **Backup date** blank to check its latest saved file, or choose an earlier date within the retained backups.
+In Home Assistant, run **EspControl Assistant: Verify panel backup** under **Developer Tools > Actions**. Choose the panel and leave **Backup date** blank to check its latest saved file, or choose an earlier date within the retained backups.
 
 - `verified` means the file matches the SHA-256 checksum recorded when Home Assistant saved it. The result shows the filename and configuration format versions.
 - `mismatch` means the file's contents differ from the saved checksum. Use an earlier verified copy or take a new backup if the panel is reachable.
