@@ -5,7 +5,7 @@ description: Configure EspControl active colour, card style, theme, idle timeout
 
 # Appearance
 
-Open **Screen > Appearance** on your [device setup page](/features/setup). Use the sections below to change your cards, choose a theme, return home after inactivity, or configure the top bar.
+Open **Screen > Appearance** on your [device setup page](/features/setup) to change card colours, corner styles, or the theme. Find [Idle](#idle) and [Clock Bar](#clock-bar) under **Screen > Display**.
 
 Changes are saved on the panel and included in [backups](/settings/system#backup). Check the physical screen after making changes.
 
@@ -53,7 +53,7 @@ If you navigate to a [subpage](/features/subpages) or leave a popup open and wal
 
 ### Idle Settings
 
-Configured in **Screen > Appearance > Idle** in [Setup](/features/setup).
+Configured in **Screen > Display > Idle** in [Setup](/features/setup).
 
 **Return Home After** — how long the panel waits without a touch before switching back to the home screen. Choose from:
 
@@ -69,7 +69,7 @@ The idle timer runs independently from the [screensaver](/settings/sleep#screens
 
 ## Clock Bar
 
-The clock bar is the status strip at the top of the panel. Turn it on under **Screen > Appearance > Clock Bar > Show Clock Bar**, then open **Layout** to arrange its elements.
+The clock bar is the status strip at the top of the panel. Turn it on under **Screen > Display > Clock Bar > Show Clock Bar**, then open **Layout** to arrange its elements.
 
 On firmware with the fixed clock bar, temperature, time and connectivity stay in their default positions. Select those items in the preview to edit or show and hide them.
 
