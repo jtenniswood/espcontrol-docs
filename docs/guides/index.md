@@ -29,7 +29,7 @@ Use [EspControl Immich Companion](/immich/) to show an album or slideshow on you
 
 ## Find your devices by name
 
-Install the optional companion integration to [search for Home Assistant devices](/guides/entity-search) as you add cards.
+Install EspControl Assistant to [search for Home Assistant devices](/guides/entity-search) as you add cards.
 
 ## Maintain or troubleshoot a panel
 

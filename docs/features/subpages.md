@@ -14,14 +14,14 @@ Pages and control popups open as soon as your finger touches their card. Back an
 
 Opening a named subpage shows its label in place of the clock bar’s left group on the panel and in the web editor. Returning home restores the group. [Clock Bar](/features/appearance#clock-bar)
 
-A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Use **Show Subpage Chevron in Preview** under **Screen > Appearance > Clock Bar** to mark Subpage cards in the web preview. The marker appears only in the editor.
+A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Click the chevron in the bottom-right corner of a Subpage card in the web editor to open it. Turn on **Show Subpage Chevron on Panel** under **Screen > Appearance > Subpages** to show the same marker on the physical display. The setting applies to all Subpage tiles on that panel. It starts off on a new installation and on the first upgrade that adds the panel chevron. Later changes survive reboots.
 
 ## Setting Up a Subpage
 
 1. Select a card on the home screen and change its type to **Subpage**.
 2. Choose a subpage **Type**. **Generic** is a normal folder. The other presets make the home-screen Subpage tile look and behave like the thing it represents, such as **Lights**, **Switch**, **Alarm**, **Cover**, **Garage Door**, **Lock**, **Vacuum**, **Lawn Mower**, **Weather**, **Sensor**, or **Camera / Image**, before opening the detailed subpage.
 3. Set a **Label** and **Icon** if you want them.
-4. Click **Edit Subpage** in the card settings, or right-click the card and choose **Edit Subpage**.
+4. Click the card’s chevron in the preview to open the subpage. You can also choose **Edit Subpage** in the card settings or the right-click menu.
 5. The preview switches to the subpage. Add and arrange cards here the same way you would on the home screen.
 6. Click the **Back** card to return to the home screen.
 
@@ -71,7 +71,7 @@ panel logs for rejected requests.
 
 ### Choose the panel in the automation editor
 
-With a version of the EspControl companion integration that includes panel actions, add **EspControl: Open subpage**, **EspControl: Open entity control** or **EspControl: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+With a version of EspControl Assistant that includes panel actions, add **EspControl Assistant: Open subpage**, **EspControl Assistant: Open entity control** or **EspControl Assistant: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
 
 With compatible firmware, these actions can return a result to your automation. **Accepted** means the panel accepted the request for display. It may still be finishing a screen transition. The panel can also report a locked screen, an active alarm, a missing page or a missing entity control. If you omit the response variable, a rejected request stops the action and appears in the automation trace.
 
@@ -99,13 +99,13 @@ If the native action is missing, check that the device and action appear under E
 
 ### Choose an exact folder
 
-When several folders share a name, open **Developer Tools > Actions** in Home Assistant and run **EspControl: List panel pages** on the target panel. The response shows each folder's full path and its matching key. If it gives you a `next_cursor`, run the action again with that value to see more folders.
+When several folders share a name, open **Developer Tools > Actions** in Home Assistant and run **EspControl Assistant: List panel pages** on the target panel. The response shows each folder's full path and its matching key. If it gives you a `next_cursor`, run the action again with that value to see more folders.
 
-Copy the key for your chosen folder and paste it into **Exact page key** in **EspControl: Open subpage**. Leave the label field blank. A key stays valid through unrelated edits. If you rename or move its folder, list the panel's pages again and copy the new key. Older firmware can still open folders by their label.
+Copy the key for your chosen folder and paste it into **Exact page key** in **EspControl Assistant: Open subpage**. Leave the label field blank. A key stays valid through unrelated edits. If you rename or move its folder, list the panel's pages again and copy the new key. Older firmware can still open folders by their label.
 
 ## Track the Current Page in Home Assistant
 
-Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use the EspControl companion integration, the same sensor is also available on its EspControl device. Use either copy in an automation or dashboard.
+Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use EspControl Assistant, the same sensor is also available on the device page it provides. Use either copy in an automation or dashboard.
 
 The sensor reports `Home` or the full folder path, such as `Home / Heating / Upstairs`. It updates within about a second when someone taps a folder or an automation opens a page. It keeps the last dashboard page while the panel is locked, asleep, or showing a temporary screen.
 
@@ -115,7 +115,7 @@ For example, open the **Entrance** folder after a doorbell press, then wait for 
 
 Select **Climate** to show an actual temperature or setpoint on the folder tile. Use **Icon & Temperatures** to choose the main reading and **Label Display** to choose the supporting information.
 
-Select **Sensor** to show a live Home Assistant reading on the folder tile. Choose **Numeric**, **Time**, **Text**, or **Icon** under **Value Display**. These modes use the same settings as a [Sensor card](/card-types/sensors).
+Select **Sensor** to show a live Home Assistant reading on the folder tile. Choose **Numeric**, **Time**, **Text**, or **Icon** under **Value Display**. These modes use the same settings as a [Sensor card](/card-types/sensors). Existing Sensor subpages keep their configured entity after updating.
 
 Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
 
