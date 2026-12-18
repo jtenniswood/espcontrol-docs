@@ -11,6 +11,8 @@ Match the physical screen to its room and mounting position. Open **Screen > Dis
 |---|---|
 | [Backlight](/settings/display#backlight) | Set fixed brightness, sunrise/sunset levels, or timed day/night levels. |
 | [Rotation](/settings/display#rotation) | Turn the interface to match the panel’s mounting orientation. |
+| [Idle](/features/appearance#idle) | Set how long the panel waits before returning to Home. |
+| [Clock Bar](/features/appearance#clock-bar) | Show or hide the top bar. Arrange its elements in **Layout**. |
 
 Start with **Backlight > Manual** and set a comfortable level. Set Rotation if needed, then choose **Apply Configuration** and check the physical screen. Rotation appears only on supported panels.
 

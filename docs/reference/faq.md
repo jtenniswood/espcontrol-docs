@@ -4,21 +4,19 @@ description: Community questions about EspControl setup, supported screens, Sono
 outline: [2, 3]
 ---
 
-# Home Assistant Touchscreen Questions and Answers
+# FAQ {#home-assistant-touchscreen-questions-and-answers}
 
-Quick answers to common questions, with links to the detailed setup guides. Answers describe the current documentation; check [firmware release status](/settings/system#stable-releases-development-builds-and-custom-firmware) when a control is missing on an older panel.
-
-Compare [supported screens](/screens/) before buying. Start with [Install](/getting-started/install) for a new panel or [Troubleshooting](/getting-started/troubleshooting) for a setup problem.
+Start with [Choose a screen](/screens/) if you’re deciding what to buy, or [Install EspControl](/getting-started/install) if you already have one. For a problem during setup, see [Troubleshooting](/getting-started/troubleshooting).
 
 ## Most asked and essential questions {#getting-started}
 
 ### What Is EspControl, and Do I Need to Write Code?
 
-EspControl turns a supported ESP32 touchscreen into a dedicated Home Assistant controller. Normal setup uses the [browser installer](/getting-started/install) and panel web editor; no YAML or UI coding is required.
+EspControl puts lights, heating, music and other Home Assistant controls on a small touchscreen. You can [install it](/getting-started/install) and build your layout in a browser without writing code.
 
 ### Can I Use This Without Home Assistant?
 
-Home Assistant is required for smart-home controls, entity readings, and media features. Add your devices there first. ESPHome Device Builder is not required for [normal browser installation](/getting-started/install).
+You’ll need Home Assistant for smart-home controls, readings and media. Add the devices you want to use there first.
 
 ### Which Panels Are Supported?
 
@@ -26,7 +24,7 @@ Supported families are Guition 4848S040, JC4880P443, JC1060P470, JC8012P4A1, and
 
 ### Should I Choose the S3 or a P4 Screen?
 
-Choose S3 for a compact, lower-cost panel; choose P4 for more image slots or a larger screen. Compare [capacity, networking, and hardware revisions](/screens/).
+Choose the 4-inch S3 for a few everyday controls. For more space, start with a 7-inch P4. Compare the [supported screens](/screens/) for other sizes.
 
 ### Can I Display My Existing Home Assistant Dashboard Cards?
 

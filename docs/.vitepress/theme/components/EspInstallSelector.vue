@@ -11,7 +11,7 @@
           type="button"
           class="device-choice"
           :aria-pressed="selectedDevice?.slug === device.slug"
-          @click="selectDevice(device)"
+          @click="selectedDevice = device"
         >
           <span
             class="device-screen"
@@ -45,7 +45,7 @@
               v-model="selectedVersions[device.slug]"
               :aria-label="`${device.size} hardware version`"
               :aria-describedby="`${device.slug}-revision`"
-              @change="selectDevice(device)"
+              @change="selectedDevice = device"
             >
               <option disabled value="">Choose hardware version</option>
               <option v-for="version in device.versions" :key="version.slug" :value="version.slug">
@@ -60,48 +60,18 @@
       </div>
     </div>
 
-    <div class="installer-actions">
-      <div v-if="!selected" class="installer-status">
-        Choose your display and hardware version above to enable USB installation.
-      </div>
-      <div v-else-if="!checked" class="installer-status">
-        Preparing installer...
-      </div>
-      <div v-else-if="!supported" class="installer-status warning">
-        Your browser does not support WebSerial. Use Chrome or Edge on desktop.
-      </div>
-      <div v-else-if="loadError" class="installer-status warning">
-        <span>{{ loadError }}</span>
-        <button type="button" class="retry-button" @click="prepareInstaller">Try again</button>
-      </div>
-      <div v-else-if="checkingManifest" class="installer-status">
-        Checking the latest firmware...
-      </div>
-      <div v-else-if="!manifestAvailable" class="installer-status warning">
+    <EspInstallButton :key="selected?.slug" :slug="selected?.slug ?? ''" embedded>
+      <template #unpublished>
         WebInstall firmware for this panel has not been published yet. Use its manual ESPHome
         setup or check again after the next EspControl release.
-      </div>
-      <div v-else-if="!ready" class="installer-status">
-        Loading installer...
-      </div>
-      <esp-web-install-button
-        v-else
-        :key="selected.slug"
-        :manifest="manifestUrl"
-        class="install-button"
-      >
-        <button slot="activate" class="brand-button">
-          Install Espcontrol
-        </button>
-      </esp-web-install-button>
-    </div>
+      </template>
+    </EspInstallButton>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
-import { firmwareManifestUrl } from '../espcontrol'
-import { loadUsbInstaller } from '../usb-installer'
+import { computed, ref } from 'vue'
+import EspInstallButton from './EspInstallButton.vue'
 
 const devices = [
   {
@@ -246,69 +216,6 @@ const selectedVersion = device => device?.versions.find(
   version => version.slug === selectedVersions.value[device.slug]
 )
 const selected = computed(() => selectedVersion(selectedDevice.value))
-
-const checked = ref(false)
-const supported = ref(false)
-const ready = ref(false)
-const checkingManifest = ref(false)
-const manifestAvailable = ref(false)
-const loadError = ref('')
-let manifestRequest = 0
-
-const manifestUrl = computed(() => selected.value
-  ? firmwareManifestUrl(selected.value.slug)
-  : '')
-
-async function prepareInstaller() {
-  const request = ++manifestRequest
-  checkingManifest.value = true
-  manifestAvailable.value = false
-  ready.value = false
-  loadError.value = ''
-
-  if (!manifestUrl.value) {
-    checkingManifest.value = false
-    return
-  }
-
-  try {
-    const response = await fetch(manifestUrl.value, { cache: 'no-store' })
-    if (request !== manifestRequest) return
-    manifestAvailable.value = response.ok
-    if (!response.ok && response.status !== 404) {
-      loadError.value = `Could not check for WebInstall firmware (HTTP ${response.status}).`
-    }
-  } catch {
-    if (request !== manifestRequest) return
-    manifestAvailable.value = false
-    loadError.value = 'Could not check for WebInstall firmware. Check your connection.'
-  } finally {
-    if (request === manifestRequest) checkingManifest.value = false
-  }
-
-  if (request !== manifestRequest || !manifestAvailable.value) return
-
-  try {
-    await loadUsbInstaller()
-    if (request === manifestRequest) ready.value = true
-  } catch (err) {
-    if (request === manifestRequest) {
-      loadError.value = `Failed to load the USB installer. ${err?.message || ''}`.trim()
-    }
-  }
-}
-
-function selectDevice(device) {
-  selectedDevice.value = device
-  if (checked.value && supported.value) prepareInstaller()
-}
-
-onMounted(() => {
-  checked.value = true
-  supported.value = 'serial' in navigator
-  if (!supported.value) return
-  prepareInstaller()
-})
 </script>
 
 <style scoped>
@@ -509,59 +416,6 @@ onMounted(() => {
   transform: rotate(45deg) translate(-1px, -1px);
 }
 
-.installer-actions {
-  margin-top: 16px;
-}
-
-.brand-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 170px;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  padding: 0 20px;
-  color: var(--vp-button-brand-text);
-  background-color: var(--vp-button-brand-bg);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 38px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    color 0.25s,
-    border-color 0.25s,
-    background-color 0.25s;
-}
-
-.brand-button:hover {
-  background-color: var(--vp-button-brand-hover-bg);
-}
-
-.installer-status {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background-color: var(--vp-c-default-soft);
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-}
-
-.installer-status.warning {
-  background-color: var(--vp-c-warning-soft);
-  color: var(--vp-c-warning-1);
-}
-
-.retry-button {
-  margin-left: 10px;
-  border: 1px solid currentColor;
-  border-radius: 12px;
-  padding: 2px 10px;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-
 @media (max-width: 640px) {
   .device-list {
     grid-template-columns: 1fr;
@@ -569,10 +423,6 @@ onMounted(() => {
 
   .device-choice {
     grid-template-columns: 64px 1fr 22px;
-  }
-
-  .brand-button {
-    width: 100%;
   }
 }
 </style>

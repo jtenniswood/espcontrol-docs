@@ -5,7 +5,7 @@ description: Configure EspControl active colour, card style, theme, idle timeout
 
 # Appearance
 
-Open **Screen > Appearance** on your [device setup page](/features/setup). Use the sections below to change your cards, choose a theme, return home after inactivity, or configure the top bar.
+Open **Screen > Appearance** on your [device setup page](/features/setup) to change card colours, corner styles, or the theme. Find [Idle](#idle) and [Clock Bar](#clock-bar) under **Screen > Display**.
 
 Changes are saved on the panel and included in [backups](/settings/system#backup). Check the physical screen after making changes.
 
@@ -23,7 +23,7 @@ In a card's **Custom Colours**, choose its **Active state colour**:
 
 | Choice | Result |
 |---|---|
-| **Matching** | Uses a lighter or darker shade of the card colour; default cards use the global active colour. |
+| **Matching** | The active state uses a lighter or darker shade of the card colour. A switch with a custom card colour shows a darker shade while you press it. Cards with the default background use the global active colour. |
 | **Global** | Uses the colour from **Screen > Appearance > Active Colour**. |
 | **Custom** | Lets you pick a separate active colour. |
 
@@ -47,13 +47,17 @@ Choose a mode:
 
 Automatic keeps the last appearance while time or solar data is unavailable, and starts in Dark after a fresh boot until that data is known. The clock screensaver keeps its black background and saved text colour.
 
+## Subpages
+
+In **Screen > Appearance > Subpages**, turn on **Show Subpage Chevron on Panel** to mark Subpage tiles in the bottom-right corner of the physical display. In the web editor, click a Subpage card’s chevron to open it. [Subpage cards](/features/subpages)
+
 ## Idle
 
 If you navigate to a [subpage](/features/subpages) or leave a popup open and walk away, the panel can automatically return to the home screen after a set amount of time. This keeps the display on the main card grid so it's ready to use the next time you glance at it.
 
 ### Idle Settings
 
-Configured in **Screen > Appearance > Idle** in [Setup](/features/setup).
+Configured in **Screen > Display > Idle** in [Setup](/features/setup).
 
 **Return Home After** — how long the panel waits without a touch before switching back to the home screen. Choose from:
 
@@ -69,14 +73,14 @@ The idle timer runs independently from the [screensaver](/settings/sleep#screens
 
 ## Clock Bar
 
-The clock bar is the status strip at the top of the panel. Turn it on under **Screen > Appearance > Clock Bar > Show Clock Bar**, then open **Layout** to arrange its elements.
+The clock bar is the status strip at the top of the panel. Turn it on under **Screen > Display > Clock Bar > Show Clock Bar**, then open **Layout** to arrange its elements.
 
 On firmware with the fixed clock bar, temperature, time and connectivity stay in their default positions. Select those items in the preview to edit or show and hide them.
 
 ### Add and arrange elements
 
 1. Hover over blank space in the clock bar and click **+** beside the **Left**, **Centre**, or **Right** group. You can also right-click blank space and choose **Add element**, or focus the bar and press **Shift+F10** to open the same menu.
-2. Choose a tile in the element picker, fill in its settings, and select **Add element**.
+2. Choose an element from the list, fill in any settings, and select **Add element**.
 3. Drag an element to reorder it or move it to another group. A vertical line marks where it will land.
 
 Select an element and choose **Edit** to change its settings. To use a different type, add that type from the picker. To select several elements, drag a box from blank clock bar space, use Ctrl-click or Command-click to toggle individual items, or Shift-click to select a range.
@@ -91,9 +95,14 @@ Right-click a selection to duplicate or delete it, or choose **Prominence > Subt
 | **Battery level** | A charge icon based on a Home Assistant battery percentage sensor. |
 | **Current Weather** | The current condition icon from a Home Assistant `weather` entity, such as `weather.home`. |
 | **Clock** | The time in the panel's [time format and timezone](/settings/system#time). |
+| **Date** | The date in the panel's [timezone](/settings/system#time), for example **18 Dec**. |
 | **Settings** | A connectivity icon that opens Settings when tapped on the panel. |
 | **Night mode** | A moon while the [Night Schedule](/settings/sleep#night-schedule) is active. |
 | **Device battery status** | The panel's own battery level on supported hardware. |
+
+To show the date beside the time, add **Date** to the same group as **Clock** and drag it into position. **Date** is available on firmware that supports the element and uses the panel clock automatically.
+
+In the **Date** settings, use **Date details** to choose **Day**, **Month**, or **Year**. Drag a detail by its handle or use the up and down arrows to change the display order. The default is day and abbreviated month, such as **18 Dec**. You can also show just the year or arrange all three as **Dec 18 2026**.
 
 The web editor uses live readings from the panel. Numeric sensors show dashes while waiting for a reading. Changing prominence or moving an item keeps its existing reading visible. The three groups share the available width, so items that run out of room can hide temporarily. On subpages and while a card control is open, the title temporarily takes the place of the left group.
 

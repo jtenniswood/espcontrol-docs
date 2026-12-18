@@ -184,7 +184,7 @@ async function checkBrowser() {
       Object.defineProperty(navigator, 'serial', { value: { requestPort: async () => undefined } });
     });
     await page.goto(`${base}/getting-started/install`);
-    await page.waitForFunction(() => document.querySelector('.esp-install-selector'));
+    await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('esp-web-install-button').count(), 0);
     assert.equal(manifests.length, 0, 'No panel firmware should be chosen on page load');
     const ten = page.locator('#guition-esp32-p4-jc8012p4a1-version');
@@ -207,6 +207,22 @@ async function checkBrowser() {
     await page.locator('#guition-esp32-p4-jc1060p470-version').selectOption('guition-esp32-p4-jc1060p470-v3');
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc1060p470-v3/manifest.json');
+    // Leave a check pending while switching panels. Only the new choice may enable installation.
+    const slowManifest = '**/guition-esp32-p4-jc1060p470-v2/manifest.json';
+    let pending;
+    await page.route(slowManifest, route => { pending = route; });
+    const started = page.waitForRequest(slowManifest);
+    await page.locator('#guition-esp32-p4-jc1060p470-version').selectOption('guition-esp32-p4-jc1060p470-v2');
+    await started;
+    await page.getByText('Checking the latest firmware...').waitFor();
+    const cancelled = page.waitForEvent('requestfailed', request => request.url().endsWith('/guition-esp32-p4-jc1060p470-v2/manifest.json'));
+    await page.locator('.device-choice').filter({ hasText: '4 inch S3' }).click();
+    await install.waitFor();
+    assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-s3-4848s040/manifest.json');
+    await cancelled;
+    await pending.abort();
+    await page.unroute(slowManifest);
+
     for (const [pagePath, manifest] of [
       ['screens/jc1060p470-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc1060p470-v3/manifest.json'],
       ['screens/jc4880p443-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc4880p443-v3/manifest.json'],
@@ -237,9 +253,87 @@ async function checkBrowser() {
     await page.getByRole('button', { name: 'Try again' }).click();
     await install.waitFor();
 
-    await page.goto(`${base}/`);
+    const original = '/images/weather-device-mockup.webp';
+    const originalBytes = fs.statSync(path.join(dist, original)).size;
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${base}/card-types/weather`);
+      const weather = page.locator(`img[src="${original}"]`);
+      await weather.evaluate(image => image.decode());
+      const chosen = new URL(await weather.evaluate(image => image.currentSrc));
+      const bytes = fs.statSync(path.join(dist, chosen.pathname)).size;
+      assert(bytes < originalBytes, 'Use a smaller image on the weather guide');
+      const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name));
+      assert(!resources.includes(base + original), 'Avoid downloading the original alongside a resized image');
+      assert(!resources.some(url => /EspInstall(Button|Selector)\./.test(url)), 'Guides should not load installer controls');
+      console.log(`Weather image at ${width}px: ${bytes} bytes (original ${originalBytes}).`);
+    }
+
+    const repoUrl = 'https://github.com/jtenniswood/espcontrol';
     await page.locator('.github-stars__count').getByText('321', { exact: true }).waitFor();
-    assert.equal(await page.locator('.github-stars').getAttribute('href'), 'https://github.com/jtenniswood/espcontrol');
+    assert.equal(await page.locator('.github-stars').getAttribute('href'), repoUrl);
+
+    async function headerSizes(row, brand) {
+      const sizes = [];
+      for (const width of [320, 390, 768, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.evaluate(() => document.fonts.ready);
+        const frame = await page.locator(row).boundingBox();
+        const logo = await page.locator(brand + ' img').boundingBox();
+        const wordmark = await page.locator(brand).boundingBox();
+        sizes.push({ width, frame, logo, brandWidth: wordmark.width });
+      }
+      return sizes;
+    }
+
+    await page.goto(`${base}/card-types/lights`);
+    const docsHeader = await headerSizes('.VPNavBar .wrapper > .container', '.VPNavBarTitle .title');
+    const heading = page.locator('.doc-chapter h1');
+    assert.equal(await heading.getAttribute('id'), 'control-home-assistant-lights-with-espcontrol');
+    assert.equal(await page.locator('.doc-chapter nav a').last().getAttribute('href'), '/card-types/');
+    await page.locator('.doc-outline summary').click();
+    await page.locator('.doc-outline a[href="#brightness"]').click();
+    await page.waitForURL('**/card-types/lights#brightness');
+    assert.equal(await page.locator('.doc-outline').evaluate(el => el.open), false);
+
+    await page.setViewportSize({ width: 1600, height: 1024 });
+    await page.goto(`${base}/card-types/`);
+    const firstGroup = page.locator('#VPSidebarNav .level-0 > .item').first();
+    assert(await firstGroup.evaluate(item => {
+      const { left, top, width } = item.getBoundingClientRect();
+      return item.contains(document.elementFromPoint(left + width / 2, top + 4));
+    }), 'The header must leave the top of the first sidebar item clickable');
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    const directory = page.locator('.card-directory');
+    const filter = directory.getByRole('searchbox');
+    const guides = directory.getByRole('link').filter({ has: page.locator('strong') });
+    const allGuides = await guides.count();
+    assert(allGuides >= 31, 'Keep the existing card guides in the directory');
+    await filter.fill('brightness');
+    assert.deepEqual(await guides.locator('strong').allTextContents(), ['Lights', 'Slider']);
+    await filter.fill('media_player.living_room');
+    assert.equal(await guides.count(), 1);
+    assert.equal(await guides.getAttribute('href'), '/card-types/media');
+    await directory.getByRole('switch', { name: 'Show entities' }).check();
+    await guides.getByText('media_player', { exact: true }).waitFor();
+    await filter.fill('nonexistent');
+    await directory.getByRole('button', { name: 'Show all cards' }).click();
+    assert.equal(await guides.count(), allGuides);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Fit card details on phones');
+
+    await page.goto(`${base}/getting-started/manual-esphome-setup`);
+    assert.equal(await page.locator('.doc-outline').isVisible(), false);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Keep code examples within the page');
+    await page.locator('.VPLocalNav .menu').click();
+    await page.locator('.VPSidebar.open .is-active a[href="/getting-started/manual-esphome-setup"]').waitFor();
+
+    await page.goto(`${base}/`);
+    const homeStars = page.getByRole('link', { name: 'EspControl on GitHub, 321 stars', exact: true });
+    await homeStars.getByText('321', { exact: true }).waitFor();
+    assert.equal(await homeStars.getAttribute('href'), repoUrl);
+    const homeHeader = await headerSizes('.esp-home header', 'header .brand');
+    assert.deepEqual(docsHeader, homeHeader, 'Keep the header and branding aligned across pages');
     assert.deepEqual(errors, []);
     assert.deepEqual(externalScripts, [], 'USB installer must work without third-party scripts');
     console.log('Built-site installer checks passed (mocked Web Serial, no physical flashing).');

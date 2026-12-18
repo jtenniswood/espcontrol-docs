@@ -15,13 +15,58 @@ First, try joining the same speakers in Home Assistant. Home Assistant can rejec
 
 The panel must also be allowed to run `media_player.join`, `media_player.unjoin`, and `media_player.volume_set`; see [Enable Actions](/getting-started/home-assistant-actions).
 
-## Create the Speaker Discovery Sensor
+## Set Up Speaker Discovery in Home Assistant
 
-EspControl needs a Home Assistant template sensor that supplies the list of speakers, their names, availability, and current volumes. Choose **one** of the templates below and add it to `configuration.yaml`. If you already have a `template:` section, add the `- sensor:` entry beneath it instead of creating a second `template:` key. If you use `template: !include templates.yaml`, put the `- sensor:` entry in that file without the top-level `template:` line.
+1. Open **Settings > Devices & services > EspControl Assistant** and find a configured panel.
+2. Choose **Add speaker group** on that panel's integration entry.
+3. Select your music system. EspControl Assistant looks for integrations with at least two media players that advertise grouping support. Systems such as Sonos, Denon HEOS, and Music Assistant can appear here when their players support grouping.
+4. Name the helper and choose the speakers that can play together. Include the main speaker you plan to use on the card. If you use Music Assistant, select its versions of those speakers.
+5. Save the helper. Home Assistant creates a sensor with the selected speakers' names, availability, and volume levels. Open the speaker group entry to find its sensor and copy the entity ID.
 
-Check your configuration in Home Assistant, then restart Home Assistant to load the sensor. This is Home Assistant configuration, not part of the panel’s ESPHome YAML.
+You can use the sensor from any EspControl panel. To change the music system or add speakers later, choose **Reconfigure** on the speaker group entry. The helper belongs to the panel's EspControl Assistant entry and is removed if you delete that entry from Home Assistant.
 
-### Standard Integrations
+## Add the Card in EspControl
+
+1. Select a card and change its type to **Media**.
+2. Choose **Speaker Group** as the media type.
+3. Enter the main speaker entity, for example `media_player.living_room`.
+4. Set **Speaker Discovery Entity** to the helper's sensor ID. If it is exactly `sensor.speaker_group`, you can leave this field empty.
+5. Save the card.
+
+You can also use **All Controls**. When the selected player supports grouping, its popup includes a **Speakers** tab if the player is already grouped or the discovery sensor lists other speakers.
+
+The main speaker is always selected. Selecting another speaker sends `media_player.join` with the complete selected group; clearing one sends `media_player.unjoin` to that speaker. A row shows a pending state while Home Assistant handles the request. If an integration rejects an incompatible request, the selection is restored and the panel shows an error.
+
+The optional **Speaker Discovery Entity** card setting can point to another compatible discovery sensor. A Home Assistant media-player Group helper can provide a manually maintained list for joining and removing speakers, but it exposes only entity IDs.
+
+The panel reads each grouped speaker's name, volume, and availability from its Home Assistant media player. Group and individual volume controls work without a discovery sensor once speakers are grouped. Use the discovery sensor to list speakers that can join.
+
+## Group and Individual Volume
+
+Individual volume controls appear only for speakers in a multi-speaker group. While grouped, the main Volume tab shows **Group** and its arc represents the arithmetic mean of the available members' current levels. Moving it applies the same difference to each speaker instead of making every speaker equally loud.
+
+For example, `10%`, `25%`, and `40%` has a group level of `25%`. Moving Group Volume to `35%` sends `20%`, `35%`, and `50%`. Volume increases respect the card’s **Maximum Volume** setting, and levels cannot go below `0%`. Lowering the group volume preserves the balance even if a speaker was already above the cap. Group Volume remains disabled until every available member has reported a volume, which avoids losing the existing balance.
+
+## Troubleshooting and Device Testing
+
+- If the **Speakers** tab does not appear, check that the main player supports grouping. To find speakers to add, check that the card points to the right sensor and that its `data` attribute lists your speakers in **Developer Tools > States**.
+- If a music system does not appear during setup, bring its speakers online and check that Home Assistant offers the **Join media players** action for them. If an individual speaker is missing, check that you selected it in the helper and that its entity is enabled.
+- If adding a speaker fails, try the same join in Home Assistant first. The speakers may not be compatible, or the integration may not support grouping.
+- If the panel can show speakers but cannot change them, check the panel's Home Assistant action permissions.
+- If volume controls are missing or a speaker shows `--`, check that the group has at least two speakers and that each member is available in Home Assistant and reports a `volume_level` value.
+- Change membership and volume in Home Assistant and confirm the panel updates.
+- Reconnect or restart a speaker and confirm its state returns without reopening the card.
+
+## Existing YAML Setups
+
+Existing template sensors still work. To switch to the helper, create it first and point the card to the new entity ID. If the old sensor already uses `sensor.speaker_group`, Home Assistant may give the helper a suffix such as `_2`. Test grouping with the new sensor before removing the old template.
+
+<details>
+<summary>Manual setup for older versions of the integration</summary>
+
+Add one of the following examples to Home Assistant's `configuration.yaml`. If you already have a `template:` section, add the `- sensor:` entry there. If you use `template: !include templates.yaml`, add it to that file without the top-level `template:` line. Check your configuration and restart Home Assistant.
+
+#### Sonos and similar integrations
 
 This example lists Sonos players using the comma-separated format supported by existing EspControl installations. For another integration that supports joining and unjoining your speakers, replace both instances of `sonos` with its Home Assistant integration name, such as `heos`. Include the main speaker and the speakers you want to join.
 
@@ -39,7 +84,7 @@ template:
             {{ s | map("replace", "media_player.", "") | join(",") }}|{{ s | map("state_attr", "friendly_name") | join(",") }}|{{ s | map("state_attr", "volume_level") | join(",") }}
 ```
 
-### Music Assistant
+#### Music Assistant
 
 [Music Assistant 2.8 introduced player merging](https://www.music-assistant.io/blog/2026/03/25/music-assistant-2-8/), which combines multiple protocols for the same physical speaker into one player. Use this template to list its media players. Only include players that can be grouped together. To restrict the list, replace the `set s = ...` expression in **both** `state` and `data` with an explicit list, for example `{%- set s = ["media_player.living_room", "media_player.kitchen"] -%}`. Use the Music Assistant entity IDs for those players.
 
@@ -62,40 +107,6 @@ template:
             v2|{{ ns.items | to_json }}
 ```
 
-## Verify the Sensor
+In **Developer Tools > States**, check the new sensor's entity ID and use it in the card's **Speaker Discovery Entity** setting.
 
-After Home Assistant restarts, open **Developer Tools** > **States** and search for `sensor.speaker_group`. Its state should be the number of speakers found, and its `data` attribute should list the speaker names. If it is missing, check the YAML indentation and Home Assistant logs. If Home Assistant assigned another entity ID, such as `sensor.speaker_group_2`, use that exact ID in **Speaker Discovery Entity** below. If its state is `0`, check that the integration name matches Home Assistant and that it has `media_player` entities.
-
-The Sonos example uses the earlier comma-separated format, which remains supported. The Music Assistant example uses versioned JSON, so names containing commas are handled safely and availability is reported explicitly.
-
-## Add the Card in EspControl
-
-1. Select a card and change its type to **Media**.
-2. Choose **Speaker Group** as the media type.
-3. Enter the main speaker entity, for example `media_player.living_room`.
-4. Leave **Speaker Discovery Entity** empty to use `sensor.speaker_group`, or enter a different discovery sensor if you created one.
-5. Save the card.
-
-You can also use **All Controls**. When the selected player supports grouping and the discovery sensor has speakers, its popup includes a **Speakers** tab.
-
-The main speaker is always selected. Selecting another speaker sends `media_player.join` with the complete selected group; clearing one sends `media_player.unjoin` to that speaker. A row shows a pending state while Home Assistant handles the request. If an integration rejects an incompatible request, the selection is restored and the panel shows an error.
-
-The optional **Speaker Discovery Entity** card setting can point to another compatible discovery sensor. A Home Assistant media-player Group helper can provide a manually maintained list for joining and removing speakers, but it exposes only entity IDs.
-
-Once speakers are grouped, the panel reads each grouped speaker's volume, name, and availability directly from its own media player. Group and per-speaker volume controls therefore work even when the discovery sensor is missing or does not include volumes. The discovery sensor is still needed to list speakers that are not yet in the group.
-
-## Group and Individual Volume
-
-Individual volume controls appear only for speakers in a multi-speaker group. While grouped, the main Volume tab shows **Group** and its arc represents the arithmetic mean of the available members' current levels. Moving it applies the same difference to each speaker instead of making every speaker equally loud.
-
-For example, `10%`, `25%`, and `40%` has a group level of `25%`. Moving Group Volume to `35%` sends `20%`, `35%`, and `50%`. Volume increases respect the card’s **Maximum Volume** setting, and levels cannot go below `0%`. Lowering the group volume preserves the balance even if a speaker was already above the cap. Group Volume remains disabled until every available member has reported a volume, which avoids losing the existing balance.
-
-## Troubleshooting and Device Testing
-
-- If the **Speakers** tab does not appear, check that `sensor.speaker_group` exists and its `data` attribute is not empty.
-- If a speaker does not appear, make sure it is a `media_player` from the integration named in the template. If its row is unavailable, check its state in Home Assistant.
-- If adding a speaker fails, try the same join in Home Assistant first. The speakers may not be compatible, or the integration may not support grouping.
-- If the panel can show speakers but cannot change them, check the panel's Home Assistant action permissions.
-- If volume controls are missing or a speaker shows `--`, join at least one other speaker and check in Home Assistant that each group member reports a `volume_level` value.
-- Change membership and volume in Home Assistant and confirm the panel updates.
-- Reconnect or restart a speaker and confirm its state returns without reopening the card.
+</details>

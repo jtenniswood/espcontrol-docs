@@ -6,32 +6,25 @@ description:
 
 # Climate
 
-A Climate card controls a Home Assistant `climate` entity, such as a thermostat, heat pump, air conditioner, or radiator thermostat.
+Tap a Climate card to open the controls for your thermostat, heat pump or air conditioner.
+
+## Set up a climate card {#setting-up-a-climate-card}
+
+1. In **Layout**, choose an empty slot and select **Climate**.
+2. Under **Climate Entity**, choose your thermostat or enter its Home Assistant ID, such as `climate.living_room`.
+3. Save the card and select **Apply Configuration**. Tap the card on the panel to adjust the target temperature.
 
 ![Climate card showing target temperature and current idle status](/images/card-climate.png)
 
-## Setting Up a Climate Card
+::: details Change the temperature readout or label
 
-1. Select a card and change its type to **Climate**.
-2. Enter the **Climate Entity**, for example `climate.living_room`.
-3. Choose **Label Display**:
-   - **Label** shows the card label.
-   - **Status** shows the current climate status, such as Off, Heating, Cooling, or Idle.
-   - **Actual** shows the current measured temperature.
-   - **Target** shows the target temperature.
-4. If **Label** is selected, set a **Label** if you want custom text. The default label is **Climate**.
-5. Choose **Icon & Temperatures**:
-   - **Icon** shows the selected icon instead of a large temperature. Choose separate **Off Icon** and **On Icon** values if you want the icon to change when the climate entity is on.
-   - **Actual** shows the current measured temperature as the large number.
-   - **Target** shows the target temperature as the large number.
-6. Choose **Temperature Display**:
-   - **10** shows whole numbers.
-   - **10.2** shows one decimal place.
-7. In **Advanced**, choose **Temperature Step** for this card.
-   - **1 degree** is the default and changes the target by whole degrees.
-   - **0.5 degree** changes the target by half degrees.
-   - **0.1 degree** shows the target to one decimal place and changes it by tenths. For example, one tap of **+** changes 20.0°C to 20.1°C on a compatible thermostat. If Home Assistant reports a larger `target_temp_step`, this option uses that step.
-8. **Advanced** also lets you override the minimum or maximum temperature shown on the panel. Negative values are supported, for example `-25` to `5` for a freezer thermostat.
+- **Label** changes the name from the default, **Climate**.
+- **Icon & Temperatures** chooses what appears at the top: **Actual** temperature, **Target** temperature or **Icon**. You can select separate on and off icons.
+- **Supporting Information** chooses what appears below the name. **Auto** shows the target when the main number is the actual temperature. It shows the status when the main display is the target or an icon. You can also choose a temperature, status, fan mode, preset or **Off**.
+- **Temperature Display** chooses whole numbers (**10**) or one decimal place (**10.2**).
+- **Advanced** includes a temperature step of **1**, **0.5** or **0.1** degree. Home Assistant can require a larger step. You can also override the minimum and maximum, including negative temperatures.
+
+:::
 
 ## How It Works on the Panel
 

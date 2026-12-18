@@ -5,19 +5,19 @@ description:
   How to add EspControl to ESPHome manually, compile the firmware, and install it by USB or OTA.
 ---
 
-# Install EspControl with ESPHome Device Builder
+# Manual ESPHome setup {#install-espcontrol-with-esphome-device-builder}
 
 The normal [browser install](/getting-started/install) is the easiest route. Use this page if you prefer to manage EspControl from ESPHome, want to compile the firmware yourself, or need to install from the ESPHome Device Builder dashboard.
 
 ## What You Need
 
 - A supported ESP32 panel.
-- ESPHome 2026.11.2, using Device Builder in Home Assistant or the ESPHome command line on your computer.
+- ESPHome 2026.12.0, using Device Builder in Home Assistant or the ESPHome command line on your computer.
 - A USB-C data cable for the first install.
 - Your WiFi name and password, unless you are using an advanced wired Ethernet option.
 
 ::: tip First install or update?
-Use USB for a blank screen or a screen that is not already running EspControl. Once EspControl is installed and connected to WiFi, later ESPHome installs can usually be done wirelessly with OTA.
+Use USB for a blank screen or a screen that is not already running EspControl. Once EspControl is installed and connected to WiFi, later ESPHome installs can usually be done wirelessly with OTA. Before upgrading from ESPHome 2026.11 or earlier, [back up your panel configuration](/settings/system#backup). ESPHome 2026.12 changes how some device preferences are stored, so preferences changed after upgrading may return to their defaults if you downgrade. [ESPHome preference storage change](https://github.com/esphome/esphome/pull/22127)
 :::
 
 ## Choose the Correct Package File
@@ -134,6 +134,10 @@ substitutions:
 
 This protects the local web page, but it is not a replacement for normal network security, so do not expose the display directly to the internet.
 
+## Advanced GPIO Relay Cards
+
+On a compatible panel, add `espcontrol.gpio_relay_pins` to your device YAML to reserve expansion pins for external relays. See the [GPIO Relay guide](/card-types/gpio-relays) for supported display models and setup.
+
 ## Advanced: Add Your Own Icons
 
 The icon picker includes about 500 built-in icons. When you compile the firmware yourself, you can add any other icon from [Material Design Icons](https://pictogrammers.com/library/mdi/).
@@ -145,7 +149,7 @@ The icon picker includes about 500 built-in icons. When you compile the firmware
    font:
      - id: !extend font_icon_main
        extras:
-         - file: "https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/fonts/materialdesignicons-webfont.ttf"
+         - file: "https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.4.47/fonts/materialdesignicons-webfont.ttf"
            glyphs:
              - "\U000F0EFA"  # home-flood
              - "\U000F1234"  # beaker-remove-outline
