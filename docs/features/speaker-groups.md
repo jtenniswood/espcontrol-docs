@@ -33,11 +33,13 @@ You can use the sensor from any EspControl panel. To change the music system or 
 4. Set **Speaker Discovery Entity** to the helper's sensor ID. If it is exactly `sensor.speaker_group`, you can leave this field empty.
 5. Save the card.
 
-You can also use **All Controls**. When the selected player supports grouping and the discovery sensor has speakers, its popup includes a **Speakers** tab.
+You can also use **All Controls**. When the selected player supports grouping, its popup includes a **Speakers** tab if the player is already grouped or the discovery sensor lists other speakers.
 
 The main speaker is always selected. Selecting another speaker sends `media_player.join` with the complete selected group; clearing one sends `media_player.unjoin` to that speaker. A row shows a pending state while Home Assistant handles the request. If an integration rejects an incompatible request, the selection is restored and the panel shows an error.
 
-The optional **Speaker Discovery Entity** card setting can point to another compatible discovery sensor. A Home Assistant media-player Group helper can provide a manually maintained list for joining and removing speakers, but it exposes only entity IDs. Group and per-speaker volume controls therefore require a compatible discovery sensor, which also supplies each member's volume.
+The optional **Speaker Discovery Entity** card setting can point to another compatible discovery sensor. A Home Assistant media-player Group helper can provide a manually maintained list for joining and removing speakers, but it exposes only entity IDs.
+
+The panel reads each grouped speaker's name, volume, and availability from its Home Assistant media player. Group and individual volume controls work without a discovery sensor once speakers are grouped. Use the discovery sensor to list speakers that can join.
 
 ## Group and Individual Volume
 
@@ -47,11 +49,11 @@ For example, `10%`, `25%`, and `40%` has a group level of `25%`. Moving Group Vo
 
 ## Troubleshooting and Device Testing
 
-- If the **Speakers** tab does not appear, check that the card points to the right sensor and that its `data` attribute lists your speakers in **Developer Tools > States**.
+- If the **Speakers** tab does not appear, check that the main player supports grouping. To find speakers to add, check that the card points to the right sensor and that its `data` attribute lists your speakers in **Developer Tools > States**.
 - If a music system does not appear during setup, bring its speakers online and check that Home Assistant offers the **Join media players** action for them. If an individual speaker is missing, check that you selected it in the helper and that its entity is enabled.
 - If adding a speaker fails, try the same join in Home Assistant first. The speakers may not be compatible, or the integration may not support grouping.
 - If the panel can show speakers but cannot change them, check the panel's Home Assistant action permissions.
-- If volume controls are missing, join at least one other speaker and check that each group member reports a `volume_level` value.
+- If volume controls are missing or a speaker shows `--`, check that the group has at least two speakers and that each member is available in Home Assistant and reports a `volume_level` value.
 - Change membership and volume in Home Assistant and confirm the panel updates.
 - Reconnect or restart a speaker and confirm its state returns without reopening the card.
 
