@@ -1,9 +1,11 @@
 ---
-title: Next-track covers on the native 10-inch V3 pilot
-description: Set up a Home Assistant automation to preload the next track’s artwork on the native 10-inch V3 pilot.
+title: Next-track covers on the 10-inch V3 test build
+description: Set up a Home Assistant automation to preload the next track’s artwork on the 10-inch V3 test build.
 ---
 
-# Next-track covers on the native 10-inch V3 pilot
+# Next-track covers on the 10-inch V3 test build
+
+This opt-in firmware build is for the Guition ESP32-P4 JC8012P4A1 V3 panel. It uses the standard V3 display firmware.
 
 The optional Home Assistant action `esphome.<node>_preload_cover_art` downloads one JPEG for the next track. A Cover Art card or the cover-art screensaver must have requested artwork for that player to establish the target size. The device uses the prepared pixels when that player reports the matching `media_content_id` and the view still needs the same dimensions and crop mode. A miss follows the usual artwork path.
 
@@ -63,7 +65,7 @@ Send empty next-track and URL fields when the queue clears. Clear the current tr
 
 ## Test on a panel
 
-1. Build `builds/guition-esp32-p4-jc8012p4a1-v3-native-pilot.yaml`. Open a Cover Art card and play a track so the panel knows the card size.
+1. Build `builds/guition-esp32-p4-jc8012p4a1-v3-next-cover.factory.yaml`. Open a Cover Art card and play a track so the panel knows the card size.
 2. Predict an upcoming track. Play it and look for `Publishing prepared next cover` in the device log. Repeat with the cover-art screensaver active.
 3. Predict B, skip to C, then clear the queue. Check that B never appears over C. Try an unreachable URL, a large image, and switching views between prediction and playback.
 4. Compare the time between the player state change and the first visible correct cover with the automation enabled and disabled. Record free PSRAM, largest free block and touch responsiveness during the download.
