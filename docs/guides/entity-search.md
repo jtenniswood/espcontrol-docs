@@ -21,13 +21,15 @@ Restart Home Assistant after downloading with HACS, or if Marketplace prompts yo
 ## Set up live search
 
 1. Keep the panel connected through ESPHome and [allow Home Assistant actions](/getting-started/home-assistant-actions).
-2. In **Settings → Devices & services**, confirm the discovered EspControl display. Open **Visit** on its device page to launch the panel configurator.
+2. In **Settings → Devices & services**, confirm the discovered EspControl display. Select your display under the **EspControl Integration** and use **Visit** to open the panel configurator.
 3. Open an entity field in a card or the clock bar to browse compatible entities. For example, a light field lists lights. Scroll through the areas or type a name, entity ID, device or area to filter the list.
 4. Select a result to fill the field. If two entities in the same area have the same name, use the entity ID beneath the name to tell them apart.
 
 Home Assistant uses the area assigned to the entity, then the area of its device. **No area** groups suggestions without a known area. Hidden and disabled entities stay out of the live list.
 
 The configurator uses the panel’s existing Home Assistant connection. You can also choose remembered entities or enter an ID such as `light.kitchen` manually. If live results are missing, check that the integration is loaded, the panel is connected to ESPHome and Home Assistant actions are enabled.
+
+If you use legacy firmware that asks for a catalog pairing token, sign in to Home Assistant as an administrator to pair the display or issue a new token.
 
 When Marketplace or HACS offers an update, you can check what changed in the [integration release notes](https://github.com/jtenniswood/espcontrol-integration/releases).
 
