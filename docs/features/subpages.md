@@ -121,7 +121,7 @@ Choose the preset that matches the information you want on the home screen. Tapp
 
 | Type | What the tile shows |
 | --- | --- |
-| Alarm | The alarm panel state, such as **Disarmed**, **Armed Away**, or **Triggered**. |
+| Alarm | The alarm panel state and the same state icon as the [Alarm card](/card-types/alarms), such as a shield with a lock for **Armed Away**. On the panel, the configured icon appears until the alarm reports its state or arming mode. |
 | Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. |
 | Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
 | Weather | The current condition and its weather icon. |
