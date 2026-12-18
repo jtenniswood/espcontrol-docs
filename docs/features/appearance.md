@@ -98,7 +98,7 @@ Right-click a selection to duplicate or delete it, or choose **Prominence > Subt
 
 To show the date beside the time, add **Date** to the same group as **Clock** and drag it into position. **Date** is available on firmware that supports the element and uses the panel clock automatically.
 
-In the **Date** settings, use **Date details** to choose **Day**, **Month**, or **Year**. Use the up and down arrows to change their display order. The default is day and abbreviated month, such as **18 Dec**. You can also show just the year or arrange all three as **Dec 18 2026**.
+In the **Date** settings, use **Date details** to choose **Day**, **Month**, or **Year**. Drag a detail by its handle or use the up and down arrows to change the display order. The default is day and abbreviated month, such as **18 Dec**. You can also show just the year or arrange all three as **Dec 18 2026**.
 
 The web editor uses live readings from the panel. Numeric sensors show dashes while waiting for a reading. Changing prominence or moving an item keeps its existing reading visible. The three groups share the available width, so items that run out of room can hide temporarily. On subpages and while a card control is open, the title temporarily takes the place of the left group.
 
