@@ -7,6 +7,8 @@ description: Add a camera snapshot to your EspControl panel, refresh it on motio
 
 Use a **Camera Card** to see the latest picture from a doorbell, driveway camera or Home Assistant image entity. Tap the card for a larger snapshot. For a photo that fills the screen while the panel is idle, use the [Camera screensaver](/settings/sleep#show-photos-or-a-camera).
 
+For a dedicated weather radar card, choose **Weather > Radar** and select the same camera or image entity. [Set up a Radar card](/card-types/weather#show-weather-radar)
+
 ## Setting Up a Camera Card
 
 1. Open the entity in Home Assistant and check that it shows the picture you want. Copy its entity ID, such as `camera.front_door` or `image.latest_package_snapshot`.
@@ -52,9 +54,9 @@ Replace the camera, file path and panel action with your own. If the picture URL
 
 ## Practical Limits
 
-Camera and Media Cover Art cards share a panel-wide limit. Count cards on the home screen **and** all subpages. The full-screen Camera screensaver uses a separate slot.
+Camera, Radar and Media Cover Art cards share a panel-wide limit. Count cards on the home screen **and** all subpages. The full-screen Camera screensaver uses a separate slot.
 
-| Panel | Camera and Media Cover Art cards combined | Maximum GIF download |
+| Panel | Shared image slots | Maximum GIF download |
 |---|---:|---:|
 | ESP32-P4 | 6 | 8 MiB, subject to available memory |
 | 4-inch ESP32-S3 (4848S040) | 2 | 2 MiB |
