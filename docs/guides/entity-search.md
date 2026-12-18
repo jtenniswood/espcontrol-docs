@@ -20,7 +20,7 @@ Restart Home Assistant if the Marketplace prompts you.
 1. Keep the panel connected through ESPHome and [allow Home Assistant actions](/getting-started/home-assistant-actions).
 2. In **Settings → Devices & services**, confirm the discovered EspControl display. If it doesn't appear, choose **Add integration → EspControl Assistant** and enter the display's device ID and network address. Open the display under **EspControl Assistant** and select **Visit** to open the panel configurator.
 3. Open an entity field in a card or the clock bar to browse compatible entities. For example, a light field lists lights. Scroll through the areas or type a name, entity ID, device or area to filter the list.
-4. Select a result to fill the field. If two entities in the same area have the same name, use the entity ID beneath the name to tell them apart.
+4. Select a result to fill the field. Each row shows the entity name and, when available, its parent device.
 
 Home Assistant uses the area assigned to the entity, then the area of its device. **No area** groups suggestions without a known area. Hidden and disabled entities stay out of the live list.
 
@@ -32,8 +32,6 @@ Marketplace updates appear under **Settings → Updates**. See what changed in t
 
 ## Browse entities across rooms {#find-more-entities-or-narrow-results-by-room}
 
-The entity picker lists compatible entities from every Home Assistant area, including entities without an area. Type an area name to find matches in that room.
-
-Choose a suggestion or select **More results** to see more matches. When two entities share a name, check their device, area or entity ID before selecting one. Entering an exact entity ID manually is also available.
+The entity picker groups compatible entities by Home Assistant area and loads the full list automatically. Type an area name to find matches in that room. If entities share a name, use the parent device to tell them apart or search by entity ID.
 
 You can still enter an entity ID manually, including when Home Assistant is offline.

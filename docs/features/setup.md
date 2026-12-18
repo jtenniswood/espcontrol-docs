@@ -43,7 +43,7 @@ In **Layout**, select a card and choose **Edit**. Change the device, label or ic
 
 ::: details About the entity picker
 
-Verified duplicates are labelled **EspControl mirror of** followed by the original ESPHome entity ID. Either entry can be selected. The card uses the exact ID of the selected entry.
+Suggestions are grouped by area and show the Home Assistant entity name and its parent device. The card saves the exact entity ID you select. [Find Home Assistant entities in EspControl](/guides/entity-search).
 
 To choose a different type before saving a new card, close its settings and start again from the empty slot. Clock, Screen Lock and Internal Switches can work without a Home Assistant entity. See the [card directory](/card-types/) for what each card uses.
 
