@@ -125,8 +125,9 @@ Alongside Screen shape and Photo fit, **Configuration** offers:
 | **Photo time range** | All time; last 1, 3 or 6 months; last 1, 2, 3, 4, 5 or 10 years |
 | **Portrait images** | Individual portraits, individual and paired, or paired only |
 | **Portrait image window** | 0–7 days between capture dates; default 2, with 0 meaning the same date |
+| **Pair portraits at any time** | Allow portraits from any dates to pair, including photos without a capture date. Off by default. Turn it off to use the saved **Portrait image window**. |
 
-For a slideshow entirely of portrait pairs, combine **Paired portrait photos only** with **Portrait photos only**. Paired-only mode otherwise still allows landscapes and squares. Unmatched portraits appear in full in mixed pairing mode and are skipped in paired-only mode. Time ranges use UTC and apply to both photos.
+For a slideshow entirely of portrait pairs, combine **Paired portrait photos only** with **Portrait photos only**. Paired-only mode otherwise still allows landscapes and squares. Unmatched portraits appear in full in mixed pairing mode and are skipped in paired-only mode. Both photos must match the frame's source, filters and **Photo time range**. The time range uses UTC.
 
 New frames use landscape output, Show full image, mixed orientations, individual photos and All time. Source or display changes save immediately, restart playback and clear Previous history. Timer changes keep the current image and history.
 
@@ -208,6 +209,8 @@ Use the preview's Previous, Pause/Resume and Next controls. Editing, deleting an
 <span id="advanced-selection-through-the-api"></span>
 
 The add-on includes the same display controls plus a 0–7-day memory window, optional memory fallback and photo ordering. The API adds filters for favourites, people, tags, locations, ratings and other metadata, plus reference-photo searches.
+
+In the browser, select **Pair portraits at any time** when creating a frame. In the API, set `pair_any_time` to `true`. Set it to `false` to use the saved `pair_window_days` value.
 
 <span id="http-api"></span>
 
