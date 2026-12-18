@@ -14,7 +14,7 @@ Pages and control popups open as soon as your finger touches their card. Back an
 
 Opening a named subpage shows its label in place of the clock bar’s left group on the panel and in the web editor. Returning home restores the group. [Clock Bar](/features/appearance#clock-bar)
 
-A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Turn on **Show Subpage Chevron** under **Screen > Appearance > Subpages** to mark Subpage tiles in the bottom-right corner on the panel and in the web preview. The setting applies to all Subpage tiles on that panel and is off by default for new installations.
+A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Turn on **Show Subpage Chevron** under **Screen > Appearance > Subpages** to mark Subpage tiles in the bottom-right corner on the panel and in the web preview. The setting applies to all Subpage tiles on that panel. It starts off on a new installation and on the first upgrade that adds the panel chevron. Later changes survive reboots.
 
 ## Setting Up a Subpage
 
