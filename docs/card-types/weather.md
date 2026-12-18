@@ -29,7 +29,7 @@ The upper line connects daily highs and the lower line connects daily lows. The 
 | An icon and a description such as “Cloudy” | **Current Conditions** with your weather entity. |
 | Daily highs and lows | **Forecast**, then **Today**, **Tomorrow** or **Week**. Enlarge a Week card to fit more days, up to eight if your provider supplies them. |
 | Current temperature, humidity or air pressure | Choose the matching **Type**. Under **Source**, select **Forecast** for your weather entity’s current reading or **Sensor** for your own measurement. |
-| Wind direction and speed | **Wind** with your weather entity, or **Sensor** with separate direction and speed sensors. The arrow shows where the wind comes from. |
+| Wind direction and speed | **Wind** with your weather entity, or **Sensor** with separate direction and speed sensors. Under **Arrow Points**, choose **From** to point to where the wind comes from or **Towards** to point where it is blowing. The compass label always shows the reported source direction. |
 | Rainfall | **Rainfall → Forecast** for today’s predicted amount, or **Rainfall → Sensor** for a measured amount, such as `sensor.rainfall_today`. |
 | Visibility | **Visibility** with your weather entity. |
 

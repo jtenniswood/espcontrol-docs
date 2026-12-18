@@ -22,7 +22,7 @@ Choose a different type for a duration, text or a status icon.
 |---|---|
 | **Numeric** | A live number, optional unit, and label. **Large Sensor Numbers** is available on Large cards. |
 | **Time** | A compact duration such as `36m` or `1h 30m`. Leave **Incoming Value Unit** on Auto unless the entity does not report a usable unit. |
-| **Text** | The live state beside a chosen icon. Advanced settings can replace up to two raw states with friendlier text. |
+| **Text** | The live state beside a chosen icon. Supports Home Assistant `input_text` helpers. Advanced settings can replace up to two raw states with friendlier text. |
 | **Icon** | A normal and optional active icon for a status-style sensor. |
 
 Choose **Lit When Active** when an active status should use the on colour. It is not available for Time cards. Numeric cards treat values above zero as active; Text and Icon cards follow recognised Home Assistant active states.
@@ -49,7 +49,7 @@ Numeric rules use the live reading before display rounding or duration formattin
 - A Time card needs a value in days, hours, minutes, seconds, milliseconds, or microseconds. You can select the unit manually when Auto cannot identify it.
 - Icon cards show a dimmed dash while waiting for a reading or when the entity is unknown or unavailable. Their chosen icons return when valid data arrives. Door/Window and Presence cards use the same treatment, so missing data never looks like a confirmed closed or clear state.
 - Numeric and Time cards show a placeholder for unknown, unavailable, or invalid values.
-- Text values wrap on the panel. Make the card taller to show more lines.
+- Text values wrap and preserve line breaks. Turn on **Interpret Escaped Line Breaks** if your Home Assistant value uses the literal sequence `\n` between lines. Drag the card corner to make more space. Available sizes depend on the display grid and surrounding cards.
 - Changes made in Home Assistant update the panel automatically.
 - To show a device-local sensor, change **Source** to **Local Sensor** and follow the [Local Sensor](/card-types/local-sensors) setup.
 

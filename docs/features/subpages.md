@@ -14,7 +14,7 @@ Pages and control popups open as soon as your finger touches their card. Back an
 
 Opening a named subpage shows its label in place of the clock bar’s left group on the panel and in the web editor. Returning home restores the group. [Clock Bar](/features/appearance#clock-bar)
 
-A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Subpage cards on the home screen can show a small chevron marker so you can spot them easily. You can turn this marker on or off with **Screen: Subpage Chevron** in **Screen > Appearance > Clock Bar**.
+A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Use **Show Subpage Chevron in Preview** under **Screen > Appearance > Clock Bar** to mark Subpage cards in the web preview. The marker appears only in the editor.
 
 ## Setting Up a Subpage
 
@@ -113,6 +113,10 @@ For example, open the **Entrance** folder after a doorbell press, then wait for 
 
 ## Show State
 
+Select **Climate** to show an actual temperature or setpoint on the folder tile. Use **Icon & Temperatures** to choose the main reading and **Label Display** to choose the supporting information.
+
+Select **Sensor** to show a live Home Assistant reading on the folder tile. Choose **Numeric**, **Time**, **Text**, or **Icon** under **Value Display**. These modes use the same settings as a [Sensor card](/card-types/sensors).
+
 Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
 
 | Type | What the tile shows |
@@ -122,8 +126,6 @@ Choose the preset that matches the information you want on the home screen. Tapp
 | Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
 | Weather | The current condition and its weather icon. |
 | Camera/Image | A picture from the selected camera or image entity. A binary state entity can still serve as a motion indicator. |
-
-With the **Sensor** preset, choose a **Sensor Entity** to show its live value on the tile. Use **Numeric** for readings such as power and set **Unit** and **Unit Precision** as needed. Choose **Text** for values such as `on` or `off`. Tap the tile to open the subpage. Existing Sensor subpages keep their configured entity after updating.
 
 With the **Generic** type, turn on **Show State** and choose how the tile displays state.
 
