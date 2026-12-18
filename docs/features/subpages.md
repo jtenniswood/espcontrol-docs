@@ -14,14 +14,14 @@ Pages and control popups open as soon as your finger touches their card. Back an
 
 Opening a named subpage shows its label in place of the clock bar’s left group on the panel and in the web editor. Returning home restores the group. [Clock Bar](/features/appearance#clock-bar)
 
-A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Turn on **Show Subpage Chevron** under **Screen > Appearance > Subpages** to mark Subpage tiles in the bottom-right corner on the panel and in the web preview. The setting applies to all Subpage tiles on that panel. It starts off on a new installation and on the first upgrade that adds the panel chevron. Later changes survive reboots.
+A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Click the chevron in the bottom-right corner of a Subpage card in the web editor to open it. Turn on **Show Subpage Chevron on Panel** under **Screen > Appearance > Subpages** to show the same marker on the physical display. The setting applies to all Subpage tiles on that panel. It starts off on a new installation and on the first upgrade that adds the panel chevron. Later changes survive reboots.
 
 ## Setting Up a Subpage
 
 1. Select a card on the home screen and change its type to **Subpage**.
 2. Choose a subpage **Type**. **Generic** is a normal folder. The other presets make the home-screen Subpage tile look and behave like the thing it represents, such as **Lights**, **Switch**, **Alarm**, **Cover**, **Garage Door**, **Lock**, **Vacuum**, **Lawn Mower**, **Weather**, **Sensor**, or **Camera / Image**, before opening the detailed subpage.
 3. Set a **Label** and **Icon** if you want them.
-4. Click **Edit Subpage** in the card settings, or right-click the card and choose **Edit Subpage**.
+4. Click the card’s chevron in the preview to open the subpage. You can also choose **Edit Subpage** in the card settings or the right-click menu.
 5. The preview switches to the subpage. Add and arrange cards here the same way you would on the home screen.
 6. Click the **Back** card to return to the home screen.
 

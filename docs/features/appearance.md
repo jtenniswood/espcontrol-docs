@@ -49,7 +49,7 @@ Automatic keeps the last appearance while time or solar data is unavailable, and
 
 ## Subpages
 
-In **Screen > Appearance > Subpages**, turn on **Show Subpage Chevron** to mark Subpage tiles in the bottom-right corner on the panel and in the web preview. [Subpage cards](/features/subpages)
+In **Screen > Appearance > Subpages**, turn on **Show Subpage Chevron on Panel** to mark Subpage tiles in the bottom-right corner of the physical display. In the web editor, click a Subpage card’s chevron to open it. [Subpage cards](/features/subpages)
 
 ## Idle
 
