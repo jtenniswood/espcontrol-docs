@@ -20,7 +20,7 @@ It does not read, reveal, or share the Wifi network used by the EspControl panel
 4. Turn on **Hidden network** only when the network does not broadcast its name.
 5. Save the card, then tap it on the panel. Scan the black-and-white code with a current iPhone or Android phone.
 
-The **Name** appears on the Connect Card and in the clock bar while either card’s modal is open. It is preserved when switching card types. Change the Connect Card’s Wifi icon under **Card Settings**. The QR Card tile intentionally has no title or icon and uses all available tile space for the QR code. Neither card displays the password as text on the dashboard.
+The **Name** appears on the Connect Card and in the clock bar while either card’s modal is open. It is preserved when switching card types. Under **Card Settings**, choose an **Icon** for the Connect Card. Search for **QR Code** to use a QR symbol. The QR Card tile intentionally has no title or icon and uses all available tile space for the QR code. Neither card displays the password as text on the dashboard.
 
 ## Modal Settings
 
