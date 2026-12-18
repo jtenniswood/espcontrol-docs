@@ -91,9 +91,12 @@ Right-click a selection to duplicate or delete it, or choose **Prominence > Subt
 | **Battery level** | A charge icon based on a Home Assistant battery percentage sensor. |
 | **Current Weather** | The current condition icon from a Home Assistant `weather` entity, such as `weather.home`. |
 | **Clock** | The time in the panel's [time format and timezone](/settings/system#time). |
+| **Date** | The date in the panel's [timezone](/settings/system#time), for example **18 Dec**. |
 | **Settings** | A connectivity icon that opens Settings when tapped on the panel. |
 | **Night mode** | A moon while the [Night Schedule](/settings/sleep#night-schedule) is active. |
 | **Device battery status** | The panel's own battery level on supported hardware. |
+
+To show the date beside the time, add **Date** to the same group as **Clock** and drag it into position. **Date** is available on firmware that supports the element and uses the panel clock automatically.
 
 The web editor uses live readings from the panel. Numeric sensors show dashes while waiting for a reading. Changing prominence or moving an item keeps its existing reading visible. The three groups share the available width, so items that run out of room can hide temporarily. On subpages and while a card control is open, the title temporarily takes the place of the left group.
 
