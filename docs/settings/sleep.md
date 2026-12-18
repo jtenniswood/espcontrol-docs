@@ -39,7 +39,7 @@ Set **Camera Entity** to a Home Assistant `camera.*` or `image.*` entity. For an
 
 Enable **Display Clock** for a time overlay. For a caption, date or location, enable **Display Metadata** and select the **Photo Metadata Entity** sensor. **Background Dimming** darkens the image while keeping the overlays readable.
 
-For an Immich slideshow, enable **Slideshow Progress Ring** to see the time until the next photo. See [Show time until the next photo](/immich/#show-time-until-the-next-photo).
+**Slideshow Progress Ring** appears when the panel detects the selected Immich Companion image. Enable it to see the time until the next photo. See [Show time until the next photo](/immich/#show-time-until-the-next-photo).
 
 ### Wake from Home Assistant {#wake-from-home-assistant}
 

@@ -81,7 +81,7 @@ The companion's **Slideshow Timer** changes the photo; the panel's timer determi
 
 ### Show time until the next photo
 
-With current EspControl firmware and Immich Companion, turn on **Slideshow Progress Ring** in **Screen → Sleep & Schedule → Screensaver** under **Camera**. The ring in the upper-right corner fills as the companion’s **Slideshow Timer** runs. It is off by default.
+In **Screen → Sleep & Schedule → Screensaver**, choose the Immich Companion’s `image.*` entity under **Camera**. **Slideshow Progress Ring** appears once the panel detects that the image supports slideshow timing. Turn it on to see a ring in the upper-right corner that fills as the companion’s **Slideshow Timer** runs. It is off by default.
 
 The ring follows the companion even if the screensaver starts partway through a photo. Press **Next** on the frame’s Home Assistant device page to check that the ring restarts with the next photo. The ring hides while the slideshow is paused or timing is unavailable. It can finish filling while the next photo is still loading.
 
