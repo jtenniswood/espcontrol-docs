@@ -41,6 +41,8 @@ If you haven't paired the panel yet, follow [Install EspControl](/getting-starte
 
 In **Layout**, select a card and choose **Edit**. Change the device, label or icon and save. A blank label uses the Home Assistant name where available. Browse the [icon gallery](/reference/icons) if you want a different icon.
 
+Choose **None** in the icon picker to hide the icon. On a **Sensor** card in **Text** mode, this gives a long reading more room to wrap. If the card has separate icons for two states, choose **None** for both to keep the icon hidden as the state changes. Choose **Auto** to restore the default icon behavior.
+
 ::: details About the entity picker
 
 Suggestions are grouped by area and show the Home Assistant entity name and its parent device. The card saves the exact entity ID you select. [Find Home Assistant entities in EspControl](/guides/entity-search).
