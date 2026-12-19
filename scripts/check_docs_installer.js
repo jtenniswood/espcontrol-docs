@@ -13,6 +13,29 @@ const loaded = { exports: {} };
 new Function('module', 'exports', 'require', compiled.outputFiles[0].text)(loaded, loaded.exports, require);
 const { ESP32P4ROM } = loaded.exports;
 
+async function checkP486Selection() {
+  const { p486Firmware, readP486Revision } = await import('../docs/.vitepress/theme/p486-revision.mjs');
+  for (const value of [0, 1, 100, 199]) assert.equal(p486Firmware(value), 'esp32-p4-86');
+  for (const value of [301, 302, 399]) assert.equal(p486Firmware(value), 'esp32-p4-86-v3');
+  for (const value of [null, -1, 200, 300, 400, '302']) assert.equal(p486Firmware(value), '');
+
+  const events = [];
+  const loader = {
+    detectChip: async () => events.push('detect'),
+    chip: { CHIP_NAME: 'ESP32-P4', getChipRevision: async () => 302 },
+    after: async mode => events.push(mode),
+    transport: { disconnect: async () => events.push('close') },
+  };
+  assert.equal(await readP486Revision(loader), 302);
+  assert.deepEqual(events.splice(0), ['detect', 'hard_reset', 'close']);
+  loader.chip.getChipRevision = async () => { throw new Error('USB error'); };
+  await assert.rejects(readP486Revision(loader), /USB error/);
+  assert.deepEqual(events.splice(0), ['detect', 'hard_reset', 'close']);
+  loader.chip.CHIP_NAME = 'ESP32-S3';
+  assert.equal(await readP486Revision(loader), null);
+  assert.deepEqual(events, ['detect', 'hard_reset', 'close']);
+}
+
 async function checkFlashPower(revision, romPowered = false) {
   const chip = new ESP32P4ROM();
   chip.getChipRevision = async () => revision;
@@ -139,6 +162,38 @@ async function checkPostFlashReset() {
   console.log('7-inch V3 installer completion checks passed.');
 }
 
+// Exercise the installed esptool-js code against a simulated ROM. Only sync,
+// chip identification and register reads are allowed during a revision check.
+async function simulateP486Port(page, revisionWord) {
+  await page.evaluate(word => {
+    window.chipCommands = [];
+    window.chipPortClosed = false;
+    navigator.serial.requestPort = async () => {
+      let input;
+      return {
+        getInfo: () => ({ usbVendorId: 0x10c4, usbProductId: 0xea60 }),
+        setSignals: async () => {},
+        open: async () => {},
+        close: async () => { window.chipPortClosed = true; },
+        readable: new ReadableStream({ start(controller) { input = controller; } }),
+        writable: new WritableStream({
+          write(frame) {
+            const command = frame[2];
+            window.chipCommands.push(command);
+            if (![0x08, 0x14, 0x0a].includes(command)) throw new Error('Unexpected ROM command');
+            const payload = new Uint8Array(command === 0x14 ? 22 : 4);
+            if (command === 0x14) payload[12] = 18; // ESP32-P4
+            const value = command === 0x0a ? word : 1;
+            const packet = [0xc0, 1, command, payload.length, 0, value, 0, 0, 0, ...payload, 0xc0];
+            const count = command === 0x08 ? 8 : 1;
+            for (let i = 0; i < count; i++) input.enqueue(Uint8Array.from(packet));
+          },
+        }),
+      };
+    };
+  }, revisionWord);
+}
+
 async function checkBrowser() {
   const { chromium } = require('playwright');
   const { createServer } = require('node:http');
@@ -204,6 +259,37 @@ async function checkBrowser() {
     await page.locator('#guition-esp32-p4-jc4880p443-version').selectOption('guition-esp32-p4-jc4880p443');
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc4880p443/manifest.json');
+    const square = page.locator('#esp32-p4-86-version');
+    const squareManifest = 'https://jtenniswood.github.io/espcontrol/firmware/esp32-p4-86';
+    await page.locator('.device-choice').filter({ hasText: '4 inch P4' }).click();
+    assert.equal(await square.inputValue(), 'esp32-p4-86-v3');
+    await install.waitFor();
+    assert.equal(await install.getAttribute('manifest'), squareManifest + '-v3/manifest.json');
+    await page.getByRole('button', { name: 'Check chip over USB' }).click();
+    assert.equal(await square.inputValue(), 'esp32-p4-86-v3', 'Cancelling the USB prompt preserves the selection');
+    await square.selectOption('esp32-p4-86');
+    await install.waitFor();
+    assert.equal(await install.getAttribute('manifest'), squareManifest + '/manifest.json');
+    for (const [word, revision, slug] of [
+      [0x32, '3.2', 'esp32-p4-86-v3'],
+      [0x10, '1.0', 'esp32-p4-86'],
+      [0x30, '3.0', ''],
+    ]) {
+      await simulateP486Port(page, word);
+      await page.getByRole('button', { name: 'Check chip over USB' }).click();
+      const message = page.locator('.chip-check [role=status]');
+      await message.waitFor();
+      assert.ok((await message.textContent()).startsWith('ESP32-P4 v' + revision + ' detected.'));
+      assert.equal(await square.inputValue(), slug);
+      assert.equal(await page.evaluate(() => window.chipPortClosed), true);
+      assert.deepEqual(await page.evaluate(() => window.chipCommands), [0x08, 0x14, 0x0a, 0x0a]);
+      if (slug) {
+        await install.waitFor();
+        assert.ok((await install.getAttribute('manifest')).endsWith('/' + slug + '/manifest.json'));
+      } else {
+        assert.equal(await install.count(), 0);
+      }
+    }
     await page.locator('#guition-esp32-p4-jc1060p470-version').selectOption('guition-esp32-p4-jc1060p470-v3');
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc1060p470-v3/manifest.json');
@@ -224,6 +310,7 @@ async function checkBrowser() {
     await page.unroute(slowManifest);
 
     for (const [pagePath, manifest] of [
+      ['screens/p4-86', squareManifest + '-v3/manifest.json'],
       ['screens/jc1060p470-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc1060p470-v3/manifest.json'],
       ['screens/jc4880p443-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc4880p443-v3/manifest.json'],
       ['screens/jc8012p4a1-v3', 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc8012p4a1-v3/manifest.json'],
@@ -235,6 +322,9 @@ async function checkBrowser() {
     }
     const unpublished = page.getByText('WebInstall firmware for this panel has not been published yet.', { exact: false });
     manifestStatus = 404;
+    await page.goto(`${base}/screens/p4-86`);
+    await unpublished.waitFor();
+    assert.equal(await install.count(), 0, 'A missing V3 manifest must never fall back to the original panel');
     await page.goto(`${base}/screens/jc1060p470-v3`);
     await unpublished.waitFor();
     assert.equal(await install.count(), 0, 'Unpublished firmware must hide the direct install button');
@@ -344,6 +434,7 @@ async function checkBrowser() {
 }
 
 (async () => {
+  await checkP486Selection();
   for (const revision of [100, 300, 301, 302]) await checkFlashPower(revision);
   await checkFlashPower(302, true);
   console.log('P4 flash-power regression checks passed for the resolved installer dependency.');

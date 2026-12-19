@@ -2,7 +2,7 @@
   <div class="esp-install-selector">
     <div class="device-list" role="group" aria-label="Target install device">
       <div
-        v-for="device in devices"
+        v-for="device in visibleDevices"
         :key="device.slug"
         class="device-card"
         :class="{ selected: selectedDevice?.slug === device.slug }"
@@ -10,6 +10,7 @@
         <button
           type="button"
           class="device-choice"
+          :disabled="checking"
           :aria-pressed="selectedDevice?.slug === device.slug"
           @click="selectedDevice = device"
         >
@@ -43,9 +44,11 @@
             <select
               :id="`${device.slug}-version`"
               v-model="selectedVersions[device.slug]"
+              :disabled="checking"
               :aria-label="`${device.size} hardware version`"
               :aria-describedby="`${device.slug}-revision`"
-              @change="selectedDevice = device"
+              @pointerdown="device.defaultVersion && (selectedDevice = device)"
+              @change="chooseVersion(device)"
             >
               <option disabled value="">Choose hardware version</option>
               <option v-for="version in device.versions" :key="version.slug" :value="version.slug">
@@ -60,7 +63,18 @@
       </div>
     </div>
 
-    <EspInstallButton :key="selected?.slug" :slug="selected?.slug ?? ''" embedded>
+    <div v-if="selectedDevice?.slug === p486.slug" class="chip-check">
+      <template v-if="serialAvailable">
+        <button type="button" :disabled="checking" @click="checkChip">
+          {{ checking ? 'Reading chip revision…' : 'Check chip over USB' }}
+        </button>
+        <span>This restarts the panel without installing or erasing anything.</span>
+      </template>
+      <a href="/screens/p4-86#identify">How to identify your panel</a>
+      <div v-if="checkMessage" role="status">{{ checkMessage }}</div>
+    </div>
+
+    <EspInstallButton v-if="!checking" :key="selected?.slug" :slug="selected?.slug ?? ''" embedded>
       <template #unpublished>
         WebInstall firmware for this panel has not been published yet. Use its manual ESPHome
         setup or check again after the next EspControl release.
@@ -70,7 +84,8 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { p486Firmware, readP486Revision } from '../p486-revision.mjs'
 import EspInstallButton from './EspInstallButton.vue'
 
 const devices = [
@@ -166,7 +181,8 @@ const devices = [
   },
   {
     slug: 'esp32-p4-86',
-    name: 'ESP32-P4 86 Panel',
+    name: 'ESP32-P4 86 Panel ETH-2RO',
+    defaultVersion: 'esp32-p4-86-v3',
     size: '4 inch P4',
     resolution: '720 x 720',
     orientation: 'Square',
@@ -177,9 +193,16 @@ const devices = [
     shape: 'square',
     versions: [
       {
+        slug: 'esp32-p4-86-v3',
+        number: 3,
+        label: 'V3 — New panel',
+        revision: 'ESP32-P4 v3.1–v3.99, including v3.2'
+      },
+      {
         slug: 'esp32-p4-86',
         number: 1,
-        label: 'V1 — Original panel'
+        label: 'Original panel',
+        revision: 'ESP32-P4 v0.x or v1.x'
       }
     ]
   },
@@ -208,19 +231,86 @@ const devices = [
   versions: [...device.versions].sort((a, b) => b.number - a.number)
 }))
 
-const selectedDevice = ref(null)
+const props = defineProps({ p486Only: Boolean })
+const p486 = devices.find(device => device.slug === 'esp32-p4-86')
+const visibleDevices = props.p486Only ? [p486] : devices
+const selectedDevice = ref(props.p486Only ? p486 : null)
 const selectedVersions = ref(Object.fromEntries(
-  devices.map(device => [device.slug, device.versions.length === 1 ? device.versions[0].slug : ''])
+  devices.map(device => [
+    device.slug,
+    device.defaultVersion ?? (device.versions.length === 1 ? device.versions[0].slug : '')
+  ])
 ))
 const selectedVersion = device => device?.versions.find(
   version => version.slug === selectedVersions.value[device.slug]
 )
 const selected = computed(() => selectedVersion(selectedDevice.value))
+const checking = ref(false)
+const checkMessage = ref('')
+const serialAvailable = ref(false)
+onMounted(() => { serialAvailable.value = 'serial' in navigator })
+
+function chooseVersion(device) {
+  selectedDevice.value = device
+  if (device.slug === p486.slug) checkMessage.value = ''
+}
+
+async function checkChip() {
+  if (checking.value) return
+  checking.value = true
+  checkMessage.value = ''
+  try {
+    const port = await navigator.serial.requestPort()
+    if (!port) return
+    selectedVersions.value[p486.slug] = ''
+    const { ESPLoader, Transport } = await import('esptool-js')
+    const loader = new ESPLoader({ transport: new Transport(port), baudrate: 115200 })
+    const revision = await readP486Revision(loader)
+    if (!Number.isInteger(revision)) {
+      checkMessage.value = 'No ESP32-P4 detected. Check the model and USB port before installing.'
+      return
+    }
+    const chip = `ESP32-P4 v${Math.floor(revision / 100)}.${revision % 100}`
+    selectedVersions.value[p486.slug] = p486Firmware(revision)
+    checkMessage.value = selected.value
+      ? `${chip} detected. Selected ${selected.value.label}. Confirm the board says ETH-2RO before installing.`
+      : `${chip} detected. Neither image supports this revision. Do not install.`
+  } catch (error) {
+    if (error?.name !== 'NotFoundError') {
+      checkMessage.value = 'Could not read the chip. Close other serial tools, reconnect USB and try again, or check the startup log.'
+    }
+  } finally {
+    checking.value = false
+  }
+}
 </script>
 
 <style scoped>
 .esp-install-selector {
   margin: 1.5rem 0;
+}
+
+.chip-check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.chip-check button {
+  padding: 6px 14px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 20px;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.chip-check [role="status"] {
+  width: 100%;
+  font-weight: 600;
 }
 
 .device-list {

@@ -254,6 +254,7 @@ def check_build(dist):
         'reference/language-support': BASE + 'settings/system#language',
         'reference/request-device-support': BASE + 'screens/',
         'card-types/weather-forecast': BASE + 'card-types/weather#setting-up-a-weather-card',
+        'screens/p4-86-v3': BASE + 'screens/p4-86#install',
         'generated/cards/capabilities': BASE + 'card-types/',
         'generated/cards/runtime-coverage': BASE + 'card-types/',
     }
@@ -268,6 +269,7 @@ def check_build(dist):
         'jc8012p4a1-v2': ('jc8012p4a1', 'jc8012p4a1-v2'),
         'jc8012p4a1-v3': ('jc8012p4a1', 'jc8012p4a1-v3'),
         'p4-86': ('p4-86#card-grid', 'p4-86'),
+        'p4-86-v3': ('p4-86#card-grid', 'p4-86'),
     }
     for model, (grid, install) in screen_guides.items():
         redirects[f'generated/screens/{model}-grid'] = BASE + 'screens/' + grid

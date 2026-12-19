@@ -34,7 +34,8 @@ Each screen uses a different ESPHome package file. For the JC8012P4A1, confirm E
 | 7-inch JC1060P470 V2 / new panel, case marked `V2` or board date code `2622` or higher | `devices/guition-esp32-p4-jc1060p470-v2/packages.yaml` |
 | 4.3-inch JC4880P443 original | `devices/guition-esp32-p4-jc4880p443/packages.yaml` |
 | [4.3-inch JC4880P443 V3](/screens/jc4880p443-v3) | `devices/guition-esp32-p4-jc4880p443-v3/packages.yaml` |
-| 4-inch ESP32-P4 86 Panel | `devices/esp32-p4-86/packages.yaml` |
+| [4-inch ESP32-P4 86 Panel V3](/screens/p4-86#identify), v3.1–v3.99 | `devices/esp32-p4-86-v3/packages.yaml` |
+| 4-inch ESP32-P4 86 Panel original, v0.x or v1.x | `devices/esp32-p4-86/packages.yaml` |
 | 4-inch 4848S040 | `devices/guition-esp32-s3-4848s040/packages.yaml` |
 
 ## ESPHome Device Builder
@@ -179,7 +180,8 @@ Use this template for Ethernet-capable models. Do not add a `wifi:` block. Chang
 | --- | --- |
 | 7-inch JC1060P470 Ethernet model | `devices/guition-esp32-p4-jc1060p470/packages.yaml` |
 | 7-inch JC1060P470 new panel Ethernet model | `devices/guition-esp32-p4-jc1060p470-v2/packages.yaml` |
-| ESP32-P4 86 Panel ETH-2RO | `devices/esp32-p4-86/packages.yaml` |
+| [ESP32-P4 86 Panel ETH-2RO V3](/screens/p4-86#identify), v3.1–v3.99 | `devices/esp32-p4-86-v3/packages.yaml` |
+| ESP32-P4 86 Panel ETH-2RO original, v0.x or v1.x | `devices/esp32-p4-86/packages.yaml` |
 
 For the ESP32-P4 86 Panel ETH-2RO, the package automatically detects the ST7703 or JD9365DA display controller with either network option.
 
