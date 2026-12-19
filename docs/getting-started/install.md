@@ -19,6 +19,8 @@ Install from your browser, connect your panel to Home Assistant and try your fir
 
 Plug in the screen and select your model below. If there’s a **Hardware version** menu, use your [model guide](/screens/#identify-the-hardware-revision-before-installing) to check the version before installing.
 
+For the **4-inch P4 86 Panel ETH-2RO**, V3 is preselected. Choose **Check chip over USB** if you’re unsure. The [panel guide](/screens/p4-86#identify) also shows how to check the startup log.
+
 <EspInstallSelector />
 
 <span id="step-by-step"></span>
