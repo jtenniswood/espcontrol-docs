@@ -20,12 +20,9 @@ Leave the label blank to use the name from Home Assistant. If the card shows the
 
 ## All Controls
 
-In **Layout**, edit a **Lights** card and set **Type** to **All Controls**. Under **Tap action**, choose how to use the card.
+Tap the card to open the first visible tab. To open a different tab when you hold the card for 0.4 seconds, edit the card in **Layout** and choose a **Long press action**.
 
-- **Open controls** (default) opens the light controls when you tap the card.
-- **Toggle light** switches the light on or off when you release a quick tap. Hold the card for 0.4 seconds to open the controls without switching the light.
-
-With **Toggle light** selected, choose a **Long press action**. **Open all controls** opens the first visible tab. To go straight to a specific tab, choose **Power**, **Brightness**, **Colour Temperature** or **Colour Presets**. For example, choose **Brightness** to use a tap for power and a hold for dimming. The other tabs are still available.
+**Open all controls** (default) uses the same tab as a tap. Choose **Power**, **Brightness**, **Colour Temperature** or **Colour Presets** to go straight to that tab instead. For example, keep **Power** first and choose **Brightness** for a quick way to reach the dimmer. Neither gesture switches the light on or off.
 
 Only tabs enabled in **Modal Settings** appear in the list. If you hide the selected tab, the long press returns to **Open all controls**. Save the card and select **Apply Configuration**.
 
