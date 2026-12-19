@@ -20,7 +20,12 @@ Leave the label blank to use the name from Home Assistant. If the card shows the
 
 ## All Controls
 
-Tap the card to open the light controls. Use the power button or adjust brightness, warm or cool white, and colour presets where the bulb supports them.
+In **Layout**, edit a **Lights** card and set **Type** to **All Controls**. Under **Tap action**, choose how to use the card.
+
+- **Open controls** (default) opens the light controls when you tap the card.
+- **Toggle light** switches the light on or off when you release a quick tap. Hold the card for about half a second to open the controls without switching the light.
+
+Use **Modal Settings** to choose which tabs appear. You can adjust brightness, warm or cool white, and colour presets where the bulb supports them. Save the card and select **Apply Configuration**.
 
 ::: details Change the label below the card name or choose icons
 
