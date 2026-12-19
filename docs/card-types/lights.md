@@ -25,7 +25,9 @@ In **Layout**, edit a **Lights** card and set **Type** to **All Controls**. Unde
 - **Open controls** (default) opens the light controls when you tap the card.
 - **Toggle light** switches the light on or off when you release a quick tap. Hold the card for about half a second to open the controls without switching the light.
 
-Use **Modal Settings** to choose which tabs appear. You can adjust brightness, warm or cool white, and colour presets where the bulb supports them. Save the card and select **Apply Configuration**.
+With **Toggle light** selected, choose a **Long press action**. **Open all controls** opens the first visible tab. To go straight to a specific tab, choose **Power**, **Brightness**, **Colour Temperature** or **Colour Presets**. For example, choose **Brightness** to use a tap for power and a hold for dimming. The other tabs are still available.
+
+Only tabs enabled in **Modal Settings** appear in the list. If you hide the selected tab, the long press returns to **Open all controls**. Save the card and select **Apply Configuration**.
 
 ::: details Change the label below the card name or choose icons
 
