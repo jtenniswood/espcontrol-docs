@@ -214,6 +214,8 @@ Supported P4 Wi-Fi panels have a separate **WiFi firmware** panel under Firmware
 
 Automatic Wi-Fi firmware updates are on by default and checked daily. Open **WiFi firmware > Auto Update** to change this, or use **Check for Update** and **Update WiFi Firmware** manually. In Home Assistant, use the separate **WiFi Firmware: Auto Update** and diagnostic entities.
 
+The **Auto Update** switch controls automatic installation of online updates. USB installs have a separate startup check. Both the factory and recovery images include C6 firmware **3.1.0**. If the panel detects an older C6 version or can’t read its version, it can update the chip before connecting to WiFi. It skips the write if the chip reports 3.1.0 or newer. Regular display OTA downloads don’t include the C6 image.
+
 Ethernet-only builds with the Wi-Fi co-processor disabled do not expose these controls. If Wi-Fi is too unreliable for an online update, follow the [P4 WiFi troubleshooting checks](/getting-started/troubleshooting#a-p4-panel-has-unreliable-wifi).
 
 ### If a New Option Is Missing

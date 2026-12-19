@@ -74,7 +74,9 @@ Open **Settings > Devices & Services > ESPHome** in Home Assistant and check the
   firmware can cause repeated disconnects, failed initial setup, or a panel that
   disappears from Home Assistant after restarting.
 - If the panel stays reachable, check [WiFi firmware updates](/settings/system#esp32-c6-wifi-co-processor-updates) in **System > Firmware**.
-- If it cannot stay connected, collect a [USB startup log](/reference/collect-usb-logs) and [open a GitHub issue](https://github.com/jtenniswood/espcontrol/issues/new) with the panel model, hardware revision, and firmware version.
+- If WiFi never starts or drops out during setup, [install EspControl over USB](/getting-started/install#flash-the-firmware) for your exact model and hardware revision. Back up the panel first if you can. Erasing the display removes its settings and may require pairing it with Home Assistant again.
+- Leave the panel powered through any extra restart. Both the standard USB installer and the recovery image can update the C6 offline. The panel tries the offline update once per C6 firmware version. Restarting repeatedly won’t retry a failed write.
+- If WiFi still fails, collect a [USB startup log](/reference/collect-usb-logs) and [open a GitHub issue](https://github.com/jtenniswood/espcontrol/issues/new) with the panel model, hardware revision, and firmware version.
 
 ### The Web Page Looks Broken or Unstyled
 

@@ -27,6 +27,8 @@ For the **4-inch P4 86 Panel ETH-2RO**, V3 is preselected. Choose **Check chip o
 
 Click **Install EspControl** and choose the USB port that appeared when you plugged in the panel. Keep the cable connected until the installer finishes and the screen restarts.
 
+**Installing a P4 WiFi panel?** The USB installer includes firmware for its ESP32-C6 WiFi chip. The screen can update the chip before it connects to WiFi. If it restarts a second time, keep it plugged in until the setup screen appears.
+
 Can’t see a port? [Check the cable and browser](/getting-started/troubleshooting#the-install-button-doesn-t-detect-my-device).
 
 ## 2. Connect to WiFi {#connect-to-wifi}
