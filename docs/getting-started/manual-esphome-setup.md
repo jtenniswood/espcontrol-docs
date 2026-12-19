@@ -86,6 +86,83 @@ esp32_hosted:
   active_high: true
 ```
 
+## Pin a release in Device Builder
+
+Use this option to choose when a display upgrades. Device Builder needs internet access to download the release and build tools. The display only needs a local connection to the builder for a wireless install. This works on a VLAN with no internet access if the builder can reach the display.
+
+Choose a tag from [EspControl releases](https://github.com/jtenniswood/espcontrol/releases) that includes Device Builder version pinning. To check support, open your panel's `esphome.yaml` at that tag and look for `espcontrol_version`. For v2.19.1 and other older versions without that setting, use [the older release instructions](#older-releases).
+
+### WiFi
+
+Use the following configuration in place of the starter template. Keep your existing device name, friendly name and any custom settings. Use your panel's directory from the table above and change the filename from `packages.yaml` to `esphome.yaml`. Save your WiFi details as `wifi_ssid` and `wifi_password` in Device Builder's secrets.
+
+Replace `vX.Y.Z` with the exact tag, including the leading `v`.
+
+```yaml
+substitutions:
+  name: kitchen-display
+  friendly_name: Kitchen Display
+  espcontrol_version: "vX.Y.Z"
+
+packages:
+  espcontrol:
+    url: https://github.com/jtenniswood/espcontrol
+    ref: ${espcontrol_version}
+    file: devices/guition-esp32-p4-jc8012p4a1-v3/esphome.yaml
+    refresh: 1s
+```
+
+### Ethernet
+
+On an [Ethernet-capable panel](#advanced-ethernet-options), use the matching directory and set the transport to Ethernet. This example uses the original 7-inch panel. Omit the WiFi block and credentials.
+
+```yaml
+substitutions:
+  name: hallway-display
+  friendly_name: Hallway Display
+  espcontrol_version: "vX.Y.Z"
+  network_transport: ethernet
+
+packages:
+  espcontrol:
+    url: https://github.com/jtenniswood/espcontrol
+    ref: ${espcontrol_version}
+    file: devices/guition-esp32-p4-jc1060p470/esphome.yaml
+    refresh: 1s
+```
+
+### Change or check the version
+
+1. Select **Validate**, then **Install**. After restart, check **Current version** under [Firmware](/settings/system#firmware).
+2. Check **Auto Update**. On a new pinned WiFi installation it defaults to off. Existing displays keep their saved setting. Turn it off to prevent a built-in update from replacing your custom build. Ethernet builds omit these controls. The separate WiFi chip firmware setting is unchanged.
+3. To upgrade, change only `espcontrol_version` and install again. To follow development builds, set it to `"main"`. The display will show **Dev build**.
+
+If validation cannot find a reference, check the exact release tag and whether the panel existed in that release. If a tagged build shows **Dev build**, check that the outer `ref` uses `${espcontrol_version}`. Adding a tag only to a GitHub shorthand URL does not pass the version to nested packages. Remove any old `firmware_version` or `espcontrol_component_ref` overrides unless you deliberately want a custom version label or component source.
+
+### Older releases
+
+For v2.19.1 on the 10.1-inch V3, load the two packages directly. Keep the WiFi settings and adapt the device path if needed. This selects the release for both packages and the components, but older releases can still fetch individual assets from `main`. Turn off **Auto Update** manually.
+
+```yaml
+substitutions:
+  name: kitchen-display
+  friendly_name: Kitchen Display
+  firmware_version: "v2.19.1"
+  espcontrol_component_ref: ${firmware_version}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+packages:
+  espcontrol:
+    url: https://github.com/jtenniswood/espcontrol
+    ref: ${firmware_version}
+    files:
+      - common/addon/api_encryption_dynamic.yaml
+      - devices/guition-esp32-p4-jc8012p4a1-v3/packages.yaml
+```
+
 ## Advanced: Password-Protect the Web Page
 
 EspControl's built-in web page can be protected with a username and password when you compile and install the firmware yourself. This is useful if other people can reach your local network and you do not want them opening the display setup page.
@@ -254,6 +331,6 @@ The 4848S040 uses these pins for the display and touch hardware. Its USB-C port 
 
 ## Updating Later
 
-Because the package uses `refresh: 1sec`, ESPHome checks GitHub for EspControl updates each time it compiles. To update manually, open ESPHome Device Builder and run **Install** again. If the display is online, use OTA so you do not need to reconnect USB.
+For [pinned releases](#pin-a-release-in-device-builder), change the selected tag before installing. For the standard template with `refresh: 1sec`, ESPHome checks GitHub for EspControl updates each time it compiles. To update manually, open ESPHome Device Builder and run **Install** again. If the display is online, use OTA so you do not need to reconnect USB.
 
 Next: [Enable Actions](/getting-started/home-assistant-actions)
