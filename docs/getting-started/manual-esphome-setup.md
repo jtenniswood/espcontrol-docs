@@ -90,7 +90,11 @@ esp32_hosted:
 
 Use this option to choose when a display upgrades. Device Builder needs internet access to download the release and build tools. The display only needs a local connection to the builder for a wireless install. This works on a VLAN with no internet access if the builder can reach the display.
 
-Choose a tag from [EspControl releases](https://github.com/jtenniswood/espcontrol/releases) that includes Device Builder version pinning. To check support, open your panel's `esphome.yaml` at that tag and look for `espcontrol_version`. For v2.19.1 and other older versions without that setting, use [the older release instructions](#older-releases).
+::: important Using v2.19.2 or earlier?
+Use the [older release instructions](#older-releases). With the WiFi or Ethernet template below, an older wrapper can pass **Validate** but still load packages from `main`.
+:::
+
+Before using the WiFi or Ethernet template below, open your panel's `esphome.yaml` at the tag you chose from [EspControl releases](https://github.com/jtenniswood/espcontrol/releases). Confirm that it defines `espcontrol_version`.
 
 ### WiFi
 
@@ -141,13 +145,13 @@ If validation cannot find a reference, check the exact release tag and whether t
 
 ### Older releases
 
-For v2.19.1 on the 10.1-inch V3, load the two packages directly. Keep the WiFi settings and adapt the device path if needed. This selects the release for both packages and the components, but older releases can still fetch individual assets from `main`. Turn off **Auto Update** manually.
+This WiFi example loads the two packages directly for v2.19.2 on the 10.1-inch V3. Set `firmware_version` to your chosen tag and adapt the device path if needed. This selects the release for both packages and the components, but older releases can still fetch individual assets from `main`. Turn off **Auto Update** manually.
 
 ```yaml
 substitutions:
   name: kitchen-display
   friendly_name: Kitchen Display
-  firmware_version: "v2.19.1"
+  firmware_version: "v2.19.2"
   espcontrol_component_ref: ${firmware_version}
 
 wifi:
