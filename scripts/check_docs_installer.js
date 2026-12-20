@@ -264,13 +264,14 @@ async function checkBrowser() {
     const squareManifest = 'https://jtenniswood.github.io/espcontrol/firmware/esp32-p4-86';
     await page.locator('.device-choice').filter({ hasText: '4 inch P4' }).click();
     assert.equal(await square.inputValue(), 'esp32-p4-86-v3');
-    assert.equal(await square.locator('option:checked').innerText(), 'v3 (Dec 2026 or later)');
+    assert.equal(await square.locator('option:checked').innerText(), 'V3 (Dec 2026 or later)');
     assert.equal(await page.locator('#esp32-p4-86-revision').count(), 0);
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), squareManifest + '-v3/manifest.json');
     await page.getByRole('button', { name: 'Check chip over USB' }).click();
     assert.equal(await square.inputValue(), 'esp32-p4-86-v3', 'Cancelling the USB prompt preserves the selection');
     await square.selectOption('esp32-p4-86');
+    assert.equal(await square.locator('option:checked').innerText(), 'V1');
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), squareManifest + '/manifest.json');
     for (const [word, revision, slug] of [
