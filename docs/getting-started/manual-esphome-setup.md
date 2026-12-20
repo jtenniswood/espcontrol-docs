@@ -139,6 +139,18 @@ packages:
 
 If validation cannot find a reference, check the exact release tag and whether the panel existed in that release. If a tagged build shows **Dev build**, check that the outer `ref` uses `${espcontrol_version}`. Adding a tag only to a GitHub shorthand URL does not pass the version to nested packages. Remove any old `firmware_version` or `espcontrol_component_ref` overrides unless you deliberately want a custom version label or component source.
 
+### Pin an EspControl 2.19 release
+
+Use the corresponding tag below in `espcontrol_version` with the WiFi or Ethernet template above. Choose a panel supported by that release. For example, use `espcontrol_version: "v2.19.2-pinning.1"` for the `v2.19.2` firmware with pinning support.
+
+| Firmware version | Tag for Device Builder |
+| --- | --- |
+| `v2.19.0` | `v2.19.0-pinning.1` |
+| `v2.19.1` | `v2.19.1-pinning.1` |
+| `v2.19.2` | `v2.19.2-pinning.1` |
+
+These tags are for manual installation. In **Firmware**, the display shows the full tag, including `-pinning.1`.
+
 ### Older releases
 
 For v2.19.1 on the 10.1-inch V3, load the two packages directly. Keep the WiFi settings and adapt the device path if needed. This selects the release for both packages and the components, but older releases can still fetch individual assets from `main`. Turn off **Auto Update** manually.
