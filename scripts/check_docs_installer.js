@@ -243,18 +243,22 @@ async function checkBrowser() {
     assert.equal(await page.locator('esp-web-install-button').count(), 0);
     assert.equal(manifests.length, 0, 'No panel firmware should be chosen on page load');
     const ten = page.locator('#guition-esp32-p4-jc8012p4a1-version');
-    assert.equal(await ten.inputValue(), '');
+    assert.deepEqual(await page.locator('.device-version select').evaluateAll(selects => selects.map(select => select.value)), [
+      'guition-esp32-p4-jc8012p4a1-v3',
+      'guition-esp32-p4-jc1060p470-v3',
+      'guition-esp32-p4-jc4880p443-v3',
+      'esp32-p4-86-v3',
+    ]);
+    assert.equal(await page.locator('.device-revision').count(), 0);
     assert.deepEqual(await ten.locator('option:enabled').allTextContents(), ['V3', 'V2', 'V1']);
     await page.locator('.device-choice').filter({ hasText: '10.1 inch' }).click();
-    assert.equal(await page.locator('esp-web-install-button').count(), 0, 'Choosing a size must not choose its revision');
-    await ten.selectOption('guition-esp32-p4-jc8012p4a1-v3');
     await page.waitForFunction(() => !!customElements.get('esp-web-install-button'));
     const install = page.locator('esp-web-install-button');
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc8012p4a1-v3/manifest.json');
     await install.locator('button[slot="activate"]').click();
     await page.waitForFunction(() => !!customElements.get('ewt-install-dialog'));
-    await page.locator('#guition-esp32-p4-jc4880p443-version').selectOption('guition-esp32-p4-jc4880p443-v3');
+    await page.locator('.device-choice').filter({ hasText: '4.3 inch' }).click();
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc4880p443-v3/manifest.json');
     await page.locator('#guition-esp32-p4-jc4880p443-version').selectOption('guition-esp32-p4-jc4880p443');
@@ -265,7 +269,6 @@ async function checkBrowser() {
     await page.locator('.device-choice').filter({ hasText: '4 inch P4' }).click();
     assert.equal(await square.inputValue(), 'esp32-p4-86-v3');
     assert.equal(await square.locator('option:checked').innerText(), 'V3 (Dec 2026 or later)');
-    assert.equal(await page.locator('#esp32-p4-86-revision').count(), 0);
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), squareManifest + '-v3/manifest.json');
     await page.getByRole('button', { name: 'Check chip over USB' }).click();
@@ -294,7 +297,7 @@ async function checkBrowser() {
         assert.equal(await install.count(), 0);
       }
     }
-    await page.locator('#guition-esp32-p4-jc1060p470-version').selectOption('guition-esp32-p4-jc1060p470-v3');
+    await page.locator('.device-choice').filter({ hasText: '7 inch' }).click();
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), 'https://jtenniswood.github.io/espcontrol/firmware/guition-esp32-p4-jc1060p470-v3/manifest.json');
     // Leave a check pending while switching panels. Only the new choice may enable installation.
@@ -336,7 +339,7 @@ async function checkBrowser() {
     await page.goto(`${base}/getting-started/install`);
     // The help text is rendered before hydration, so let the client mount before choosing a panel.
     await page.waitForLoadState('networkidle');
-    await ten.selectOption('guition-esp32-p4-jc8012p4a1-v3');
+    await page.locator('.device-choice').filter({ hasText: '10.1 inch' }).click();
     await unpublished.waitFor();
     assert.equal(await install.count(), 0, 'Unpublished firmware must hide the selector install button');
 
