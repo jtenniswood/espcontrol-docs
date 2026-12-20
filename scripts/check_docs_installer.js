@@ -244,6 +244,7 @@ async function checkBrowser() {
     assert.equal(manifests.length, 0, 'No panel firmware should be chosen on page load');
     const ten = page.locator('#guition-esp32-p4-jc8012p4a1-version');
     assert.equal(await ten.inputValue(), '');
+    assert.deepEqual(await ten.locator('option:enabled').allTextContents(), ['V3', 'V2', 'V1']);
     await page.locator('.device-choice').filter({ hasText: '10.1 inch' }).click();
     assert.equal(await page.locator('esp-web-install-button').count(), 0, 'Choosing a size must not choose its revision');
     await ten.selectOption('guition-esp32-p4-jc8012p4a1-v3');
@@ -263,6 +264,8 @@ async function checkBrowser() {
     const squareManifest = 'https://jtenniswood.github.io/espcontrol/firmware/esp32-p4-86';
     await page.locator('.device-choice').filter({ hasText: '4 inch P4' }).click();
     assert.equal(await square.inputValue(), 'esp32-p4-86-v3');
+    assert.equal(await square.locator('option:checked').innerText(), 'v3 (Dec 2026 or later)');
+    assert.equal(await page.locator('#esp32-p4-86-revision').count(), 0);
     await install.waitFor();
     assert.equal(await install.getAttribute('manifest'), squareManifest + '-v3/manifest.json');
     await page.getByRole('button', { name: 'Check chip over USB' }).click();
