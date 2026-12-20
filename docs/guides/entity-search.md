@@ -20,7 +20,7 @@ Restart Home Assistant if the Marketplace prompts you.
 1. Keep the panel connected through ESPHome and [allow Home Assistant actions](/getting-started/home-assistant-actions).
 2. In **Settings → Devices & services**, confirm the discovered EspControl display. If it doesn't appear, choose **Add integration → EspControl Assistant** and enter the display's device ID and network address. Open the display under **EspControl Assistant** and select **Visit** to open the panel configurator.
 3. Open an entity field in a card or the clock bar to browse compatible entities. For example, a light field lists lights. Scroll through the areas or type a name, entity ID, device or area to filter the list.
-4. Select a result to fill the field. Each row shows the entity name and, when available, its parent device.
+4. Select a result to fill the field. The second line shows the device name when available. Home Assistant groups without a device name show **Group** below the group name.
 
 Home Assistant uses the area assigned to the entity, then the area of its device. **No area** groups suggestions without a known area. Hidden and disabled entities stay out of the live list.
 
