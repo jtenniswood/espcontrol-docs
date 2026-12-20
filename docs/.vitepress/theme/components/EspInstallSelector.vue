@@ -195,12 +195,12 @@ const devices = [
       {
         slug: 'esp32-p4-86-v3',
         number: 3,
-        label: 'v3 (Dec 2026 or later)'
+        label: 'V3 (Dec 2026 or later)'
       },
       {
         slug: 'esp32-p4-86',
         number: 1,
-        label: 'Original panel',
+        label: 'V1',
         revision: 'ESP32-P4 v0.x or v1.x'
       }
     ]

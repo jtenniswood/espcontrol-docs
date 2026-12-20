@@ -21,7 +21,7 @@ Larger cards take up more than one slot. Each [subpage](/features/subpages) uses
 
 ## Check the model before you buy or install {#identify-the-hardware-revision-before-installing}
 
-Pick the exact model in the table and check its guide. The 4.3-inch, 7-inch and 10.1-inch Guition screens have hardware revisions that can look alike but need different installers. For the 4-inch P4, look for **ESP32-P4-86-Panel-ETH-2RO** and [check the chip revision](/screens/p4-86#identify). Choose **V3** for v3.1–v3.99 or **Original panel** for v0.x and v1.x.
+Pick the exact model in the table and check its guide. The 4.3-inch, 7-inch and 10.1-inch Guition screens have hardware revisions that can look alike but need different installers. For the 4-inch P4, look for **ESP32-P4-86-Panel-ETH-2RO** and [check the chip revision](/screens/p4-86#identify). Choose **V3 (Dec 2026 or later)** for v3.1–v3.99 or **V1** for v0.x and v1.x.
 
 The guide also links to a seller and shows what to check for power. For a stand or wall mount, match the exact rear board and cable clearance. [Browse stands and mounts](/reference/3d-printable-stands).
 
