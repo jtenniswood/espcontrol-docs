@@ -31,10 +31,6 @@
           <span class="device-copy">
             <span class="device-name">{{ device.size }}</span>
             <span class="device-meta">{{ device.name }} - {{ device.resolution }}</span>
-            <span class="device-tags">
-              <span>{{ device.orientation }}</span>
-              <span>{{ device.slots }} buttons</span>
-            </span>
           </span>
           <span class="device-check" aria-hidden="true"></span>
         </button>
@@ -46,8 +42,7 @@
               v-model="selectedVersions[device.slug]"
               :disabled="checking"
               :aria-label="`${device.size} hardware version`"
-              :aria-describedby="selectedVersion(device)?.revision ? `${device.slug}-revision` : undefined"
-              @pointerdown="device.defaultVersion && (selectedDevice = device)"
+              @pointerdown="selectedDevice = device"
               @change="chooseVersion(device)"
             >
               <option disabled value="">Choose hardware version</option>
@@ -55,9 +50,6 @@
                 {{ version.label }}
               </option>
             </select>
-          </span>
-          <span v-if="selectedVersion(device)?.revision" :id="`${device.slug}-revision`" class="device-revision">
-            {{ selectedVersion(device)?.revision }}
           </span>
         </div>
       </div>
@@ -94,7 +86,6 @@ const devices = [
     name: 'JC8012P4A1',
     size: '10.1 inch',
     resolution: '1280 x 800',
-    orientation: 'Landscape',
     slots: 20,
     cols: 5,
     rows: 4,
@@ -104,20 +95,17 @@ const devices = [
       {
         slug: 'guition-esp32-p4-jc8012p4a1-v3',
         number: 3,
-        label: 'V3',
-        revision: 'ESP32-P4 v3.x silicon; confirm with chip information first'
+        label: 'V3'
       },
       {
         slug: 'guition-esp32-p4-jc8012p4a1',
         number: 1,
-        label: 'V1',
-        revision: 'Rear case 2627 or lower'
+        label: 'V1'
       },
       {
         slug: 'guition-esp32-p4-jc8012p4a1-v2',
         number: 2,
-        label: 'V2',
-        revision: 'Rear case 2628 or higher'
+        label: 'V2'
       }
     ]
   },
@@ -126,7 +114,6 @@ const devices = [
     name: 'JC1060P470',
     size: '7 inch',
     resolution: '1024 x 600',
-    orientation: 'Landscape',
     slots: 15,
     cols: 5,
     rows: 3,
@@ -136,20 +123,17 @@ const devices = [
       {
         slug: 'guition-esp32-p4-jc1060p470-v3',
         number: 3,
-        label: 'V3',
-        revision: 'ESP32-P4 v3.1–v3.99; confirmed on v3.2; check chip information first'
+        label: 'V3'
       },
       {
         slug: 'guition-esp32-p4-jc1060p470',
         number: 1,
-        label: 'V1',
-        revision: 'Unmarked case; board date before 2622'
+        label: 'V1'
       },
       {
         slug: 'guition-esp32-p4-jc1060p470-v2',
         number: 2,
-        label: 'V2',
-        revision: 'Case marked V2; board date 2622 or newer'
+        label: 'V2'
       }
     ]
   },
@@ -158,7 +142,6 @@ const devices = [
     name: 'JC4880P443',
     size: '4.3 inch',
     resolution: '480 x 800',
-    orientation: 'Portrait',
     slots: 6,
     cols: 2,
     rows: 3,
@@ -168,24 +151,20 @@ const devices = [
       {
         slug: 'guition-esp32-p4-jc4880p443',
         number: 1,
-        label: 'V1',
-        revision: 'ESP32-P4 engineering sample, below v3.0; not SKU V3'
+        label: 'V1'
       },
       {
         slug: 'guition-esp32-p4-jc4880p443-v3',
         number: 3,
-        label: 'V3',
-        revision: 'SKU 10150002-V3; ESP32-P4 v3.x chip (including v3.2)'
+        label: 'V3'
       }
     ]
   },
   {
     slug: 'esp32-p4-86',
     name: 'ESP32-P4 86 Panel ETH-2RO',
-    defaultVersion: 'esp32-p4-86-v3',
     size: '4 inch P4',
     resolution: '720 x 720',
-    orientation: 'Square',
     slots: 9,
     cols: 3,
     rows: 3,
@@ -200,8 +179,7 @@ const devices = [
       {
         slug: 'esp32-p4-86',
         number: 1,
-        label: 'V1',
-        revision: 'ESP32-P4 v0.x or v1.x'
+        label: 'V1'
       }
     ]
   },
@@ -210,7 +188,6 @@ const devices = [
     name: '4848S040',
     size: '4 inch S3',
     resolution: '480 x 480',
-    orientation: 'Square',
     slots: 9,
     cols: 3,
     rows: 3,
@@ -237,7 +214,7 @@ const selectedDevice = ref(props.p486Only ? p486 : null)
 const selectedVersions = ref(Object.fromEntries(
   devices.map(device => [
     device.slug,
-    device.defaultVersion ?? (device.versions.length === 1 ? device.versions[0].slug : '')
+    device.versions[0].slug
   ])
 ))
 const selectedVersion = device => device?.versions.find(
@@ -458,28 +435,6 @@ async function checkChip() {
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 1.3;
-}
-
-.device-revision {
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.device-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-}
-
-.device-tags span {
-  padding: 2px 7px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  background: var(--vp-c-bg);
 }
 
 .device-check {
