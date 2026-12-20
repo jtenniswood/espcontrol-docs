@@ -31,10 +31,6 @@
           <span class="device-copy">
             <span class="device-name">{{ device.size }}</span>
             <span class="device-meta">{{ device.name }} - {{ device.resolution }}</span>
-            <span class="device-tags">
-              <span>{{ device.orientation }}</span>
-              <span>{{ device.slots }} buttons</span>
-            </span>
           </span>
           <span class="device-check" aria-hidden="true"></span>
         </button>
@@ -90,7 +86,6 @@ const devices = [
     name: 'JC8012P4A1',
     size: '10.1 inch',
     resolution: '1280 x 800',
-    orientation: 'Landscape',
     slots: 20,
     cols: 5,
     rows: 4,
@@ -119,7 +114,6 @@ const devices = [
     name: 'JC1060P470',
     size: '7 inch',
     resolution: '1024 x 600',
-    orientation: 'Landscape',
     slots: 15,
     cols: 5,
     rows: 3,
@@ -148,7 +142,6 @@ const devices = [
     name: 'JC4880P443',
     size: '4.3 inch',
     resolution: '480 x 800',
-    orientation: 'Portrait',
     slots: 6,
     cols: 2,
     rows: 3,
@@ -172,7 +165,6 @@ const devices = [
     name: 'ESP32-P4 86 Panel ETH-2RO',
     size: '4 inch P4',
     resolution: '720 x 720',
-    orientation: 'Square',
     slots: 9,
     cols: 3,
     rows: 3,
@@ -196,7 +188,6 @@ const devices = [
     name: '4848S040',
     size: '4 inch S3',
     resolution: '480 x 480',
-    orientation: 'Square',
     slots: 9,
     cols: 3,
     rows: 3,
@@ -444,21 +435,6 @@ async function checkChip() {
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 1.3;
-}
-
-.device-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-}
-
-.device-tags span {
-  padding: 2px 7px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  background: var(--vp-c-bg);
 }
 
 .device-check {
