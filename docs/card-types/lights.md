@@ -39,7 +39,11 @@ Use separate **Off Icon** and **On Icon** values, or leave them on **Auto** for 
 
 ## Switch
 
-In **Switch** mode, the panel sends the on/off command as soon as you touch the card. Sliding away won't cancel it. The card lights up when Home Assistant reports that the light is on.
+Tap a **Switch** card to turn the light on or off. With **Long press action** set to **None** (the default), the panel sends the command as soon as you touch the card.
+
+To dim the same light without adding another card, choose **Brightness** under **Long press action**, save the card and select **Apply Configuration**. A quick tap now switches the light when you lift your finger. Hold for 0.4 seconds to open the dimmer without switching the light. You can also choose **Open all controls**, **Power**, **Colour Temperature** or **Colour Presets**.
+
+On both **Switch** and **All Controls**, a line along the bottom of the card shows how long to hold. Slide off the card before the line fills to cancel a configured shortcut.
 
 ## Brightness
 
