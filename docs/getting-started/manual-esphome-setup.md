@@ -12,7 +12,7 @@ The normal [browser install](/getting-started/install) is the easiest route. Use
 ## What You Need
 
 - A supported ESP32 panel.
-- ESPHome 2026.12.0, using Device Builder in Home Assistant or the ESPHome command line on your computer.
+- ESPHome Device Builder in Home Assistant or the ESPHome command line on your computer. [Check which ESPHome version to use](#esphome-version) before you build.
 - A USB-C data cable for the first install.
 - Your WiFi name and password, unless you are using an advanced wired Ethernet option.
 
@@ -91,6 +91,15 @@ esp32_hosted:
 Use this option to choose when a display upgrades. Device Builder needs internet access to download the release and build tools. The display only needs a local connection to the builder for a wireless install. This works on a VLAN with no internet access if the builder can reach the display.
 
 Choose a tag from [EspControl releases](https://github.com/jtenniswood/espcontrol/releases) that includes Device Builder version pinning. To check support, open your panel's `esphome.yaml` at that tag and look for `espcontrol_version`. For v2.19.1 and other older versions without that setting, use [the older release instructions](#older-releases).
+
+### Which ESPHome version should I use? {#esphome-version}
+
+The `espcontrol_version` setting selects the EspControl source code. Device Builder updates ESPHome separately. For a repeatable build, use the ESPHome version listed in the [EspControl release notes](https://github.com/jtenniswood/espcontrol/releases). If the notes omit it, open `.github/esphome.env` at your EspControl tag and look for `ESPHOME_VERSION`.
+
+- **A newer patch in the same month** can build with a warning on releases that include this compatibility check. For example, if EspControl was reviewed through ESPHome `2026.12.2`, you can try a stable `2026.12.3` build. After installation, check that the display keeps its name after a restart and that changing an entity in Home Assistant updates its card.
+- **A new month**, such as `2027.1`, needs a separate compatibility review. If validation stops, choose an EspControl release that supports that month or build from the command line with the ESPHome version listed for your tag.
+
+**Already pinned to v2.19.3?** That tag still requires an older patch. Use [ESPHome 2026.12.1](https://github.com/jtenniswood/espcontrol/blob/v2.19.3/.github/esphome.env) to rebuild it, or change `espcontrol_version` to a release that supports your installed ESPHome version. Updating Device Builder alone leaves the firmware already running on your panel unchanged.
 
 ### WiFi
 
