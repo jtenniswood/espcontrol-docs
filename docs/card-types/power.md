@@ -16,6 +16,8 @@ A Power card shows one reading. Tap any of your Power cards to open the same rea
 
 ![The Energy picker with sample Home Assistant readings and two cards selected](/images/energy-summaries.png)
 
+New cards follow the display theme. To [choose colours](#choose-colours) for a card, edit it and open **Custom Colours**.
+
 Only summaries with usable readings appear. For a missing summary, check the meters in Home Assistant and allow time for statistics to arrive. You can also choose **Power** from **All cards** to set up a summary manually.
 
 ### Browse individual meters
@@ -92,6 +94,22 @@ If a reading is missing, the panel can show grid, battery, low-carbon, water or 
 Daily totals use completed hours and can lag behind Live. They may be unavailable just after midnight. If only daily readings are available, the dashboard opens on **Today**.
 
 Low-carbon readings need hourly data from a single Electricity Maps region. Gas readings need a volume meter.
+
+## Choose colours
+
+Power uses neutral colours that follow the light or dark display theme. To highlight a reading, edit a Power card and open **Custom Colours**.
+
+1. Under **Colour for**, choose **Home**, **Solar**, **Grid** or **Battery**. With an Energy dashboard sensor you can also choose **Energy cost**, **Self-sufficiency**, **Low-carbon**, **Water** or **Gas**.
+2. Pick a swatch or use the eyedropper to choose a custom colour. Repeat for any other readings you want to highlight.
+3. Save the card and select **Apply Configuration**.
+
+![Custom Colours with Solar selected and the orange swatch checked](/images/power-colours.png)
+
+Each card saves its own choices. The matching unit on the card and the readings on **Today** use those colours. On **Live**, the rings and icons identify each part. Arrows and moving dots follow the colour of the source supplying the power. The display may lighten or darken a colour to keep it readable.
+
+![Solar in orange supplies the purple home, blue grid and green battery](/images/power-custom.png)
+
+Choose **Neutral** to reset just the selected part. The reset arrow next to **Custom Colours** restores all colours on this card, including the background.
 
 ## Set up live meters manually
 
