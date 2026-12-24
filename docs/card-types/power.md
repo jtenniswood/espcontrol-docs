@@ -61,27 +61,27 @@ When the clock bar is on, the title appears to the left of the time. On smaller 
 
 With an Energy dashboard sensor, tap the lightning bolt for **Live** or the calendar for **Today**. A filled circle marks the selected view.
 
-**Live** shows power in W or kW. The sun at the top shows solar generation. The house is on the right, the grid tower on the left and the battery at the bottom. Dots move along the lines towards the part receiving power. The arrowhead at the end of each line shows the same direction at a glance. Motion stops when you leave Live or power stops flowing.
+**Live** shows solar generation at the top, the house on the right, the grid on the left and the battery at the bottom. Follow the moving dots to see where power is going. Motion stops when you leave Live or power stops flowing.
 
 - Dots moving away from the grid mean you’re importing electricity. Dots moving towards it mean you’re exporting.
-- Dots moving towards the battery mean it’s charging. Dots moving away mean it’s discharging. If a charge level is available, the ring and percentage show how full it is.
+- Dots moving towards the battery mean it’s charging. Dots moving away mean it’s discharging. The battery ring and percentage show the charge level. If the level is unavailable, the circle shows battery power in W or kW instead.
 
-The ring and icon of each source supplying power use the screen’s **Active Colour**. Its lines, arrows and moving dots use the same colour. When the flow reverses, the highlight moves to the new source.
+The ring and icon of each source supplying power use the screen’s **Active Colour**. Its lines and moving dots use the same colour. When the flow reverses, the highlight moves to the new source. A circle turns grey when its power rounds to **0 W**.
 
-With a **solar surplus**, the panels produce 3.28 kW. The home uses 1.62 kW, the battery charges at 500 W and 1.16 kW goes to the grid.
+With a **solar surplus**, the panels produce 3.28 kW. The home uses 1.62 kW and 1.16 kW goes to the grid. The rest charges the battery, currently at 72%.
 
 <video controls muted loop playsinline preload="none" width="480" height="480" poster="/images/power-export.png" aria-label="Solar power flows to the home, battery and grid in the dark theme">
   <source src="/images/power-solar-charging.mp4" type="video/mp4">
   <a href="/images/power-solar-charging.mp4">Watch the solar charging example</a>
 </video>
 
-In this **grid import** example, the home needs 1.86 kW. The grid supplies 1.1 kW and the battery supplies the remaining 760 W.
+In this **grid import** example, the home needs 1.86 kW. The grid supplies 1.1 kW and the battery supplies the rest. The grey sun shows that solar panels are producing 0 W.
 
 ![The grid and battery supply the home in the light theme with the clock bar off](/images/power-import.png)
 
 These software previews use sample readings and a simulated compact panel. On wider five-column panels, extra readings sit beside the diagram. Use **Back** to return.
 
-The arrows estimate how power moves between meters. When more than one route is possible, the diagram assigns solar to the house first, then to charging and finally to export. Flows of 1 W or less count as idle.
+The diagram estimates how power moves between meters. When more than one route is possible, it assigns solar to the house first, then to charging and finally to export. Flows of 1 W or less count as idle.
 
 ## Check today’s totals
 
@@ -109,7 +109,7 @@ To set a colour for one part, edit a Power card and open **Custom Colours**.
 
 ![Custom Colours with Solar selected and the orange swatch checked](/images/power-colours.png)
 
-Each card saves its own choices. A custom colour stays on that circle even when it stops supplying power. It also applies to its outgoing flow, the matching unit on the card and the reading on **Today**. The display may lighten or darken a colour to keep it readable.
+Each card saves its own choices. A circle uses its custom colour when supplying or receiving power. At 0 W it turns grey until power returns. The custom colour also applies to outgoing flow, the matching unit on the card and the reading on **Today**. The display may lighten or darken a colour to keep it readable.
 
 Here, only **Grid** has a custom colour. Grid power flows in blue while the battery supplies power in the screen’s orange Active Colour.
 
@@ -138,7 +138,7 @@ Manual cards show the live diagram only. Use a [Sensor card](/card-types/sensors
 | What you see | What to check |
 |---|---|
 | A dash | A reading is missing, unavailable or in an unsupported unit. Zero watts is shown as a number. |
-| Readings only | An installed component has no meter. The panel leaves out the arrows. |
+| Readings only | An installed component has no meter. The panel shows readings without flow lines. |
 | Inconsistent readings | The readings do not balance within 10 W or 2% of the larger total, whichever is greater. Wait for the meters to update together, then check the signs and sensor choices. |
 | Unavailable | Check the Home Assistant connection, entity IDs and units. Other valid readings remain visible. |
 | Missing totals | Check Energy and Recorder in Home Assistant. Allow a complete hour for the first statistics. |
