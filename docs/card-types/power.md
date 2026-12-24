@@ -1,6 +1,6 @@
 ---
 title: "Power Dashboard"
-description: Choose energy summaries for your EspControl dashboard and follow live power, daily totals, seven days of readings and electricity costs.
+description: Choose energy summaries for your EspControl dashboard and follow live power and today’s energy use and costs.
 ---
 
 # Power
@@ -57,7 +57,7 @@ If live power is missing, the first four summaries can show today's consumption,
 
 When the clock bar is on, the title appears to the left of the time. On smaller displays it may shorten to **Power**. Closing the dashboard restores the previous label. With the bar off, the diagram uses the extra space.
 
-With an Energy dashboard sensor, the four icons from left to right are a lightning bolt for **Live**, a calendar for **Today**, a bar chart for **History** and a banknote for **Costs**. A filled circle marks the selected view.
+With an Energy dashboard sensor, tap the lightning bolt for **Live** or the calendar for **Today**. A filled circle marks the selected view.
 
 **Live** shows power in W or kW. The solar panel is at the top, the house on the right, the grid tower on the left and the battery at the bottom. Follow the arrows and moving dots to see where power is going. Motion stops when you leave Live or power stops flowing.
 
@@ -79,21 +79,19 @@ These software previews use sample readings and a simulated compact panel. On wi
 
 The arrows estimate how power moves between meters. When more than one route is possible, the diagram assigns solar to the house first, then to charging and finally to export. Flows of 1 W or less count as idle.
 
-## Check daily totals, history and costs
+## Check today’s totals
 
-**Today** uses completed hourly statistics from Home Assistant. Totals can lag behind live readings and may be blank just after local midnight. The top panels show household use and solar production. The next pair compares grid imports with exports and battery charging with discharging. The bottom panels show self-supply, low-carbon imports, water and gas. The green and blue bar under **Self-supply** shows self-sufficiency and the remaining grid share. Charging a battery from the grid can reduce the self-sufficiency figure.
+Tap the calendar to see up to four readings. With all four available, you can check how much electricity you used, how much your panels generated, how much of your demand you covered yourself and what you spent.
 
-![Today's electricity, battery, water and gas totals](/images/power-today.png)
+![Home use, solar production, self-supply and net electricity cost for today](/images/power-today.png)
 
-Low-carbon energy uses the hourly fossil fuel percentage from a single Electricity Maps region. Missing coverage leaves the value blank. A gas meter in energy units cannot supply a volume reading.
+**Self-supply** shows the share of household use left after subtracting grid imports. Charging a battery from the grid can reduce this figure. **Net cost** subtracts export credit from import cost. A negative amount means you earned more from exports than you spent on imports.
 
-**History** compares household use and solar production in kWh over seven local days. The top panels add up the seven days, including today so far. A missing day replaces that total with a dash. The chart still shows the available readings. Purple bars show household use and orange bars show solar production on the same scale. The bottom row is today. Each row above it goes back one day.
+If a reading is missing, the panel can show grid, battery, low-carbon, water or gas totals in its place. Fewer readings get more space. For a reading you always want to see, add its own Power card. Open Home Assistant Energy for history and the full breakdown.
 
-![Seven days of household consumption and solar generation](/images/power-history.png)
+Daily totals use completed hours and can lag behind Live. They may be unavailable just after midnight. If only daily readings are available, the dashboard opens on **Today**.
 
-**Costs** compares today’s net cost with yesterday’s. The panel below shows import cost, export credit and estimated savings. The figures use recorded costs and export credits, or a configured fixed price. If a required price is missing, the net cost stays blank. Estimated savings require a single grid connection with a fixed import price. The estimate multiplies solar production left after exports and battery charging by that price. It excludes standing charges.
-
-![Today's costs, credits, estimated savings and yesterday's net cost](/images/power-costs.png)
+Low-carbon readings need hourly data from a single Electricity Maps region. Gas readings need a volume meter.
 
 ## Set up live meters manually
 
