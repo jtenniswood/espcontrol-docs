@@ -10,8 +10,10 @@ Show **Turning off in 5 min** below a kitchen light's title without creating a h
 ## Find the card and test the action
 
 1. Open the [panel editor](/features/setup) and edit the card on the main page or inside a subpage.
-2. Expand **Advanced**. **Copy** gives you the Card ID. **Copy action YAML** includes the display name, ID and a 30-second example. Save the card before using a new ID.
-3. In Home Assistant, open **Developer tools → Actions**, switch to YAML, paste the action and run it. You can also paste it into an automation action.
+2. Expand **Advanced**. If **Send test message** is disabled, save the card and reopen it.
+3. Show that page on the display and choose **Send test message**. Look for **Test message** for 10 seconds, then the latest reading. This check works without Home Assistant. It leaves any existing message in place.
+4. Choose **Copy action YAML** for a 30-second example with the display and card names. **Copy** gives you just the Card ID.
+5. In Home Assistant, open **Developer tools → Actions**, switch to YAML, paste the action and run it. You can also paste it into an automation action.
 
 Use the name and ID from your own display in place of these examples.
 
@@ -24,6 +26,18 @@ data:
 ```
 
 The action only changes the text. Your automation handles switching off the light. Sending messages works with tap events disabled and with **Supporting Information** off.
+
+## Find a card by name in Home Assistant
+
+In **Developer tools → Actions**, choose your display’s **List message cards** action and run it with **cursor** set to 0.
+
+```yaml
+action: esphome.kitchen_display_list_message_cards
+data:
+  cursor: 0
+```
+
+Find the path you want, such as **Home / Kitchen / Lights [slot 2]**, and copy the matching `card_id` into **Set card sublabel**. If `next_cursor` has a number, use it as the cursor for the next group. Only saved cards with IDs and a message line appear. Save the layout if a card is missing. The ID keeps working after you rename or move the card.
 
 ## Replace or clear a message
 
