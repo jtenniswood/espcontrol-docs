@@ -4,21 +4,19 @@ description: Community questions about EspControl setup, supported screens, Sono
 outline: [2, 3]
 ---
 
-# Home Assistant Touchscreen Questions and Answers
+# FAQ {#home-assistant-touchscreen-questions-and-answers}
 
-Quick answers to common questions, with links to the detailed setup guides. Answers describe the current documentation; check [firmware release status](/settings/system#stable-releases-development-builds-and-custom-firmware) when a control is missing on an older panel.
-
-Compare [supported screens](/screens/) before buying. Start with [Install](/getting-started/install) for a new panel or [Troubleshooting](/getting-started/troubleshooting) for a setup problem.
+Start with [Choose a screen](/screens/) if you’re deciding what to buy, or [Install EspControl](/getting-started/install) if you already have one. For a problem during setup, see [Troubleshooting](/getting-started/troubleshooting).
 
 ## Most asked and essential questions {#getting-started}
 
 ### What Is EspControl, and Do I Need to Write Code?
 
-EspControl turns a supported ESP32 touchscreen into a dedicated Home Assistant controller. Normal setup uses the [browser installer](/getting-started/install) and panel web editor; no YAML or UI coding is required.
+EspControl puts lights, heating, music and other Home Assistant controls on a small touchscreen. You can [install it](/getting-started/install) and build your layout in a browser without writing code.
 
 ### Can I Use This Without Home Assistant?
 
-Home Assistant is required for smart-home controls, entity readings, and media features. Add your devices there first. ESPHome Device Builder is not required for [normal browser installation](/getting-started/install).
+You’ll need Home Assistant for smart-home controls, readings and media. Add the devices you want to use there first.
 
 ### Which Panels Are Supported?
 
@@ -26,7 +24,7 @@ Supported families are Guition 4848S040, JC4880P443, JC1060P470, JC8012P4A1, and
 
 ### Should I Choose the S3 or a P4 Screen?
 
-Choose S3 for a compact, lower-cost panel; choose P4 for more image slots or a larger screen. Compare [capacity, networking, and hardware revisions](/screens/).
+Choose the 4-inch S3 for a few everyday controls. For more space, start with a 7-inch P4. Compare the [supported screens](/screens/) for other sizes.
 
 ### Can I Display My Existing Home Assistant Dashboard Cards?
 
@@ -188,7 +186,7 @@ Yes, when the Home Assistant climate entity exposes those capabilities. Range th
 
 ### Can I Choose a Different Background Colour for Every Card?
 
-Open an individual card's settings and expand **Custom Colours** to choose a preset from the compact grid, or select the final dashed eyedropper swatch to open your browser's native colour picker. A checkmark shows the selected preset; a custom colour fills the eyedropper swatch and is highlighted by an accent outline. The active state uses a brighter tint for darker colours, or a darker shade for pale colours and white. Text adjusts for readability. While the section is open, the reset icon beside its arrow removes the custom colour so the card uses the panel's defaults again. Image and full QR cards use fixed backgrounds and do not offer this control. The shared active colour remains available in [Appearance](/features/appearance).
+In the card settings, open **Background > Colour** or, on a Back card, **Custom Colours**. Choose a preset or select the dashed eyedropper swatch to open your browser's colour picker. For a picture instead, see [Card background images](/features/setup#card-background-images). A checkmark shows the selected preset. A custom colour fills the eyedropper swatch and is highlighted by an accent outline. The active state uses a brighter tint for darker colours, or a darker shade for pale colours and white. Text adjusts for readability. While the section is open, the reset icon beside its arrow removes the custom colour so the card uses the panel's defaults again. Image and full QR cards use fixed backgrounds and do not offer this control. The shared active colour remains available in [Appearance](/features/appearance).
 
 ### Can I Send Blinds to 25, 50, or 75 Percent?
 

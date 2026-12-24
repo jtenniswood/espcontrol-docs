@@ -1,4 +1,6 @@
 import { defineConfig } from 'vitepress'
+import { docChapters } from './chapters'
+import { responsiveImages } from './images'
 import { usbInstallerReset } from './usb-installer-reset.mjs'
 import { faqSchema, hostname, jsonLd, writeRedirects } from './discovery'
 
@@ -183,9 +185,20 @@ export default defineConfig({
   base: '/',
   lang: 'en-US',
   cleanUrls: true,
+  appearance: {
+    // @ts-expect-error VitePress 1.6 only types 'dark', but accepts 'light' at runtime.
+    initialValue: 'light',
+  },
   lastUpdated: true,
   srcExclude: ['generated/**'],
-  markdown: { config: faqSchema },
+  markdown: {
+    headers: { level: [2, 3] },
+    config(md) {
+      faqSchema(md)
+      responsiveImages(md)
+      docChapters(md)
+    },
+  },
   buildEnd: ({ outDir }) => writeRedirects(outDir),
 
   sitemap: {
@@ -202,16 +215,6 @@ export default defineConfig({
     ['meta', { property: 'og:locale', content: 'en_US' }],
     ['meta', { property: 'og:site_name', content: 'EspControl' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    [
-      'style',
-      {},
-      '.sp-support-btn{position:fixed;right:28px;bottom:28px;z-index:150;display:inline-block;line-height:0}.sp-support-btn img{height:60px;display:block;border-radius:999px}',
-    ],
-    [
-      'script',
-      {},
-      `document.addEventListener('DOMContentLoaded',function(){if(document.querySelector('.sp-support-btn'))return;var link=document.createElement('a');link.className='sp-support-btn';link.href='https://www.buymeacoffee.com/jtenniswood';link.target='_blank';link.rel='noopener';link.innerHTML='<img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="214" height="60" fetchpriority="low" decoding="async" style="border-radius:999px;">';document.body.appendChild(link);});`,
-    ],
     [
       'script',
       { type: 'application/ld+json' },
@@ -332,27 +335,29 @@ export default defineConfig({
   themeConfig: {
     logo: '/images/espcontrol-logo.svg',
     siteTitle: 'EspControl',
+    aside: false,
     nav: [
-      { text: 'Choose a Screen', link: '/screens/' },
+      { text: 'Screens', link: '/screens/' },
       { text: 'Install', link: '/getting-started/install' },
-      { text: 'Configure', link: '/features/setup' },
-      { text: 'Guides', link: '/guides/' },
-      { text: 'FAQ', link: '/reference/faq' },
-      { text: 'GitHub', link: 'https://github.com/jtenniswood/espcontrol' },
+      { text: 'First card', link: '/features/setup' },
     ],
 
     sidebar: [
       {
-        text: 'Getting Started',
+        text: 'Getting started',
+        collapsed: true,
         items: [
           { text: 'Overview', link: '/' },
           { text: 'Install', link: '/getting-started/install' },
-          { text: 'Enable Actions', link: '/getting-started/home-assistant-actions' },
+          { text: 'Allow device controls', link: '/getting-started/home-assistant-actions' },
+          { text: 'Add your first card', link: '/features/setup' },
         ],
       },
       {
-        text: 'Choose a Screen', link: '/screens/',
+        text: 'Choose a screen',
+        collapsed: true,
         items: [
+          { text: 'Compare screens', link: '/screens/' },
           {
             text: '10.1-inch JC8012P4A1',
             link: '/screens/jc8012p4a1',
@@ -387,9 +392,9 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Configure',
+        text: 'Panel settings',
+        collapsed: true,
         items: [
-          { text: 'Configure Your Device', link: '/features/setup' },
           { text: 'Appearance', link: '/features/appearance' },
           { text: 'Display', link: '/settings/display' },
           { text: 'Sleep & Schedule', link: '/settings/sleep' },
@@ -398,13 +403,25 @@ export default defineConfig({
           { text: 'Diagnostics', link: '/settings/diagnostics' },
           { text: 'Built-in Relays', link: '/features/relays' },
           { text: 'Immich Photos', link: '/immich/' },
-          { text: 'Practical Guides', link: '/guides/' },
+          { text: 'Speaker groups', link: '/features/speaker-groups' },
         ],
       },
       {
-        text: 'Card Types',
+        text: 'Guides',
+        collapsed: true,
         items: [
-          { text: 'Overview', link: '/card-types/' },
+          { text: 'What you can do', link: '/guides/' },
+          { text: 'Find devices by name', link: '/guides/entity-search' },
+          { text: 'Arrange with AI', link: '/guides/ai-layout-setup' },
+          { text: 'Speaker playback', link: '/guides/speaker-playback' },
+          { text: 'Migrate media players', link: '/getting-started/migrate-esphome-media-player' },
+        ],
+      },
+      {
+        text: 'Card types',
+        collapsed: true,
+        items: [
+          { text: 'All cards', link: '/card-types/' },
           { text: 'Action', link: '/card-types/actions' },
           { text: 'Alarm', link: '/card-types/alarms' },
           { text: 'Camera', link: '/card-types/cameras' },
@@ -416,6 +433,7 @@ export default defineConfig({
           { text: 'Flights', link: '/card-types/flights' },
           { text: 'Garage Door', link: '/card-types/garage-doors' },
           { text: 'Gate', link: '/card-types/gates' },
+          { text: 'GPIO Relay', link: '/card-types/gpio-relays' },
           { text: 'Internal', link: '/card-types/internal-relays' },
           { text: 'Lawn Mower', link: '/card-types/lawn-mower' },
           { text: 'Lights', link: '/card-types/lights' },
@@ -432,6 +450,7 @@ export default defineConfig({
           { text: 'Switch', link: '/card-types/switches' },
           { text: 'Timer', link: '/card-types/timers' },
           { text: 'Trigger', link: '/card-types/buttons' },
+          { text: 'Vacuum', link: '/card-types/vacuum' },
           { text: 'Weather', link: '/card-types/weather' },
           { text: 'Webhook', link: '/card-types/webhooks' },
           { text: 'Wifi Sharing', link: '/card-types/wifi-share' },
@@ -440,18 +459,21 @@ export default defineConfig({
       },
       {
         text: 'Reference',
+        collapsed: true,
         items: [
           { text: 'FAQ', link: '/reference/faq' },
           { text: 'Icon Gallery', link: '/reference/icons' },
           { text: 'Troubleshooting', link: '/getting-started/troubleshooting' },
           { text: 'Collect USB Logs', link: '/reference/collect-usb-logs' },
           { text: 'Device Runtime Tests', link: '/reference/device-runtime-tests' },
+          { text: 'Device Performance Tests', link: '/reference/device-performance-tests' },
           { text: 'Manual Setup', link: '/getting-started/manual-esphome-setup' },
           { text: 'Contributing', link: '/reference/contributing' },
         ],
       },
       {
         text: 'About',
+        collapsed: true,
         items: [
           { text: 'Commercial Partnerships', link: '/reference/partnerships' },
           { text: 'Privacy Policy', link: '/reference/privacy' },
@@ -468,6 +490,7 @@ export default defineConfig({
 
     search: {
       provider: 'local',
+      options: { translations: { button: { buttonText: 'Search docs' } } },
     },
   },
 })

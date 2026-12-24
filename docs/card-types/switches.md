@@ -6,30 +6,22 @@ description:
 
 # Switch
 
-A Switch card is the default on/off card. It controls one Home Assistant entity from the touchscreen and shows whether that entity is currently active.
+Tap once to turn a device or helper on or off. Use this for a light, fan, smart plug or other device you can toggle in Home Assistant.
 
-Use Switch cards for common Home Assistant entities such as lights, switches, fans, and input booleans. The entity needs to support a Home Assistant toggle action to respond when tapped.
+## Set up a switch card {#setting-up-a-switch-card}
 
-For light-only controls, the [Lights](/card-types/lights) card gives you a more guided setup with Switch, Brightness, and Colour Temperature options.
+1. In **Layout**, choose an empty slot and select **Switch**.
+2. Choose the device in **Entity** or paste its Home Assistant ID, such as `switch.garden_lights`.
+3. Save the card and select **Apply Configuration**. When the panel comes back, tap the card to check it works.
 
-Use [Action](/card-types/actions) for Home Assistant button entities, [Media](/card-types/media) for media players, [Cover](/card-types/covers) for blinds and shutters, and [Lock](/card-types/locks) for door locks. Those card types use the matching Home Assistant actions and show more useful controls.
+The card uses the name from Home Assistant and picks an icon for you. Edit the **Label**, **Off Icon** or **On Icon** to customise it. For dimming or colour controls, choose a [Lights card](/card-types/lights).
 
 ![Switch card showing a Heater icon](/images/card-toggle.png)
 
-## Setting Up a Switch Card
-
-1. Select a card and change its type to **Switch**. New cards use **Switch** by default.
-2. Enter an **Entity** - the Home Assistant entity you want to control, for example `light.kitchen` or `switch.garden_lights`.
-3. Set a **Label** if you want custom text on the card. If left blank, the friendly name from Home Assistant is used.
-4. Choose an **Off Icon**, or leave it as **Auto** so the panel picks an icon from the entity type.
-5. Choose an **On Icon** if you want a different icon while the entity is active.
-6. Optionally turn on **Active Display** if the card should show a live sensor value or text state while active.
-7. Optionally turn on **Confirmation Required** if turning this device on or off by accident would be a problem.
-
 ## How It Works on the Panel
 
-- Tapping a Switch card sends a Home Assistant toggle action for the entity.
-- If **Confirmation Required** is on, the panel asks before changing the entity in the direction you choose: off, on, or both.
+- The panel sends the toggle command to Home Assistant as soon as you touch the card. Holding your finger down or lifting it won't toggle the switch again. Sliding away won't cancel the command.
+- With **Confirmation Required** enabled, the panel waits until you lift your finger. It asks for confirmation when turning the device on, off or both, depending on your settings.
 - The card lights up when Home Assistant reports an active state such as `on`, `open`, `opening`, `closing`, `playing`, `home`, or `unlocked`.
 - If the entity is changed somewhere else, such as in Home Assistant or by an automation, the card updates to match.
 
@@ -44,7 +36,7 @@ When enabled, the card shows three extra fields:
 - **Confirm Button** - the button that allows the change.
 - **Cancel Button** - the button that leaves the entity unchanged.
 
-The default behavior is still **Off**, so existing cards keep asking only when Home Assistant currently reports the entity as active.
+The **When** field defaults to **Off**, so the popup appears when turning an active device off.
 
 ## Active State Display
 

@@ -5,87 +5,62 @@ description:
   How to flash EspControl firmware to a supported ESP32 touchscreen, connect it to WiFi, and add it to Home Assistant.
 ---
 
-# Install EspControl on a Home Assistant Touchscreen
+# Install EspControl {#install-espcontrol-on-a-home-assistant-touchscreen}
 
-Flash the EspControl firmware to your supported ESP32 display directly from your browser — no special software or technical knowledge required.
+Install from your browser, connect your panel to Home Assistant and try your first control. No coding needed.
 
-## Before You Start
+## Before you start {#before-you-start}
 
-- Identify your exact [supported screen and hardware revision](/screens/).
-- Use Chrome or Edge on a desktop computer and a USB-C **data** cable.
-- Have your 2.4 GHz WiFi name and password ready, with Home Assistant reachable on the same local network.
-- Add at least one light, switch, or sensor to Home Assistant so you can test the panel after pairing.
+- A [supported screen](/screens/) with a known model and hardware version.
+- Chrome or Edge on a computer and a USB-C cable that carries **data**.
+- Your 2.4 GHz WiFi password and a light or switch you already control in Home Assistant on the same network.
 
-Normal browser installation does not require ESPHome Device Builder or writing YAML. You will install firmware, connect WiFi, pair with Home Assistant, enable actions, and test your first card.
+## 1. Install from your browser {#flash-the-firmware}
 
-::: tip Prefer ESPHome?
-If you want to compile and install the firmware yourself, use the [Manual Setup guide](/getting-started/manual-esphome-setup).
-:::
+Plug in the screen and select your model below. Displays with a **Hardware version** menu default to **V3**. Check your [model guide](/screens/#identify-the-hardware-revision-before-installing) and choose the version that matches your display before installing.
 
-## Flash the Firmware
-
-Connect the display to your computer with the USB-C cable, choose your device and hardware version, then click the install button. Select the hardware version that matches your panel; no version is preselected for models with multiple revisions. For the 4.3-inch JC4880P443, select V3 only for SKU 10150002-V3 with an ESP32-P4 v3.x chip; see the [V3 guide](/screens/jc4880p443-v3) if a previous incompatible flash left it dark.
+For the **4-inch P4 86 Panel ETH-2RO**, V3 is preselected. Choose **Check chip over USB** if you’re unsure. The [panel guide](/screens/p4-86#identify) also shows how to check the startup log.
 
 <EspInstallSelector />
 
-## Having Unreliable Wifi on a P4 Panel?
+<span id="step-by-step"></span>
 
-For repeated disconnections or failed initial setup, follow the [P4 WiFi checks](/getting-started/troubleshooting#a-p4-panel-has-unreliable-wifi).
+Click **Install EspControl** and choose the USB port that appeared when you plugged in the panel. Keep the cable connected until the installer finishes and the screen restarts.
 
-::: tip Which cable?
-If the install button doesn't detect your device, try a different USB-C cable. Charge-only cables (often thinner and cheaper) won't work — you need one that supports data transfer.
-:::
+**Installing a P4 WiFi panel?** The USB installer includes firmware for its ESP32-C6 WiFi chip. The screen can update the chip before it connects to WiFi. If it restarts a second time, keep it plugged in until the setup screen appears.
 
-### Step by Step
+Can’t see a port? [Check the cable and browser](/getting-started/troubleshooting#the-install-button-doesn-t-detect-my-device).
 
-1. **Plug in the display** using the USB-C cable. If your computer asks to install drivers, allow it.
-2. **Choose your device and hardware version** above, then click **Install EspControl**. A dialog will ask you to choose a serial port — select the one that appeared when you plugged in the display.
-3. **Wait for the flash to complete.** This takes a few minutes. You'll see a progress bar. Don't disconnect the cable until it finishes.
-4. **The display restarts** and shows a loading screen.
+## 2. Connect to WiFi {#connect-to-wifi}
 
-## Connect to WiFi
+1. On your phone or computer, join the `EspControl_XXXX` WiFi network shown on the panel. It can take up to 90 seconds to appear.
+2. The setup page should open. If it doesn’t, open `http://192.168.4.1` while connected to the panel’s network.
+3. Choose your home WiFi, enter its password and select **Save**.
+4. When you see **WiFi details saved**, reconnect your phone or computer to your home WiFi. The panel should show its setup instructions.
 
-After flashing, the display needs to connect to your WiFi network.
+If the panel is already connected to your home WiFi, continue to the next step. If it can’t connect, [check your WiFi setup](/getting-started/troubleshooting#wifi-does-not-connect).
 
-Configure WiFi through the display's setup hotspot:
+## 3. Add the panel to Home Assistant {#add-to-home-assistant}
 
-1. **The display creates a hotspot.** It can take up to **90 seconds** to appear. Connect to the `EspControl_XXXX` network named on the display from your phone or laptop; `XXXX` is the last four characters of the device MAC address. A custom hotspot name configured in ESPHome is kept.
-2. **A setup page opens automatically** (captive portal). If it doesn't, open a browser and go to `192.168.4.1`.
-3. **Choose your WiFi network** from **Available Networks** and enter your password, then select **Save**. You can also type a network name manually.
-4. When **WiFi details saved** appears, **reconnect your phone or laptop to your home WiFi**, then follow the display's instructions to continue setup.
+1. In Home Assistant, open **Settings → Devices & services** and find the newly discovered **ESPHome** device.
+2. Select **Configure** and follow the prompts.
+3. [Allow Home Assistant actions](/getting-started/home-assistant-actions) so the panel can control your devices. Then tap **Done** on the panel when it prompts you.
 
-::: tip If the hotspot doesn't appear
-Power-cycle the display by unplugging and re-plugging the USB-C cable. The hotspot only appears when the display can't connect to a saved WiFi network, and it may take up to **90 seconds** after startup or a WiFi outage.
-:::
+If it doesn’t appear, [add the panel by address](/getting-started/troubleshooting#home-assistant-doesn-t-discover-the-device).
 
-## Add to Home Assistant
+## 4. Try your first control {#configure-your-panel}
 
-Once the display is on your WiFi network, Home Assistant should discover it automatically.
+<span id="confirm-it-works"></span>
 
-1. **Open Home Assistant** in your browser.
-2. **Look for a notification** in the bottom left — it should say a new device was discovered. If you don't see one, go to **Settings > Devices & Services** and look for a new **ESPHome** entry.
-3. **Click "Configure"** and follow the prompts to add the device.
+Open the address shown on your panel in a browser. [Add one light or switch](/features/setup#set-up-your-first-controls), then tap the new card to check that the device responds.
 
-This connection provides device states and controls. The clock normally uses network time, with Home Assistant as a fallback. After adding the device, you need to [allow it to perform Home Assistant actions](/getting-started/home-assistant-actions) so the touchscreen can control your devices.
+## Other installation options
 
-## Updating from Firmware Older than v2.15.0
+<span id="having-unreliable-wifi-on-a-p4-panel"></span>
 
-Install v2.15.0 first and let the panel boot once with its saved layout. It imports the layout into native storage. You can then use the panel’s firmware update controls to install a newer release. Save a backup from **System > Backup** before upgrading.
+- [Recover a panel that keeps losing WiFi](/getting-started/troubleshooting#a-p4-panel-has-unreliable-wifi).
+- [Install with ESPHome Device Builder](/getting-started/manual-esphome-setup) for custom firmware or a supported Ethernet-only build.
 
-## Configure Your Panel
+<span id="updating-from-firmware-older-than-v2-15-0"></span>
 
-With the display connected to WiFi and paired with Home Assistant, you're ready to set it up.
-
-1. **Find the device's address.** It's shown on the display screen. You can also find it in your router's device list or in **Home Assistant > Settings > Devices & Services > ESPHome** (click the device, then look for the IP address).
-2. **Open that address in a browser** — for example, `http://espcontrol.local`. This opens the device's built-in web page.
-3. **Add your cards.** On the **Layout** tab, tap an empty slot and choose the card type you want. For example, a **Switch** card controls a Home Assistant entity, while a **Sensor** card displays a reading.
-4. **Adjust your settings.** Use **Screen** for appearance, brightness, rotation, and sleep options, and **System** for language, time, temperature, and system controls.
-5. **Tap "Apply Configuration"** when you're done. The display restarts with your new settings.
-
-That's it — your panel is ready to use. See the [Setup](/features/setup) guide for a full walkthrough of every setting.
-
-## Confirm It Works
-
-Add one Switch or Light card using an entity that already works in Home Assistant. Tap it on the panel and confirm the real device changes. Change it in Home Assistant and confirm the panel follows. If the state displays but tapping does nothing, check [actions permission](/getting-started/home-assistant-actions).
-
-Next: [Build your panel](/guides/), or use [Troubleshooting](/getting-started/troubleshooting) if setup fails.
+**Updating a panel older than v2.15.0?** Save a backup under **System → Backup**. Install v2.15.0 first and let it start once with your saved layout. This imports the layout before you [update to a newer release](/settings/system#update-your-panel).

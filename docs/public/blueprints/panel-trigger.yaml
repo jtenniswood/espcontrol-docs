@@ -1,0 +1,27 @@
+blueprint:
+  name: EspControl trigger card
+  description: Run actions when a named Trigger card on a specific ESPHome panel is pressed.
+  domain: automation
+  input:
+    panel:
+      name: ESPHome panel
+      selector:
+        device:
+          integration: esphome
+    card_label:
+      name: Trigger card label
+      description: Enter the exact label configured on your panel.
+      selector:
+        text:
+    actions:
+      name: Actions to run
+      selector:
+        action:
+triggers:
+  - trigger: event
+    event_type: esphome.push_button_pressed
+    event_data:
+      device_id: !input panel
+      label: !input card_label
+actions: !input actions
+mode: single
