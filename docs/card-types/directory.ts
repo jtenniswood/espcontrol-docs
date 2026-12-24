@@ -31,6 +31,7 @@ export const groups = [
   {
     title: 'Sensors and information',
     cards: [
+      guide('Power', 'power', 'transmission-tower', 'Follow live home power and energy flows', 'sensor', 'electricity solar battery grid import export watts'),
       guide('Sensor', 'sensors', 'gauge', 'Show a reading, duration, text or status', 'sensor, binary_sensor, text_sensor or local sensor', 'number numeric live state active inactive icon'),
       guide('Presence', 'presence', 'motion-sensor', 'Show motion or room occupancy', 'binary_sensor, sensor, text_sensor'),
       guide('Weather', 'weather', 'weather-partly-cloudy', 'Show conditions or a daily forecast', 'weather, sensor', 'rainfall humidity temperature wind tomorrow'),
