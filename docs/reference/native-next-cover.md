@@ -20,6 +20,8 @@ Use a Home Assistant automation or script with four string fields:
 | `next_track` | The value the display's player will publish as `media_content_id` when the predicted item starts. |
 | `artwork_url` | Absolute URL for the predicted item's JPEG, reachable by verified HTTPS or local HTTP. It must identify that item's artwork. |
 
+The panel can request a larger image when the queue supplies a small thumbnail from a recognized Music Assistant image proxy, Subsonic cover endpoint or plain Apple Music CDN link. For example, an 800-pixel view can request a 1024-pixel Music Assistant thumbnail. Larger images can use more bandwidth. For signed links and other providers, supply a JPEG large enough for the biggest view you use.
+
 For Music Assistant, call `music_assistant.get_queue` on its speaker entity, inspect the response in the automation trace, and map the next item's identity and artwork to those fields. Confirm the ID against the displayed player's state in Developer Tools. A provider URI, a queue entry ID and a universal player's media content ID can differ. A local image proxy must serve the specific predicted item. An endpoint that always serves the currently playing track cannot supply a prediction.
 
 This automation reads the Music Assistant queue when the track changes. The panel gives the previous prediction a short grace period, so the automation can send the following track straight away. If the automation trace shows the previous queue item, add a short delay before the queue lookup. Replace both player names if your queue provider and displayed player differ. Music Assistant returns the artwork and URI under `next_item.media_item`. Use the final image URL. A public CDN must present a trusted HTTPS certificate.
@@ -63,6 +65,7 @@ actions:
 ## Queue changes and interruptions
 
 - If you reorder the queue or correct the artwork URL, send the updated prediction. The panel discards the previous cover for that transition. Repeating the same prediction while it downloads or waits on the panel avoids a second download.
+- After a failed download, the panel ignores repeats of the same prediction for 30 seconds from the start of that attempt. You can send a corrected URL immediately.
 - When the queue clears, send empty `next_track` and `artwork_url` fields. Clear `current_track` too when playback stops. Predictions expire after 15 minutes.
 - If you switch from the card to the screensaver while the current track is still playing, the panel can prepare the cover again at the new size. You can keep the same automation.
 - Visible images take priority. The panel can retry an interrupted preload once if the prediction still matches. If the JPEG exceeds 2 MiB, there is too little memory, or the server redirects or fails certificate verification, the panel requests the usual artwork when the track starts.
@@ -71,6 +74,7 @@ actions:
 
 1. Build `builds/guition-esp32-p4-jc8012p4a1-v3-next-cover.factory.yaml`. Open a Cover Art card and play a track so the panel knows the card size.
 2. Predict an upcoming track. Play it and look for `Publishing prepared next cover` in the device log. Repeat with the cover-art screensaver active.
-3. While A is playing, predict B and then send a different JPEG URL for B. Play B and check that the corrected cover appears. Repeat with a switch from the card to the screensaver before B starts.
-4. Predict B, skip to C, then clear the queue. Check that B never appears over C. Try an unreachable URL and a large image to check that the usual artwork still loads.
-5. Compare the time between the player state change and the first visible correct cover with the automation enabled and disabled. Record free PSRAM, largest free block and touch responsiveness during the download.
+3. If your provider offers thumbnail sizes, send a small thumbnail and inspect the image server’s request log. Check that the requested size suits the card or screensaver and that the artwork looks sharp.
+4. While A is playing, predict B and then send a different JPEG URL for B. Play B and check that the corrected cover appears. Repeat with a switch from the card to the screensaver before B starts.
+5. Predict B, skip to C, then clear the queue. Check that B never appears over C. Try an unreachable URL and a large image to check that the usual artwork still loads.
+6. Compare the time between the player state change and the first visible correct cover with the automation enabled and disabled. Record free PSRAM, largest free block and touch responsiveness during the download.
