@@ -112,7 +112,7 @@ On a **1×1** card, supporting information uses one line below a one-line title.
 
 ## Organise controls into subpages
 
-Add a **Subpage** card, then choose **Edit Subpage** to add its controls. Tap **Back** on the panel to return home. Subpages have one level. See the [Subpages guide](/features/subpages) for copying cards and other options.
+Add a **Subpage** card, then choose **Edit Subpage** to add its controls. If **Subpage** appears in the card types inside that page, you can [add a second level](/features/subpages#add-a-second-level-subpage). Tap **Back** to return one level at a time.
 
 ## Edit the clock bar
 

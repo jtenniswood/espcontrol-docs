@@ -23,13 +23,25 @@ A subpage has one fewer usable slot than the home screen because it includes a *
 3. Set a **Label** and **Icon** if you want them.
 4. Click the card’s chevron in the preview to open the subpage. You can also choose **Edit Subpage** in the card settings or the right-click menu.
 5. The preview switches to the subpage. Add and arrange cards here the same way you would on the home screen.
-6. Click the **Back** card to return to the home screen.
+6. Click the **Back** card to return to the previous level.
 
 To customise the **Back** card, select it in the web preview and click **Edit**. You can change its label and choose a preset or custom background under **Custom Colours**. Use the reset button beside **Custom Colours** to restore the theme default. Each subpage can have its own Back card colour.
 
 You can also right-click an empty space on the home screen and choose **Create Subpage**.
 
-Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhook, Trigger, Sensor, Local Sensor, Doors & Windows, Presence, Slider, Fans, Vacuum, Lawn Mower, Cover, Garage Door, Lock, Alarm, Date & Time, Clock, World Clock, Weather, Camera, Media, Climate, Internal Switches, and Screen Lock cards. Subpages cannot contain another Subpage card.
+Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhook, Trigger, Sensor, Local Sensor, Doors & Windows, Presence, Slider, Fans, Vacuum, Lawn Mower, Cover, Garage Door, Lock, Alarm, Date & Time, Clock, World Clock, Weather, Camera, Media, Climate, Internal Switches, and Screen Lock cards.
+
+## Add a Second-Level Subpage
+
+To group your upstairs lights together, create a **Lighting** subpage on Home, then add **Upstairs** inside it.
+
+1. In the web editor, click the chevron on **Lighting**.
+2. Select an empty slot, choose **Subpage** as the card type, set the **Label** to **Upstairs**, and click **Save**.
+3. Click the chevron on **Upstairs** and add the light controls.
+
+On the panel or in the editor preview, **Back** takes you from **Upstairs** to **Lighting**. Press **Back** again to reach Home. You can add controls inside **Upstairs**, but you cannot add another subpage there.
+
+If **Subpage** is missing from the card types inside **Lighting**, update the panel firmware. Versions such as v2.17.0 and v2.17.1 can open and back up a nested layout but cannot save changes to it. Existing dashboards carry over when you update. See [backup compatibility](/settings/system#compatibility-notes) when moving a nested layout to another panel.
 
 ## Automate Panel Navigation and Controls
 
@@ -137,7 +149,7 @@ Read-only cards such as Sensor, Date, Clock, World Clock, and Weather do not aff
 
 ## Moving Cards Between Pages
 
-You can cut, copy, and paste cards between the home screen and subpages. Right-click a card, choose **Cut** or **Copy**, then right-click an empty space on the destination page and choose **Paste**.
+You can cut, copy, and paste cards between the home screen and subpages. Right-click a card, choose **Cut** or **Copy**, then right-click an empty space on the destination page and choose **Paste**. Moving a Subpage card moves its contents too. Choose a destination that keeps every subpage within two levels of Home.
 
 ## Copying Cards Between Controllers
 
