@@ -61,10 +61,10 @@ When the clock bar is on, the title appears to the left of the time. On smaller 
 
 With an Energy dashboard sensor, tap the lightning bolt for **Live** or the calendar for **Today**. A filled circle marks the selected view.
 
-**Live** shows power in W or kW. The solar panel is at the top, the house on the right, the grid tower on the left and the battery at the bottom. Follow the arrows and moving dots to see where power is going. Motion stops when you leave Live or power stops flowing.
+**Live** shows power in W or kW. The solar panel is at the top, the house on the right, the grid tower on the left and the battery at the bottom. Dots move along the lines towards the part receiving power. The arrowhead at the end of each line shows the same direction at a glance. Motion stops when you leave Live or power stops flowing.
 
-- Beside the grid tower, a right arrow means importing from the grid. A left arrow means exporting.
-- Beside the battery, a down arrow pulses gently while charging. An up arrow means discharging. If a charge level is available, the battery ring and percentage show how full it is.
+- Dots moving away from the grid mean you’re importing electricity. Dots moving towards it mean you’re exporting.
+- Dots moving towards the battery mean it’s charging. Dots moving away mean it’s discharging. If a charge level is available, the ring and percentage show how full it is.
 
 With a **solar surplus**, the panels produce 3.28 kW. The home uses 1.62 kW, the battery charges at 500 W and 1.16 kW goes to the grid.
 
