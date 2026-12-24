@@ -38,7 +38,10 @@ When the clock bar is on, the title appears to the left of the time. On smaller 
 
 With an Energy dashboard sensor, the four icons from left to right are a lightning bolt for **Live**, a calendar for **Today**, a bar chart for **History** and a banknote for **Costs**. A filled circle marks the selected view.
 
-**Live** shows power in W or kW. Follow the arrows and moving dots to see where power is going. The battery ring shows charge level. The small arrow points down and pulses gently while charging. It points up while discharging. Motion stops when you leave Live or power stops flowing.
+**Live** shows power in W or kW. The solar panel is at the top, the house on the right, the grid tower on the left and the battery at the bottom. Follow the arrows and moving dots to see where power is going. Motion stops when you leave Live or power stops flowing.
+
+- Beside the grid tower, a right arrow means importing from the grid. A left arrow means exporting.
+- Beside the battery, a down arrow pulses gently while charging. An up arrow means discharging. If a charge level is available, the battery ring and percentage show how full it is.
 
 With a **solar surplus**, the panels produce 3.28 kW. The home uses 1.62 kW, the battery charges at 500 W and 1.16 kW goes to the grid.
 
@@ -57,17 +60,17 @@ The arrows estimate how power moves between meters. When more than one route is 
 
 ## Check daily totals, history and costs
 
-**Today** uses completed hourly statistics from Home Assistant. Totals can lag behind live readings and may be blank just after local midnight. The green and blue bar shows self-sufficiency and the remaining grid share. Charging a battery from the grid can reduce the self-sufficiency figure.
+**Today** uses completed hourly statistics from Home Assistant. Totals can lag behind live readings and may be blank just after local midnight. The top panels show household use and solar production. The next pair compares grid imports with exports and battery charging with discharging. The bottom panels show self-supply, low-carbon imports, water and gas. The green and blue bar under **Self-supply** shows self-sufficiency and the remaining grid share. Charging a battery from the grid can reduce the self-sufficiency figure.
 
 ![Today's electricity, battery, water and gas totals](/images/power-today.png)
 
 Low-carbon energy uses the hourly fossil fuel percentage from a single Electricity Maps region. Missing coverage leaves the value blank. A gas meter in energy units cannot supply a volume reading.
 
-**History** compares household use and solar production over seven local days. The bottom row is today so far. Each row above it goes back one day. Both bars use the same scale.
+**History** compares household use and solar production in kWh over seven local days. The top panels add up the seven days, including today so far. A missing day replaces that total with a dash. The chart still shows the available readings. Purple bars show household use and orange bars show solar production on the same scale. The bottom row is today. Each row above it goes back one day.
 
 ![Seven days of household consumption and solar generation](/images/power-history.png)
 
-**Costs** uses recorded costs and export credits, or a configured fixed price. If a required price is missing, the net cost stays blank. Estimated savings require a single grid connection with a fixed import price. The estimate multiplies solar production left after exports and battery charging by that price. It excludes standing charges.
+**Costs** compares today’s net cost with yesterday’s. The panel below shows import cost, export credit and estimated savings. The figures use recorded costs and export credits, or a configured fixed price. If a required price is missing, the net cost stays blank. Estimated savings require a single grid connection with a fixed import price. The estimate multiplies solar production left after exports and battery charging by that price. It excludes standing charges.
 
 ![Today's costs, credits, estimated savings and yesterday's net cost](/images/power-costs.png)
 
