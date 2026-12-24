@@ -72,6 +72,22 @@ Daily totals use completed hours and can lag behind Live. They may be unavailabl
 
 Low-carbon readings need hourly data from a single Electricity Maps region. Gas readings need a volume meter.
 
+## Choose colours
+
+Power uses neutral colours that follow the light or dark display theme. To highlight a reading, edit a Power card and open **Custom Colours**.
+
+1. Under **Colour for**, choose **Home**, **Solar**, **Grid** or **Battery**. With an Energy dashboard sensor you can also choose **Energy cost**, **Self-sufficiency**, **Low-carbon**, **Water** or **Gas**.
+2. Pick a swatch or use the eyedropper to choose a custom colour. Repeat for any other readings you want to highlight.
+3. Save the card and select **Apply Configuration**.
+
+![Custom Colours with Solar selected and the orange swatch checked](/images/power-colours.png)
+
+Each card saves its own choices. The matching unit on the card and the readings on **Today** use those colours. On **Live**, the rings and icons identify each part. Arrows and moving dots follow the colour of the source supplying the power. The display may lighten or darken a colour to keep it readable.
+
+![Solar in orange supplies the purple home, blue grid and green battery](/images/power-custom.png)
+
+Choose **Neutral** to reset just the selected part. The reset arrow next to **Custom Colours** restores all colours on this card, including the background.
+
 ## Set up live meters manually
 
 Leave **Energy dashboard** empty to use separate sensors. Select **Home**, **Solar**, **Grid** or **Battery** under **Show on card**. Choose **Home power**, then open **Card Settings**. Switch off equipment you do not have. Leave an installed component enabled if it is missing a meter.
