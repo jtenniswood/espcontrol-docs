@@ -29,7 +29,7 @@ To customise the **Back** card, select it in the web preview and click **Edit**.
 
 You can also right-click an empty space on the home screen and choose **Create Subpage**.
 
-Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhook, Trigger, Sensor, Local Sensor, Doors & Windows, Presence, Slider, Fans, Vacuum, Lawn Mower, Cover, Garage Door, Lock, Alarm, Date & Time, Clock, World Clock, Weather, Camera, Media, Climate, Internal Switches, and Screen Lock cards. Subpages cannot contain another Subpage card.
+Inside a subpage, you can add the same cards and use the same settings as on the home screen. The only exception is **Subpage** itself. You can still open folders saved in older layouts and move them to the home screen.
 
 ## Automate Panel Navigation and Controls
 
@@ -117,15 +117,21 @@ Select **Climate** to show an actual temperature or setpoint on the folder tile.
 
 Select **Sensor** to show a live Home Assistant reading on the folder tile. Choose **Numeric**, **Time**, **Text**, or **Icon** under **Value Display**. These modes use the same settings as a [Sensor card](/card-types/sensors). Existing Sensor subpages keep their configured entity after updating.
 
-Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
+The preset controls what the folder tile displays. Tapping the tile always opens its subpage. To operate a device directly, add its control card inside the subpage.
+
+For example, choose **Weather**, set **Weather Type** to **Current Conditions**, and select your weather entity. Under **Card Settings**, choose **Temperature / Humidity** in **Supporting Information**. The folder shows the condition and both readings. You can put a weekly forecast or radar card inside it.
 
 | Type | What the tile shows |
 | --- | --- |
 | Alarm | The alarm panel state and the same state icon as the [Alarm card](/card-types/alarms), such as a shield with a lock for **Armed Away**. On the panel, the configured icon appears until the alarm reports its state or arming mode. |
-| Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. |
+| Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. In **State** mode, you can show status, position or tilt under the label. |
 | Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
-| Weather | The current condition and its weather icon. |
-| Camera/Image | A picture from the selected camera or image entity. A binary state entity can still serve as a motion indicator. |
+| Weather | The same [weather views and sources](/card-types/weather) as a Weather card, including current conditions, forecast, radar, wind and individual readings where supported. |
+| Lights | Choose brightness, colour temperature or power state under **Supporting Information**. |
+| Media | Show the playback state under the name. |
+| Vacuum and Lawn Mower | Show status or battery level. For a separate battery reading, choose a **Battery sensor**. |
+| Switch, Presence, Garage Door, Gate and Lock | Choose **Status** to show the entity state below the name. |
+| Camera/Image | A picture from the selected camera or image entity, with the same fit, overlay and refresh options as a Camera card. A binary state entity can still serve as a motion indicator. |
 
 With the **Generic** type, turn on **Show State** and choose how the tile displays state.
 

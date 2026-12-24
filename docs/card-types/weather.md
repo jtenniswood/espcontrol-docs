@@ -34,7 +34,7 @@ The upper line connects daily highs and the lower line connects daily lows. The 
 | Rainfall | **Rainfall → Forecast** for today’s predicted amount, or **Rainfall → Sensor** for a measured amount, such as `sensor.rainfall_today`. |
 | Visibility | **Visibility** with your weather entity. |
 
-On a **Current Conditions** card, choose **Temperature**, **Feels like** or **Humidity** under **Supporting Information** to show that reading below the condition. **Off** hides the line.
+On a **Current Conditions** card, choose **Temperature**, **Feels like**, **Humidity** or **Temperature / Humidity** under **Supporting Information**. The combined option shows both readings below the condition, for example `21 °C / 65 %`. A missing reading appears as `--`. These choices also work on a [Weather subpage tile](/features/subpages#show-state). **Off** hides the line.
 
 ## Show weather radar
 
