@@ -40,8 +40,10 @@ If you haven't paired the panel yet, follow [Install EspControl](/getting-starte
 Use a picture to make a button easier to recognise. For example, you can put an audiobook cover on an Action card that starts playback in Home Assistant.
 
 1. In **Layout**, edit a supported card and open **Background > Image**.
-2. Choose an image from the panel or select **Upload**. The browser crops the centre of the picture to a square and converts it to a 200 × 200 JPEG. Keep the subject near the centre, especially for wide or tall cards.
+2. Choose an image from the panel or select **Upload**. The browser crops the centre of the picture to a square. Keep the subject near the centre, especially for wide or tall cards.
 3. Check the preview and choose **Save**. If the upload is still running, Save waits for it to finish.
+
+For sharp lettering, start with an original at least 256 pixels wide and tall. Larger displays save a 256 × 256 JPEG. A 480 × 480 display or a smaller source picture uses 200 × 200. The browser adjusts compression to keep the upload within 45 KiB. Existing pictures keep their original quality. To improve an older picture, upload the original again and select the new copy.
 
 To remove the background from one card, choose **No image** or switch to **Colour** and save. The file stays in the [Image Library](/features/appearance#image-library). Closing the editor without saving keeps the original assignment. To change the colour of a card with a picture, use **Background > Colour** in the editor. The right-click colour shortcut is hidden for these cards.
 
