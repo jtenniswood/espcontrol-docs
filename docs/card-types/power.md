@@ -1,18 +1,68 @@
 ---
 title: "Power Dashboard"
-description: Follow live home consumption, solar generation, grid exchange and battery activity on an EspControl panel.
+description: Choose energy summaries for your EspControl dashboard and follow live power, daily totals, seven days of readings and electricity costs.
 ---
 
 # Power
 
-Use **Power** to see how much electricity your home is using right now. Tap the card to see where the power is coming from and where it is going. The view is read-only.
+A Power card shows one reading. Tap any of your Power cards to open the same read-only dashboard when they share a source. Use **Home** and **Grid** to see how much power the house needs and whether you're buying or exporting electricity. Add other cards for the readings you check most often.
 
-## Set up the card
+## Use your Home Assistant Energy dashboard
 
-1. In **Layout**, choose an empty slot on the dashboard or a subpage and select **Power**.
-2. Choose **Home power** and give the card a short label such as **Home**. A single slot works. Widen the card for longer labels and activity text.
-3. Under **Card Settings**, switch off any equipment you do not have. For installed equipment without a meter, leave its sensor blank and keep the equipment enabled.
-4. Choose the other sensors, save the card and select **Apply Configuration**.
+1. Set up the meters you use in [Home Assistant Energy](https://www.home-assistant.io/docs/energy/). Add live power sensors if you want to see the flow diagram.
+2. Connect [EspControl Assistant](/guides/entity-search). Use a version that provides the **Energy dashboard** sensor on your panel's device.
+3. In **Layout**, choose an empty space on the home screen or a subpage. Select **Power** and choose your panel's **Energy dashboard** sensor.
+4. Under **Show on card**, choose a reading. Check the label, save and select **Apply Configuration**. A single space works. Widen the card for longer captions.
+
+| Summary | What the card shows |
+|---|---|
+| Home | Household power and current activity |
+| Solar | Power generated now and today's production in kWh |
+| Grid | Power and the direction of exchange |
+| Battery | Charge level and activity, or power if no level sensor is configured |
+| Energy cost | Today's import cost minus export credit, with yesterday's net cost for comparison |
+| Self-sufficiency | The share of today's household use left after subtracting grid imports |
+| Low-carbon | Grid electricity from non-fossil sources today, in kWh |
+| Water | Litres used today |
+| Gas | Cubic metres used today |
+
+If live power is missing, the first four summaries can show today's consumption, generation, imports or charging instead. Look for **kWh** and the daily caption. The panel keeps missing readings separate from measured zeroes.
+
+## Read the diagram
+
+**Live** shows power in W or kW. Each circle matches its source colour. Follow the arrows and moving dots to see the direction of power. The battery ring shows charge level. The small arrow points down for charging and up for discharging.
+
+With a **solar surplus**, the panels produce 3.28 kW. The home uses 1.62 kW, the battery charges at 500 W and 1.16 kW goes to the grid.
+
+![Solar power flows to the home, battery and grid in the dark theme](/images/power-export.png)
+
+In this **grid import** example, the home needs 1.86 kW. The grid supplies 1.1 kW and the battery supplies the remaining 760 W.
+
+![The grid and battery supply the home in the light theme](/images/power-import.png)
+
+These software previews use sample readings and a simulated compact panel. On wider five-column panels, extra readings sit beside the diagram. Use **Back** to return.
+
+The arrows estimate how power moves between meters. When more than one route is possible, the diagram assigns solar to the house first, then to charging and finally to export. Flows of 1 W or less count as idle.
+
+## Check daily totals, history and costs
+
+**Today** uses completed hourly statistics from Home Assistant. Totals can lag behind live readings and may be blank just after local midnight. The green and blue bar shows self-sufficiency and the remaining grid share. Charging a battery from the grid can reduce the self-sufficiency figure.
+
+![Today's electricity, battery, water and gas totals](/images/power-today.png)
+
+Low-carbon energy uses the hourly fossil fuel percentage from a single Electricity Maps region. Missing coverage leaves the value blank. A gas meter in energy units cannot supply a volume reading.
+
+**History** compares household use and solar production over seven local days. The bottom row is today so far. Each row above it goes back one day. Both bars use the same scale.
+
+![Seven days of household consumption and solar generation](/images/power-history.png)
+
+**Costs** uses recorded costs and export credits, or a configured fixed price. If a required price is missing, the net cost stays blank. Estimated savings require a single grid connection with a fixed import price. The estimate multiplies solar production left after exports and battery charging by that price. It excludes standing charges.
+
+![Today's costs, credits, estimated savings and yesterday's net cost](/images/power-costs.png)
+
+## Set up live meters manually
+
+Leave **Energy dashboard** empty to use separate sensors. Select **Home**, **Solar**, **Grid** or **Battery** under **Show on card**. Choose **Home power**, then open **Card Settings**. Switch off equipment you do not have. Leave an installed component enabled if it is missing a meter.
 
 | Field | Reading to choose |
 |---|---|
@@ -22,25 +72,11 @@ Use **Power** to see how much electricity your home is using right now. Tap the 
 | Battery power | Net battery exchange, positive for discharge and negative for charge |
 | Battery SOC | Optional battery level from 0 to 100% |
 
-Use live **W** or **kW** sensors. The panel shows whole watts. Use a [Sensor card](/card-types/sensors) for an energy total in Wh or kWh.
+Use W or kW sensors. If a direction looks reversed, enable that meter's **Invert** setting. For separate meters, subtract export from import or charge from discharge in a Home Assistant template sensor. Keep the result unavailable if either input is missing.
 
-If your grid or battery direction looks reversed, enable its **Invert** setting. If you have two one-way meters, create a Home Assistant template sensor for the difference in the same units. Subtract export from import for the grid, or charge from discharge for the battery. Keep the result unavailable if either input is missing.
+Manual cards show the live diagram only. Use a [Sensor card](/card-types/sensors) to display a separate total in Wh or kWh.
 
-## Read the diagram
-
-Follow the arrows from each source. The battery percentage shows how full the battery is. It does not affect the power calculation.
-
-With a **solar surplus**, the panels produce 3,280 W. The home uses 1,620 W, the battery charges at 500 W and 1,160 W goes to the grid.
-
-![Solar power flows to the home, battery and grid in the dark theme](/images/power-export.png)
-
-In this **grid import** example, the home needs 1,860 W. The grid supplies 1,100 W and the battery supplies the remaining 760 W.
-
-![The grid and battery supply the home in the light theme](/images/power-import.png)
-
-These software previews use sample readings and a simulated compact panel. The arrangement varies with the display.
-
-Arrows are estimates from the live readings. Where more than one route is possible, the diagram assigns solar to the house first, then to charging and finally to export. Flows of 1 W or less are treated as idle. On wider five-column panels, a second set of readings appears beside the diagram. Use **Back** to return.
+## Troubleshooting
 
 | What you see | What to check |
 |---|---|
@@ -48,3 +84,4 @@ Arrows are estimates from the live readings. Where more than one route is possib
 | Readings only | An installed component has no meter. The panel leaves out the arrows. |
 | Inconsistent readings | The readings do not balance within 10 W or 2% of the larger total, whichever is greater. Wait for the meters to update together, then check the signs and sensor choices. |
 | Unavailable | Check the Home Assistant connection, entity IDs and units. Other valid readings remain visible. |
+| Missing totals | Check Energy and Recorder in Home Assistant. Allow a complete hour for the first statistics. |
