@@ -31,6 +31,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.stylesheets = []
+        self.images = []
         self.schemas = []
         self.faq = []
         self.in_main = False
@@ -53,6 +54,11 @@ class Page(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'a' and attrs.get('href'):
             self.links.append(attrs['href'])
+        if tag == 'img':
+            self.images.append(attrs.get('src', ''))
+            for candidate in attrs.get('srcset', '').split(','):
+                if candidate.strip():
+                    self.images.append(candidate.split()[0])
         if tag == 'meta':
             self.meta[attrs.get('name', attrs.get('property', attrs.get('http-equiv', '')))] = attrs.get('content', '')
         if tag == 'link':
@@ -184,10 +190,10 @@ def check_build(dist):
     for url, page in pages.items():
         if not page.stylesheets:
             errors.append(f'No stylesheet links on {url}')
-        for href in page.stylesheets:
+        for href in page.stylesheets + page.images:
             asset = urlsplit(urljoin(url, href))
             if asset.netloc == urlsplit(BASE).netloc and not (dist / unquote(asset.path.lstrip('/'))).is_file():
-                errors.append(f'Missing stylesheet on {url}: {href}')
+                errors.append(f'Missing asset on {url}: {href}')
         for href in page.links:
             target = urlsplit(urljoin(url, href))
             if target.netloc != urlsplit(BASE).netloc:
@@ -248,6 +254,7 @@ def check_build(dist):
         'reference/language-support': BASE + 'settings/system#language',
         'reference/request-device-support': BASE + 'screens/',
         'card-types/weather-forecast': BASE + 'card-types/weather#setting-up-a-weather-card',
+        'screens/p4-86-v3': BASE + 'screens/p4-86#install',
         'generated/cards/capabilities': BASE + 'card-types/',
         'generated/cards/runtime-coverage': BASE + 'card-types/',
     }
@@ -262,6 +269,7 @@ def check_build(dist):
         'jc8012p4a1-v2': ('jc8012p4a1', 'jc8012p4a1-v2'),
         'jc8012p4a1-v3': ('jc8012p4a1', 'jc8012p4a1-v3'),
         'p4-86': ('p4-86#card-grid', 'p4-86'),
+        'p4-86-v3': ('p4-86#card-grid', 'p4-86'),
     }
     for model, (grid, install) in screen_guides.items():
         redirects[f'generated/screens/{model}-grid'] = BASE + 'screens/' + grid
@@ -286,13 +294,14 @@ def check_build(dist):
     for file in (dist / 'generated').rglob('*.html'):
         if file.relative_to(dist).with_suffix('').as_posix() not in redirects:
             errors.append(f'Generated fragment is still published: {file.relative_to(dist)}')
-    if (dist / 'robots.txt').exists():
-        errors.append('Project-path robots.txt cannot control crawling; publish the host-root template instead')
+    robots = dist / 'robots.txt'
+    if not robots.is_file() or f'Sitemap: {BASE}sitemap.xml' not in robots.read_text().splitlines():
+        errors.append('The public robots.txt must link to the HTTPS docs sitemap')
 
     if errors:
         raise SystemExit('\n'.join(sorted(set(errors))))
     report['faq_answers_verified'] = len(faq.faq)
-    print(f'Docs site checks passed: {len(pages)} canonical pages, {len(faq.faq)} matching FAQ answers, {len(redirects)} redirects; internal links, anchors, and stylesheets checked.')
+    print(f'Docs site checks passed: {len(pages)} canonical pages, {len(faq.faq)} matching FAQ answers, {len(redirects)} redirects; internal links, anchors, images, and stylesheets checked.')
     return report
 
 

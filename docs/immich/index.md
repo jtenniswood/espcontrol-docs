@@ -14,17 +14,16 @@ EspControl Immich Companion turns your Immich library into a slideshow for EspCo
 
 ## Installation
 
-You need **Home Assistant**, an **Immich 3.2 or later** server reachable from it, and a read-only API key. The integration provides Home Assistant entities; MQTT and a separate add-on are not required.
+Marketplace installation requires **Home Assistant 2026.11 or later**. To connect your library, you need an **Immich 3.2 or later** server reachable from Home Assistant and a read-only API key. The integration provides Home Assistant entities without a separate app or MQTT.
 
 <span id="installation-status"></span>
-<span id="hacs-installation"></span>
 
-1. Open **HACS → ⋮ → Custom repositories** and add `https://github.com/jtenniswood/espcontrol-immich` as an **Integration**.
-2. Download **EspControl Immich Companion** and restart Home Assistant.
-3. Open **Settings → Devices & services → Add integration → EspControl Immich Companion**.
+1. [Open EspControl Immich Companion in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jtenniswood&repository=espcontrol-immich&category=integration). You can also open **Settings → Marketplace → Add from link** and enter `jtenniswood/espcontrol-immich`. Connect GitHub if prompted.
+2. Open the repository and select **Install**. Restart Home Assistant if prompted.
+3. If the setup screen doesn't open, go to **Settings → Devices & services → Add integration → EspControl Immich Companion**.
 4. Enter your Immich server address and API key, choose a photo source and name your frame.
 
-Check the [companion releases](https://github.com/jtenniswood/espcontrol-immich/releases) for availability. If HACS offers no download, use the manual route below. Companion releases are separate from EspControl firmware.
+Check the [companion releases](https://github.com/jtenniswood/espcontrol-immich/releases) for availability. If the Marketplace offers no compatible release, use the manual installation steps below. Companion releases are separate from EspControl firmware.
 
 ### Manual installation
 
@@ -71,7 +70,21 @@ EspControl scales this output to the panel's resolution. **Photo fit → Show fu
 4. Under **Expanded Image**, choose **Show full image** (Fit) or **Crop to fit** (Fill). This sizes the companion's finished image on the panel.
 5. Finish editing the field to save automatically, then let the screensaver activate.
 
+On all EspControl ESP32-P4 panels and the 4-inch Guition 4848S040 (ESP32-S3), the Camera screensaver shows the first photo immediately. As each new still photo finishes loading, the panel blends into it at the frame’s selected speed. The clock and photo details stay readable during the fade.
+
+**Crossfade** is on by default for new and existing Immich frames. On the frame’s device page in Home Assistant, open **Configuration → Crossfade speed**. Choose **Slow** (2 seconds), **Medium** (1 second, the default), or **Fast** (0.5 seconds). Press **Next** to try it. Turn off **Crossfade** for instant photo changes. The frame remembers its speed when you turn crossfades back on.
+
+If the controls are missing, update the Immich Companion integration. If the panel keeps using the same speed, update its firmware.
+
 The companion's **Slideshow Timer** changes the photo; the panel's timer determines when the screensaver starts. Touch the screen to wake it. See [Screensaver](/settings/sleep#screensaver) for clock overlays and Night Schedule behaviour.
+
+### Show time until the next photo
+
+In Home Assistant, open **Settings → Devices & services → EspControl Immich Companion** and select your frame. Under **Configuration**, turn on **Slideshow Progress Ring**. It is off by default. The switch applies to every EspControl panel using that frame’s `image.*` entity.
+
+On each panel, set **Screen → Sleep & Schedule → Screensaver → Then** to **Camera** and choose that image as **Camera Entity**. When the screensaver is active, the ring fills smoothly clockwise near the upper-right corner as the companion’s **Slideshow Timer** runs. Update the panel firmware and the Immich Companion to use the Home Assistant switch.
+
+The ring follows the companion even if the screensaver starts partway through a photo. Press **Next** on the frame’s Home Assistant device page to check that the ring restarts with the next photo. The ring hides while the slideshow is paused or timing is unavailable. It can finish filling while the next photo is still loading.
 
 ### Add photo details
 
@@ -112,8 +125,9 @@ Alongside Screen shape and Photo fit, **Configuration** offers:
 | **Photo time range** | All time; last 1, 3 or 6 months; last 1, 2, 3, 4, 5 or 10 years |
 | **Portrait images** | Individual portraits, individual and paired, or paired only |
 | **Portrait image window** | 0–7 days between capture dates; default 2, with 0 meaning the same date |
+| **Pair portraits at any time** | Allow portraits from any dates to pair, including photos without a capture date. Off by default. Turn it off to use the saved **Portrait image window**. |
 
-For a slideshow entirely of portrait pairs, combine **Paired portrait photos only** with **Portrait photos only**. Paired-only mode otherwise still allows landscapes and squares. Unmatched portraits appear in full in mixed pairing mode and are skipped in paired-only mode. Time ranges use UTC and apply to both photos.
+For a slideshow entirely of portrait pairs, combine **Paired portrait photos only** with **Portrait photos only**. Paired-only mode otherwise still allows landscapes and squares. Unmatched portraits appear in full in mixed pairing mode and are skipped in paired-only mode. Both photos must match the frame's source, filters and **Photo time range**. The time range uses UTC.
 
 New frames use landscape output, Show full image, mixed orientations, individual photos and All time. Source or display changes save immediately, restart playback and clear Previous history. Timer changes keep the current image and history.
 
@@ -141,7 +155,7 @@ The companion requests full-size photos, resizes them and renders a high-quality
 
 ### Updates and outages
 
-Update through HACS and restart Home Assistant; settings and entity IDs are retained. Older device presets migrate to screen shapes, but automations selecting those old values need updating: `jc1060p470` → `landscape`, `jc4880p443` → `portrait`, `4848s040` → `square`.
+Apply Marketplace updates under **Settings → Updates**, then restart Home Assistant. Settings and entity IDs are retained. Older device presets migrate to screen shapes, but automations selecting those old values need updating: `jc1060p470` → `landscape`, `jc4880p443` → `portrait`, `4848s040` → `square`.
 
 During an outage, the last complete compatible slide can remain visible and survive a restart. This saves one slide, not your library. Its account, source and display rules must still match, and Memories or date-limited photos must remain valid. Clear cache removes this restart fallback until another slide is saved.
 
@@ -195,6 +209,8 @@ Use the preview's Previous, Pause/Resume and Next controls. Editing, deleting an
 <span id="advanced-selection-through-the-api"></span>
 
 The add-on includes the same display controls plus a 0–7-day memory window, optional memory fallback and photo ordering. The API adds filters for favourites, people, tags, locations, ratings and other metadata, plus reference-photo searches.
+
+In the browser, select **Pair portraits at any time** when creating a frame. In the API, set `pair_any_time` to `true`. Set it to `false` to use the saved `pair_window_days` value.
 
 <span id="http-api"></span>
 

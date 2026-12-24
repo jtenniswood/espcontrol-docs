@@ -22,9 +22,8 @@ Use Alarm cards for house alarms, zone alarms, and Home Assistant alarm integrat
    - **Disarm** sends the disarm action.
 3. Enter the **Alarm Entity**, for example `alarm_control_panel.house`.
 4. For **All Controls**, choose the visible actions for this panel.
-5. For **All Controls**, choose whether the card label shows the alarm name or the current alarm status.
-6. For **All Controls**, choose whether the icon is static or follows the current alarm status.
-7. Choose whether a PIN is required for arming, disarming, or both.
+5. For **All Controls**, choose whether the icon is static or follows the current alarm status.
+6. Set the PIN requirements in your Home Assistant alarm integration.
 
 ## All Controls
 
@@ -32,12 +31,7 @@ All Controls is the most complete alarm card mode. Tapping the card opens an ala
 
 The setup page lets you choose up to three actions to appear. This is useful when a panel should allow arming but not disarming, or when you only use certain arming modes such as Night and Away.
 
-The card can show:
-
-- **Name** - the label or Home Assistant friendly name.
-- **Status** - the current alarm state, such as Disarmed, Armed Away, Armed Home, Armed Night, Armed Vacation, Pending, Triggered, or Unavailable.
-- **Static icon** - the icon you choose.
-- **Status icon** - an icon that changes with the alarm state.
+The card shows the label or Home Assistant friendly name, with the current alarm state underneath. Choose a static icon or a status icon in **Card Settings**.
 
 ## One-Tap Alarm Actions
 
@@ -55,14 +49,15 @@ These modes still track the alarm state so the card can react to the selected al
 
 ## PIN Handling
 
-Alarm cards can require a PIN for arming and disarming. The PIN is entered on the panel when the action is used.
+EspControl follows the PIN requirements reported by your alarm entity in Home Assistant. With Alarmo, set **Require code for arming**, **Require code for disarming**, and **Require code for switching mode** in Alarmo’s **Codes** settings. When the panel prompts for a PIN, enter the code for an Alarmo user allowed to perform that action.
 
-In **All Controls**, the PIN settings are directly below **Visible Actions** in **Modal Settings**.
+For example, if Alarmo requires a code only for disarming, the panel sends an arm command immediately and opens the keypad when you choose **Disarm**.
 
-- Leave **PIN required for arming** on if you do not want accidental arm actions.
-- Leave **PIN required for disarming** on for panels in shared spaces.
-- Turn off the arming PIN only when quick arming is safe for that panel location.
-- **Scramble PIN keypad** is off by default. Turn it on to shuffle the digits each time the alarm keypad opens. One-tap alarm cards have the same switch.
+If Home Assistant has not reported whether an action needs a PIN, EspControl prompts for one. Older card PIN toggles no longer affect this decision.
+
+After you submit a PIN, the keypad stays open until Home Assistant reports the requested alarm state change. When Home Assistant reports an arming delay, the keypad gives way to the countdown screen. If the alarm does not respond, the panel clears the entry and lets you try again on the same keypad.
+
+**Scramble PIN keypad** is available in **Modal Settings** for All Controls cards and in the settings for one-tap cards. It shuffles the digits each time the keypad opens.
 
 ## How It Works on the Panel
 

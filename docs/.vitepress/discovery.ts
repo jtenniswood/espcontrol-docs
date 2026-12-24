@@ -62,6 +62,9 @@ export const redirects: Record<string, string> = {
   'generated/screens/jc8012p4a1-v2-install': `${hostname}screens/jc8012p4a1-v2#install`,
   'generated/screens/jc8012p4a1-v3-grid': `${hostname}screens/jc8012p4a1`,
   'generated/screens/jc8012p4a1-v3-install': `${hostname}screens/jc8012p4a1-v3#install`,
+  'screens/p4-86-v3': `${hostname}screens/p4-86#install`,
+  'generated/screens/p4-86-v3-grid': `${hostname}screens/p4-86#card-grid`,
+  'generated/screens/p4-86-v3-install': `${hostname}screens/p4-86#install`,
   'generated/screens/p4-86-grid': `${hostname}screens/p4-86#card-grid`,
   'generated/screens/p4-86-install': `${hostname}screens/p4-86#install`,
 }

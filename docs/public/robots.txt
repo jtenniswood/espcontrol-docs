@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://espcontrol.app/sitemap.xml

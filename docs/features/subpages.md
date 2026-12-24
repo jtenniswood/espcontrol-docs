@@ -12,18 +12,18 @@ A Subpage card works like a folder. Tapping it on the panel opens a new page wit
 
 Pages and control popups open as soon as your finger touches their card. Back and popup Close buttons also respond on touch-down. Hold or lift your finger without activating anything on the destination screen.
 
-Opening any named subpage shows its label on the left of the clock bar, both on the panel and in the web editor preview, replacing the usual item there. Returning home restores that item.
+Opening a named subpage shows its label in place of the clock bar’s left group on the panel and in the web editor. Returning home restores the group. [Clock Bar](/features/appearance#clock-bar)
 
-A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Subpage cards on the home screen can show a small chevron marker so you can spot them easily. You can turn this marker on or off with **Screen: Subpage Chevron** in **Screen > Appearance > Clock Bar**.
+A subpage has one fewer usable slot than the home screen because it includes a **Back** card. Click the chevron in the bottom-right corner of a Subpage card in the web editor to open it. Turn on **Show Subpage Chevron on Panel** under **Screen > Appearance > Subpages** to show the same marker on the physical display. The setting applies to all Subpage tiles on that panel. It starts off on a new installation and on the first upgrade that adds the panel chevron. Later changes survive reboots.
 
 ## Setting Up a Subpage
 
 1. Select a card on the home screen and change its type to **Subpage**.
 2. Choose a subpage **Type**. **Generic** is a normal folder. The other presets make the home-screen Subpage tile look and behave like the thing it represents, such as **Lights**, **Switch**, **Alarm**, **Cover**, **Garage Door**, **Lock**, **Vacuum**, **Lawn Mower**, **Weather**, **Sensor**, or **Camera / Image**, before opening the detailed subpage.
 3. Set a **Label** and **Icon** if you want them.
-4. Click **Edit Subpage** in the card settings, or right-click the card and choose **Edit Subpage**.
+4. Click the card’s chevron in the preview to open the subpage. You can also choose **Edit Subpage** in the card settings or the right-click menu.
 5. The preview switches to the subpage. Add and arrange cards here the same way you would on the home screen.
-6. Click the **Back** card to return to the home screen.
+6. Click the **Back** card to return to the previous level.
 
 To customise the **Back** card, select it in the web preview and click **Edit**. You can change its label and choose a preset or custom background under **Custom Colours**. Use the reset button beside **Custom Colours** to restore the theme default. Each subpage can have its own Back card colour.
 
@@ -33,15 +33,15 @@ Subpages can contain Switch, Lights, Action, Local Action, Option Select, Webhoo
 
 ## Add a Second-Level Subpage
 
-On firmware that supports saving nested subpages, you can group controls one level deeper. For example, **Home → Lighting → Upstairs** keeps the upstairs lights together.
+To group your upstairs lights together, create a **Lighting** subpage on Home, then add **Upstairs** inside it.
 
-1. In the web editor, open the **Lighting** card settings and choose **Edit Subpage**.
+1. In the web editor, click the chevron on **Lighting**.
 2. Select an empty slot, choose **Subpage** as the card type, set the **Label** to **Upstairs**, and click **Save**.
-3. Open the **Upstairs** card settings, choose **Edit Subpage**, and add the light controls.
+3. Click the chevron on **Upstairs** and add the light controls.
 
-On the panel or in the editor preview, **Back** takes you from **Upstairs** to **Lighting**. Press **Back** again to reach Home. The second level is the deepest place you can add controls.
+On the panel or in the editor preview, **Back** takes you from **Upstairs** to **Lighting**. Press **Back** again to reach Home. You can add controls inside **Upstairs**, but you cannot add another subpage there.
 
-Firmware v2.17.0 and v2.17.1 can open and back up an existing second-level subpage. Creating or changing one requires firmware that offers **Subpage** in the card type list while you are editing a first-level subpage. Existing dashboards work after the upgrade without a manual migration. See [backup compatibility](/settings/system#compatibility-notes) when moving a nested layout to another panel.
+If **Subpage** is missing from the card types inside **Lighting**, update the panel firmware. Versions such as v2.17.0 and v2.17.1 can open and back up a nested layout but cannot save changes to it. Existing dashboards carry over when you update. See [backup compatibility](/settings/system#compatibility-notes) when moving a nested layout to another panel.
 
 ## Automate Panel Navigation and Controls
 
@@ -78,14 +78,68 @@ active alarm display takeover prevent remote opens.
 
 These are actions, not entities. If a newly installed action is missing from
 **Developer Tools > Actions**, update the panel firmware and reload the ESPHome
-integration. The panel logs rejected requests; Home Assistant actions do not
-return a result.
+integration. When you use the original per-device ESPHome actions, check the
+panel logs for rejected requests.
+
+### Choose the panel in the automation editor
+
+With a version of EspControl Assistant that includes panel actions, add **EspControl Assistant: Open subpage**, **EspControl Assistant: Open entity control** or **EspControl Assistant: Return home** to an automation. Choose the EspControl panel in the panel selector. Keep the same physical panel configured in ESPHome so Home Assistant can find its native actions.
+
+With compatible firmware, these actions can return a result to your automation. **Accepted** means the panel accepted the request for display. It may still be finishing a screen transition. The panel can also report a locked screen, an active alarm, a missing page or a missing entity control. If you omit the response variable, a rejected request stops the action and appears in the automation trace.
+
+To branch on the result, give the action a response variable.
+
+```yaml
+- action: espcontrol.open_subpage
+  data:
+    device_id: "YOUR_ESPCONTROL_DEVICE_ID"
+    label: Entrance
+  response_variable: entrance_navigation
+```
+
+Use `entrance_navigation.status` in a condition. For example, continue on `accepted` or handle `unknown_page` separately. Older firmware returns `dispatched`, which means the command was sent without a panel result.
+
+For a doorbell automation, choose your doorbell as the trigger. Add **Open subpage**, select the kitchen panel and enter the label of its **Entrance** card. If you use the native action instead, this is the equivalent automation action:
+
+```yaml
+action: esphome.kitchen_panel_open_subpage
+data:
+  label: Entrance
+```
+
+If the native action is missing, check that the device and action appear under ESPHome. Use the companion action above if your automation needs the panel's result.
+
+### Choose an exact folder
+
+When several folders share a name, open **Developer Tools > Actions** in Home Assistant and run **EspControl Assistant: List panel pages** on the target panel. The response shows each folder's full path and its matching key. If it gives you a `next_cursor`, run the action again with that value to see more folders.
+
+Copy the key for your chosen folder and paste it into **Exact page key** in **EspControl Assistant: Open subpage**. Leave the label field blank. A key stays valid through unrelated edits. If you rename or move its folder, list the panel's pages again and copy the new key. Older firmware can still open folders by their label.
+
+## Track the Current Page in Home Assistant
+
+Find **Current page** on the panel's ESPHome device in **Settings > Devices & services**. If you use EspControl Assistant, the same sensor is also available on the device page it provides. Use either copy in an automation or dashboard.
+
+The sensor reports `Home` or the full folder path, such as `Home / Heating / Upstairs`. It updates within about a second when someone taps a folder or an automation opens a page. It keeps the last dashboard page while the panel is locked, asleep, or showing a temporary screen.
+
+For example, open the **Entrance** folder after a doorbell press, then wait for **Current page** to become `Home / Entrance` before running the next action. Compare full paths for folders in different branches. Same-named folders on the same page include their slot numbers.
 
 ## Show State
 
-Turn on **Show State** if you want the Subpage card on the home screen to show state.
+Select **Climate** to show an actual temperature or setpoint on the folder tile. Use **Icon & Temperatures** to choose the main reading and **Label Display** to choose the supporting information.
 
-Subpage cards can show state in three ways:
+Select **Sensor** to show a live Home Assistant reading on the folder tile. Choose **Numeric**, **Time**, **Text**, or **Icon** under **Value Display**. These modes use the same settings as a [Sensor card](/card-types/sensors). Existing Sensor subpages keep their configured entity after updating.
+
+Choose the preset that matches the information you want on the home screen. Tapping any of these tiles opens its subpage.
+
+| Type | What the tile shows |
+| --- | --- |
+| Alarm | The alarm panel state and the same state icon as the [Alarm card](/card-types/alarms), such as a shield with a lock for **Armed Away**. On the panel, the configured icon appears until the alarm reports its state or arming mode. |
+| Cover | Choose **State** for the entity’s state, such as **Open** or **Closed**. Choose **Position (%)** for a cover’s current position or the value of a numeric percentage sensor. A missing position appears as **--**. |
+| Lawn Mower | The mower’s reported state, such as **Mowing** or **Docked**. You can also select a binary or numeric sensor to show its state. |
+| Weather | The current condition and its weather icon. |
+| Camera/Image | A picture from the selected camera or image entity. A binary state entity can still serve as a motion indicator. |
+
+With the **Generic** type, turn on **Show State** and choose how the tile displays state.
 
 - **Icon** uses the card's **Icon** as the off icon and shows an **On Icon** when active. Enter a **State Entity** to track a specific Home Assistant entity, or leave it blank to keep the existing automatic behavior where the Subpage card lights up if any active-capable card inside it is on, open, playing, unlocked, or otherwise active.
 - **Numeric** shows a Home Assistant sensor value in the large number style used by Sensor cards. Choose a **Sensor Entity**, **Unit**, and **Unit Precision**.
@@ -95,7 +149,7 @@ Read-only cards such as Sensor, Date, Clock, World Clock, and Weather do not aff
 
 ## Moving Cards Between Pages
 
-You can cut, copy, and paste cards between the home screen and subpages. Right-click a card, choose **Cut** or **Copy**, then right-click an empty space on the destination page and choose **Paste**.
+You can cut, copy, and paste cards between the home screen and subpages. Right-click a card, choose **Cut** or **Copy**, then right-click an empty space on the destination page and choose **Paste**. Moving a Subpage card moves its contents too. Choose a destination that keeps every subpage within two levels of Home.
 
 ## Copying Cards Between Controllers
 

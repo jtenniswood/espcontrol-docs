@@ -2,7 +2,7 @@
   <div class="esp-install-selector">
     <div class="device-list" role="group" aria-label="Target install device">
       <div
-        v-for="device in devices"
+        v-for="device in visibleDevices"
         :key="device.slug"
         class="device-card"
         :class="{ selected: selectedDevice?.slug === device.slug }"
@@ -10,8 +10,9 @@
         <button
           type="button"
           class="device-choice"
+          :disabled="checking"
           :aria-pressed="selectedDevice?.slug === device.slug"
-          @click="selectDevice(device)"
+          @click="selectedDevice = device"
         >
           <span
             class="device-screen"
@@ -30,10 +31,6 @@
           <span class="device-copy">
             <span class="device-name">{{ device.size }}</span>
             <span class="device-meta">{{ device.name }} - {{ device.resolution }}</span>
-            <span class="device-tags">
-              <span>{{ device.orientation }}</span>
-              <span>{{ device.slots }} buttons</span>
-            </span>
           </span>
           <span class="device-check" aria-hidden="true"></span>
         </button>
@@ -43,9 +40,10 @@
             <select
               :id="`${device.slug}-version`"
               v-model="selectedVersions[device.slug]"
+              :disabled="checking"
               :aria-label="`${device.size} hardware version`"
-              :aria-describedby="`${device.slug}-revision`"
-              @change="selectDevice(device)"
+              @pointerdown="selectedDevice = device"
+              @change="chooseVersion(device)"
             >
               <option disabled value="">Choose hardware version</option>
               <option v-for="version in device.versions" :key="version.slug" :value="version.slug">
@@ -53,55 +51,34 @@
               </option>
             </select>
           </span>
-          <span :id="`${device.slug}-revision`" class="device-revision">
-            {{ selectedVersion(device)?.revision }}
-          </span>
         </div>
       </div>
     </div>
 
-    <div class="installer-actions">
-      <div v-if="!selected" class="installer-status">
-        Choose your display and hardware version above to enable USB installation.
-      </div>
-      <div v-else-if="!checked" class="installer-status">
-        Preparing installer...
-      </div>
-      <div v-else-if="!supported" class="installer-status warning">
-        Your browser does not support WebSerial. Use Chrome or Edge on desktop.
-      </div>
-      <div v-else-if="loadError" class="installer-status warning">
-        <span>{{ loadError }}</span>
-        <button type="button" class="retry-button" @click="prepareInstaller">Try again</button>
-      </div>
-      <div v-else-if="checkingManifest" class="installer-status">
-        Checking the latest firmware...
-      </div>
-      <div v-else-if="!manifestAvailable" class="installer-status warning">
+    <div v-if="selectedDevice?.slug === p486.slug" class="chip-check">
+      <template v-if="serialAvailable">
+        <button type="button" :disabled="checking" @click="checkChip">
+          {{ checking ? 'Reading chip revision…' : 'Check chip over USB' }}
+        </button>
+        <span>This restarts the panel without installing or erasing anything.</span>
+      </template>
+      <a href="/screens/p4-86#identify">How to identify your panel</a>
+      <div v-if="checkMessage" role="status">{{ checkMessage }}</div>
+    </div>
+
+    <EspInstallButton v-if="!checking" :key="selected?.slug" :slug="selected?.slug ?? ''" embedded>
+      <template #unpublished>
         WebInstall firmware for this panel has not been published yet. Use its manual ESPHome
         setup or check again after the next EspControl release.
-      </div>
-      <div v-else-if="!ready" class="installer-status">
-        Loading installer...
-      </div>
-      <esp-web-install-button
-        v-else
-        :key="selected.slug"
-        :manifest="manifestUrl"
-        class="install-button"
-      >
-        <button slot="activate" class="brand-button">
-          Install Espcontrol
-        </button>
-      </esp-web-install-button>
-    </div>
+      </template>
+    </EspInstallButton>
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { firmwareManifestUrl } from '../espcontrol'
-import { loadUsbInstaller } from '../usb-installer'
+import { p486Firmware, readP486Revision } from '../p486-revision.mjs'
+import EspInstallButton from './EspInstallButton.vue'
 
 const devices = [
   {
@@ -109,7 +86,6 @@ const devices = [
     name: 'JC8012P4A1',
     size: '10.1 inch',
     resolution: '1280 x 800',
-    orientation: 'Landscape',
     slots: 20,
     cols: 5,
     rows: 4,
@@ -119,20 +95,17 @@ const devices = [
       {
         slug: 'guition-esp32-p4-jc8012p4a1-v3',
         number: 3,
-        label: 'V3 — Production silicon',
-        revision: 'ESP32-P4 v3.x silicon; confirm with chip information first'
+        label: 'V3'
       },
       {
         slug: 'guition-esp32-p4-jc8012p4a1',
         number: 1,
-        label: 'V1 — Original panel',
-        revision: 'Rear case 2627 or lower'
+        label: 'V1'
       },
       {
         slug: 'guition-esp32-p4-jc8012p4a1-v2',
         number: 2,
-        label: 'V2 — New panel',
-        revision: 'Rear case 2628 or higher'
+        label: 'V2'
       }
     ]
   },
@@ -141,7 +114,6 @@ const devices = [
     name: 'JC1060P470',
     size: '7 inch',
     resolution: '1024 x 600',
-    orientation: 'Landscape',
     slots: 15,
     cols: 5,
     rows: 3,
@@ -151,20 +123,17 @@ const devices = [
       {
         slug: 'guition-esp32-p4-jc1060p470-v3',
         number: 3,
-        label: 'V3 — Production silicon',
-        revision: 'ESP32-P4 v3.1–v3.99; confirmed on v3.2; check chip information first'
+        label: 'V3'
       },
       {
         slug: 'guition-esp32-p4-jc1060p470',
         number: 1,
-        label: 'V1 — Original panel',
-        revision: 'Unmarked case; board date before 2622'
+        label: 'V1'
       },
       {
         slug: 'guition-esp32-p4-jc1060p470-v2',
         number: 2,
-        label: 'V2 — New panel',
-        revision: 'Case marked V2; board date 2622 or newer'
+        label: 'V2'
       }
     ]
   },
@@ -173,7 +142,6 @@ const devices = [
     name: 'JC4880P443',
     size: '4.3 inch',
     resolution: '480 x 800',
-    orientation: 'Portrait',
     slots: 6,
     cols: 2,
     rows: 3,
@@ -183,23 +151,20 @@ const devices = [
       {
         slug: 'guition-esp32-p4-jc4880p443',
         number: 1,
-        label: 'V1 — Original panel',
-        revision: 'ESP32-P4 engineering sample, below v3.0; not SKU V3'
+        label: 'V1'
       },
       {
         slug: 'guition-esp32-p4-jc4880p443-v3',
         number: 3,
-        label: 'V3 — Production silicon',
-        revision: 'SKU 10150002-V3; ESP32-P4 v3.x chip (including v3.2)'
+        label: 'V3'
       }
     ]
   },
   {
     slug: 'esp32-p4-86',
-    name: 'ESP32-P4 86 Panel',
+    name: 'ESP32-P4 86 Panel ETH-2RO',
     size: '4 inch P4',
     resolution: '720 x 720',
-    orientation: 'Square',
     slots: 9,
     cols: 3,
     rows: 3,
@@ -207,9 +172,14 @@ const devices = [
     shape: 'square',
     versions: [
       {
+        slug: 'esp32-p4-86-v3',
+        number: 3,
+        label: 'V3 (Dec 2026 or later)'
+      },
+      {
         slug: 'esp32-p4-86',
         number: 1,
-        label: 'V1 — Original panel'
+        label: 'V1'
       }
     ]
   },
@@ -218,7 +188,6 @@ const devices = [
     name: '4848S040',
     size: '4 inch S3',
     resolution: '480 x 480',
-    orientation: 'Square',
     slots: 9,
     cols: 3,
     rows: 3,
@@ -228,7 +197,7 @@ const devices = [
       {
         slug: 'guition-esp32-s3-4848s040',
         number: 1,
-        label: 'V1 — Original panel'
+        label: 'V1'
       }
     ]
   }
@@ -238,82 +207,86 @@ const devices = [
   versions: [...device.versions].sort((a, b) => b.number - a.number)
 }))
 
-const selectedDevice = ref(null)
+const props = defineProps({ p486Only: Boolean })
+const p486 = devices.find(device => device.slug === 'esp32-p4-86')
+const visibleDevices = props.p486Only ? [p486] : devices
+const selectedDevice = ref(props.p486Only ? p486 : null)
 const selectedVersions = ref(Object.fromEntries(
-  devices.map(device => [device.slug, device.versions.length === 1 ? device.versions[0].slug : ''])
+  devices.map(device => [
+    device.slug,
+    device.versions[0].slug
+  ])
 ))
 const selectedVersion = device => device?.versions.find(
   version => version.slug === selectedVersions.value[device.slug]
 )
 const selected = computed(() => selectedVersion(selectedDevice.value))
+const checking = ref(false)
+const checkMessage = ref('')
+const serialAvailable = ref(false)
+onMounted(() => { serialAvailable.value = 'serial' in navigator })
 
-const checked = ref(false)
-const supported = ref(false)
-const ready = ref(false)
-const checkingManifest = ref(false)
-const manifestAvailable = ref(false)
-const loadError = ref('')
-let manifestRequest = 0
-
-const manifestUrl = computed(() => selected.value
-  ? firmwareManifestUrl(selected.value.slug)
-  : '')
-
-async function prepareInstaller() {
-  const request = ++manifestRequest
-  checkingManifest.value = true
-  manifestAvailable.value = false
-  ready.value = false
-  loadError.value = ''
-
-  if (!manifestUrl.value) {
-    checkingManifest.value = false
-    return
-  }
-
-  try {
-    const response = await fetch(manifestUrl.value, { cache: 'no-store' })
-    if (request !== manifestRequest) return
-    manifestAvailable.value = response.ok
-    if (!response.ok && response.status !== 404) {
-      loadError.value = `Could not check for WebInstall firmware (HTTP ${response.status}).`
-    }
-  } catch {
-    if (request !== manifestRequest) return
-    manifestAvailable.value = false
-    loadError.value = 'Could not check for WebInstall firmware. Check your connection.'
-  } finally {
-    if (request === manifestRequest) checkingManifest.value = false
-  }
-
-  if (request !== manifestRequest || !manifestAvailable.value) return
-
-  try {
-    await loadUsbInstaller()
-    if (request === manifestRequest) ready.value = true
-  } catch (err) {
-    if (request === manifestRequest) {
-      loadError.value = `Failed to load the USB installer. ${err?.message || ''}`.trim()
-    }
-  }
-}
-
-function selectDevice(device) {
+function chooseVersion(device) {
   selectedDevice.value = device
-  if (checked.value && supported.value) prepareInstaller()
+  if (device.slug === p486.slug) checkMessage.value = ''
 }
 
-onMounted(() => {
-  checked.value = true
-  supported.value = 'serial' in navigator
-  if (!supported.value) return
-  prepareInstaller()
-})
+async function checkChip() {
+  if (checking.value) return
+  checking.value = true
+  checkMessage.value = ''
+  try {
+    const port = await navigator.serial.requestPort()
+    if (!port) return
+    selectedVersions.value[p486.slug] = ''
+    const { ESPLoader, Transport } = await import('esptool-js')
+    const loader = new ESPLoader({ transport: new Transport(port), baudrate: 115200 })
+    const revision = await readP486Revision(loader)
+    if (!Number.isInteger(revision)) {
+      checkMessage.value = 'No ESP32-P4 detected. Check the model and USB port before installing.'
+      return
+    }
+    const chip = `ESP32-P4 v${Math.floor(revision / 100)}.${revision % 100}`
+    selectedVersions.value[p486.slug] = p486Firmware(revision)
+    checkMessage.value = selected.value
+      ? `${chip} detected. Selected ${selected.value.label}. Confirm the board says ETH-2RO before installing.`
+      : `${chip} detected. Neither image supports this revision. Do not install.`
+  } catch (error) {
+    if (error?.name !== 'NotFoundError') {
+      checkMessage.value = 'Could not read the chip. Close other serial tools, reconnect USB and try again, or check the startup log.'
+    }
+  } finally {
+    checking.value = false
+  }
+}
 </script>
 
 <style scoped>
 .esp-install-selector {
   margin: 1.5rem 0;
+}
+
+.chip-check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.chip-check button {
+  padding: 6px 14px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 20px;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.chip-check [role="status"] {
+  width: 100%;
+  font-weight: 600;
 }
 
 .device-list {
@@ -464,28 +437,6 @@ onMounted(() => {
   line-height: 1.3;
 }
 
-.device-revision {
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.device-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-}
-
-.device-tags span {
-  padding: 2px 7px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  background: var(--vp-c-bg);
-}
-
 .device-check {
   display: grid;
   place-items: center;
@@ -509,59 +460,6 @@ onMounted(() => {
   transform: rotate(45deg) translate(-1px, -1px);
 }
 
-.installer-actions {
-  margin-top: 16px;
-}
-
-.brand-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 170px;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  padding: 0 20px;
-  color: var(--vp-button-brand-text);
-  background-color: var(--vp-button-brand-bg);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 38px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    color 0.25s,
-    border-color 0.25s,
-    background-color 0.25s;
-}
-
-.brand-button:hover {
-  background-color: var(--vp-button-brand-hover-bg);
-}
-
-.installer-status {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background-color: var(--vp-c-default-soft);
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-}
-
-.installer-status.warning {
-  background-color: var(--vp-c-warning-soft);
-  color: var(--vp-c-warning-1);
-}
-
-.retry-button {
-  margin-left: 10px;
-  border: 1px solid currentColor;
-  border-radius: 12px;
-  padding: 2px 10px;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-
 @media (max-width: 640px) {
   .device-list {
     grid-template-columns: 1fr;
@@ -569,10 +467,6 @@ onMounted(() => {
 
   .device-choice {
     grid-template-columns: 64px 1fr 22px;
-  }
-
-  .brand-button {
-    width: 100%;
   }
 }
 </style>
