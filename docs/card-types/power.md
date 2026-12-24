@@ -66,6 +66,8 @@ With an Energy dashboard sensor, tap the lightning bolt for **Live** or the cale
 - Dots moving away from the grid mean you’re importing electricity. Dots moving towards it mean you’re exporting.
 - Dots moving towards the battery mean it’s charging. Dots moving away mean it’s discharging. If a charge level is available, the ring and percentage show how full it is.
 
+The ring and icon of each source supplying power use the screen’s **Active Colour**. Its lines, arrows and moving dots use the same colour. When the flow reverses, the highlight moves to the new source.
+
 With a **solar surplus**, the panels produce 3.28 kW. The home uses 1.62 kW, the battery charges at 500 W and 1.16 kW goes to the grid.
 
 <video controls muted loop playsinline preload="none" width="480" height="480" poster="/images/power-export.png" aria-label="Solar power flows to the home, battery and grid in the dark theme">
@@ -97,7 +99,9 @@ Low-carbon readings need hourly data from a single Electricity Maps region. Gas 
 
 ## Choose colours
 
-Power uses neutral colours that follow the light or dark display theme. To highlight a reading, edit a Power card and open **Custom Colours**.
+Choose the default flow colour under [Screen > Appearance > Active Colour](/features/appearance#active-colour). In **Live**, only sources supplying power use this colour. Other circles and summary cards follow the neutral theme.
+
+To set a colour for one part, edit a Power card and open **Custom Colours**.
 
 1. Under **Colour for**, choose **Home**, **Solar**, **Grid** or **Battery**. With an Energy dashboard sensor you can also choose **Energy cost**, **Self-sufficiency**, **Low-carbon**, **Water** or **Gas**.
 2. Pick a swatch or use the eyedropper to choose a custom colour. Repeat for any other readings you want to highlight.
@@ -105,11 +109,13 @@ Power uses neutral colours that follow the light or dark display theme. To highl
 
 ![Custom Colours with Solar selected and the orange swatch checked](/images/power-colours.png)
 
-Each card saves its own choices. The matching unit on the card and the readings on **Today** use those colours. On **Live**, the rings and icons identify each part. Arrows and moving dots follow the colour of the source supplying the power. The display may lighten or darken a colour to keep it readable.
+Each card saves its own choices. A custom colour stays on that circle even when it stops supplying power. It also applies to its outgoing flow, the matching unit on the card and the reading on **Today**. The display may lighten or darken a colour to keep it readable.
 
-![Solar in orange supplies the purple home, blue grid and green battery](/images/power-custom.png)
+Here, only **Grid** has a custom colour. Grid power flows in blue while the battery supplies power in the screen’s orange Active Colour.
 
-Choose **Neutral** to reset just the selected part. The reset arrow next to **Custom Colours** restores all colours on this card, including the background.
+![Blue grid power and orange battery power flow to the home](/images/power-custom.png)
+
+Choose **Default** to reset just the selected part. The reset arrow next to **Custom Colours** restores all colours on this card, including the background.
 
 ## Set up live meters manually
 
