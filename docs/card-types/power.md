@@ -26,6 +26,10 @@ A Power card shows one reading. Tap any of your Power cards to open the same rea
 | Water | Litres used today |
 | Gas | Cubic metres used today |
 
+![Nine example Power cards on a simulated compact screen](/images/power-summaries.png)
+
+A single-width card uses shorter captions. **Self-supply** means self-sufficiency, and **500 W in** means the battery is charging at 500 W. Widen the battery card to see the full activity label.
+
 If live power is missing, the first four summaries can show today's consumption, generation, imports or charging instead. Look for **kWh** and the daily caption. The panel keeps missing readings separate from measured zeroes.
 
 ## Read the diagram
