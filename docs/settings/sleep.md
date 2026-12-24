@@ -56,7 +56,7 @@ For a touchscreen shortcut, add a **Screensaver** card in **Layout**. Tapping it
 <span id="set-the-schedule"></span>
 
 1. Choose **Time** for fixed hours. Set **Night Time** to when night behaviour starts and **Daytime** to when normal use resumes. For example, use `23:00` and `06:00` for an overnight schedule. To follow a sensor instead, choose **Sensor**, enter **Sensor Entity** and select whether **On** or **Off** activates night mode.
-2. Under **At Night Time**, choose **Screen Off**, **Screen Dimmed** or **Clock**. Set the brightness for your choice. For **Screen Off**, also choose how long a temporary wake lasts.
+2. Under **At Night Time**, choose **Screen Off**, **Screen Dimmed** or **Clock**. Set the brightness from 1% to 100% in 1% steps. For **Screen Off**, use **When Woken, Screen Brightness** to set the brightness during a temporary wake and choose how long the screen stays on.
 3. Select **Apply Configuration** and test the schedule by crossing a time boundary or changing the sensor state.
 
 <span id="how-it-works-with-other-settings"></span>
