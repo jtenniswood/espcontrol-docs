@@ -55,15 +55,22 @@ If live power is missing, the first four summaries can show today's consumption,
 
 ## Read the diagram
 
-**Live** shows power in W or kW. Each circle matches its source colour. Follow the arrows and moving dots to see the direction of power. The battery ring shows charge level. The small arrow points down for charging and up for discharging.
+When the clock bar is on, the title appears to the left of the time. On smaller displays it may shorten to **Power**. Closing the dashboard restores the previous label. With the bar off, the diagram uses the extra space.
+
+With an Energy dashboard sensor, the four icons from left to right are a lightning bolt for **Live**, a calendar for **Today**, a bar chart for **History** and a banknote for **Costs**. A filled circle marks the selected view.
+
+**Live** shows power in W or kW. Follow the arrows and moving dots to see where power is going. The battery ring shows charge level. The small arrow points down and pulses gently while charging. It points up while discharging. Motion stops when you leave Live or power stops flowing.
 
 With a **solar surplus**, the panels produce 3.28 kW. The home uses 1.62 kW, the battery charges at 500 W and 1.16 kW goes to the grid.
 
-![Solar power flows to the home, battery and grid in the dark theme](/images/power-export.png)
+<video controls muted loop playsinline preload="none" width="480" height="480" poster="/images/power-export.png" aria-label="Solar power flows to the home, battery and grid in the dark theme">
+  <source src="/images/power-solar-charging.mp4" type="video/mp4">
+  <a href="/images/power-solar-charging.mp4">Watch the solar charging example</a>
+</video>
 
 In this **grid import** example, the home needs 1.86 kW. The grid supplies 1.1 kW and the battery supplies the remaining 760 W.
 
-![The grid and battery supply the home in the light theme](/images/power-import.png)
+![The grid and battery supply the home in the light theme with the clock bar off](/images/power-import.png)
 
 These software previews use sample readings and a simulated compact panel. On wider five-column panels, extra readings sit beside the diagram. Use **Back** to return.
 
