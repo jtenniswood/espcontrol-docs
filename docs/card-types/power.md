@@ -7,6 +7,25 @@ description: Follow live home consumption, solar generation, grid exchange and b
 
 Use **Power** to see how much electricity your home is using right now. Tap the card to see where the power is coming from and where it is going. The view is read-only.
 
+## Discover energy cards
+
+With [live search](/guides/entity-search) connected, open **Layout**, choose an empty slot and select **Discover energy cards**. The editor looks for available Home Assistant sensors. You can still set up a Power or Sensor card manually from **All cards**.
+
+![Energy cards window with suggested home, solar, grid and battery sensors above the individual sensor list](/images/energy-card-picker.png)
+
+Select **Review Power card** for a combined diagram. The editor suggests meters based on their names, entity IDs and units. If several meters match a role, choose the right one in the editor. Check the direction of your grid and battery meters there too.
+
+For one reading, use **Individual sensors**. Filter by measurement or search by name, area, ID or unit. Select a sensor to review its label and unit, then save and select **Apply Configuration**. Repeat for each tile you want.
+
+| Filter | Examples |
+|---|---|
+| Power | Home demand or solar production in W or kW |
+| Energy | Solar production today, separate grid import and export totals, battery charge and discharge, or low-carbon energy in Wh or kWh |
+| Utilities | Water in litres or gas in cubic metres |
+| Levels | Battery charge or the percentage of electricity from a particular source |
+
+Only filters with matches appear. A sensor keeps its own reporting period. For example, to see today's water use, choose a daily water sensor. The picker cannot calculate it from a lifetime meter. It shows sensor names and units while you choose. Live values appear on the panel after you apply the configuration.
+
 ## Set up the card
 
 1. In **Layout**, choose an empty slot on the dashboard or a subpage and select **Power**.
