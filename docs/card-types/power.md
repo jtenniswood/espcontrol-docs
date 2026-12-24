@@ -47,7 +47,17 @@ If your grid or battery direction looks reversed, enable its **Invert** setting.
 
 ## Read the diagram
 
-For example, if solar produces 1,500 W, the house uses 1,000 W and the battery charges at 500 W, the diagram shows two arrows from Solar. The grid is idle. The battery percentage is independent of the power calculation.
+Follow the arrows from each source. The battery percentage shows how full the battery is. It does not affect the power calculation.
+
+With a **solar surplus**, the panels produce 3,280 W. The home uses 1,620 W, the battery charges at 500 W and 1,160 W goes to the grid.
+
+![Solar power flows to the home, battery and grid in the dark theme](/images/power-export.png)
+
+In this **grid import** example, the home needs 1,860 W. The grid supplies 1,100 W and the battery supplies the remaining 760 W.
+
+![The grid and battery supply the home in the light theme](/images/power-import.png)
+
+These software previews use sample readings and a simulated compact panel. The arrangement varies with the display.
 
 Arrows are estimates from the live readings. Where more than one route is possible, the diagram assigns solar to the house first, then to charging and finally to export. Flows of 1 W or less are treated as idle. On wider five-column panels, a second set of readings appears beside the diagram. Use **Back** to return.
 
