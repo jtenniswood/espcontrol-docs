@@ -11,7 +11,7 @@ Show **Turning off in 5 min** below a kitchen light's title without creating a h
 
 1. Open the [panel editor](/features/setup) and edit the card on the main page or inside a subpage.
 2. Expand **Advanced**. If **Send test message** is disabled, save the card and reopen it.
-3. Show that page on the display and choose **Send test message**. Look for **Test message** for 10 seconds, then the latest reading. This check works without Home Assistant. It leaves any existing message in place.
+3. Wake and unlock the display, close any popups and open the page containing the card. Choose **Send test message** in the editor. **Test message** appears for 10 seconds, then the usual card details return. If the screen sleeps during the test, the timer keeps running. This check works without Home Assistant and leaves existing messages in place.
 4. Choose **Copy action YAML** for a 30-second example with the display and card names. **Copy** gives you just the Card ID.
 5. In Home Assistant, open **Developer tools → Actions**, switch to YAML, paste the action and run it. You can also paste it into an automation action.
 
