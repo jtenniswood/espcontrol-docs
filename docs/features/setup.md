@@ -33,7 +33,23 @@ If you haven't paired the panel yet, follow [Install EspControl](/getting-starte
 - **Add another control.** Browse [card types](/card-types/) for climate, blinds, music and more.
 - **Group your controls.** Add a [subpage](/features/subpages) for a room or activity.
 - **Change the look.** Open **Screen** for [appearance](/features/appearance), [brightness](/settings/display) or [sleep](/settings/sleep).
-- **Back up your layout.** Open **System → Backup** to [save a copy](/settings/system#backup).
+- **Back up your layout.** Open **System > Device > Backup** to [save a copy](/settings/system#backup).
+
+### Card background images
+
+Use a picture to make a button easier to recognise. For example, you can put an audiobook cover on an Action card that starts playback in Home Assistant.
+
+1. In **Layout**, edit a supported card and open **Background > Image**.
+2. Choose an image from the panel or select **Upload**. The browser crops the centre of the picture to a square. Keep the subject near the centre, especially for wide or tall cards.
+3. Check the preview and choose **Save**. If the upload is still running, Save waits for it to finish.
+
+For sharp lettering, start with an original at least 256 pixels wide and tall. Larger displays save a 256 × 256 JPEG. A 480 × 480 display or a smaller source picture uses 200 × 200. The browser adjusts compression to keep the upload within 45 KiB. Existing pictures keep their original quality. To improve an older picture, upload the original again and select the new copy.
+
+To remove the background from one card, choose **No image** or switch to **Colour** and save. The file stays in the [Image Library](/features/appearance#image-library). Closing the editor without saving keeps the original assignment. To change the colour of a card with a picture, use **Background > Colour** in the editor. The right-click colour shortcut is hidden for these cards.
+
+Each supported position on a page can have its own picture. The 4.3-inch panel has 6 slots, the 4-inch and P4-86 panels have 9, the 7-inch panels have 15 and the 10.1-inch panels have 20. You can reuse an image on several cards and pages.
+
+If you see an image-storage warning, [back up your panel before reinstalling over USB](/features/image-storage). The rest of the editor works without image storage.
 
 <span id="add-or-edit-a-card"></span>
 
@@ -66,7 +82,7 @@ Drag a card to move it. On a computer, hover over a card and drag its bottom-rig
 | Select several cards | On Home or a subpage, drag a box from the page margin on either side of the preview or a gap between cards. Cards touched by the box highlight as you drag. Hold **Shift** to add cards, **Command** or **Ctrl** to toggle cards, or press **Escape** to cancel. Release, then right-click a selected card for group actions. |
 | Delete cards | Select one or more cards and press **Delete** (**Backspace** also works). |
 | Duplicate cards | Right-click a selected card and choose **Duplicate** or **Duplicate N Cards**. The copies appear in available spaces on the same page. |
-| Change its colour | Right-click the card and open **Change Colour**, or edit **Custom Colours**. |
+| Change its colour | Right-click the card and open **Change Colour**, or edit **Background > Colour**. |
 | Copy between pages | Right-click and choose **Cut** or **Copy**, then **Paste** in an empty slot on the destination page. |
 | Copy to another panel | Use **Copy Code** and **Paste Code**; follow the [transfer steps](/features/subpages#copying-cards-between-controllers). |
 
