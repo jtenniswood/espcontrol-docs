@@ -412,6 +412,7 @@ export default defineConfig({
           { text: 'What you can do', link: '/guides/' },
           { text: 'Find devices by name', link: '/guides/entity-search' },
           { text: 'Arrange with AI', link: '/guides/ai-layout-setup' },
+          { text: 'Card messages', link: '/guides/card-messages' },
           { text: 'Speaker playback', link: '/guides/speaker-playback' },
           { text: 'Migrate media players', link: '/getting-started/migrate-esphome-media-player' },
         ],

@@ -34,3 +34,7 @@ Install EspControl Assistant to [search for Home Assistant devices](/guides/enti
 ## Maintain or troubleshoot a panel
 
 [Save a backup](/settings/system#backup) before big changes. See [Update your panel](/settings/system#update-your-panel) for firmware, or [Troubleshooting](/getting-started/troubleshooting) if you’re stuck.
+
+## Send a short message
+
+[Show a temporary note on a card](/guides/card-messages) from a Home Assistant automation.
