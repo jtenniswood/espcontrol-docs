@@ -56,7 +56,7 @@ The card flashes when pressed. Home Assistant actions use the entity you selecte
 
 ## Conditional Colours
 
-Open **Colours → Conditional** to colour a Home Assistant Action card according to live state. Choose a **Colour entity** when the card should watch a separate entity. If you leave it empty, the card uses **State Entity** when set and **Action Entity** otherwise. Colour rules also work with **Show State** turned off.
+Open **Background > Colour > Conditional** to colour a Home Assistant Action card according to live state. Choose a **Colour entity** when the card should watch a separate entity. If you leave it empty, the card uses **State Entity** when set and **Action Entity** otherwise. Colour rules also work with **Show State** turned off.
 
 For example, an Action card can run a shared air-conditioner script while watching `climate.office`. Add **State equals** rules for `cool`, `heat`, and `fan_only`, plus an **Unavailable** rule. An unmatched state such as `off` uses the **Default colour**. You can also use **Use reported colour** with an entity that returns a six-digit RGB value. The first matching rule sets the background. [Sensor card colour rules](/card-types/sensors#conditional-colours)
 
