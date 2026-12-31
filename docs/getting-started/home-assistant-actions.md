@@ -43,6 +43,10 @@ You won't be able to control any devices, it will be in a read-only state, and e
 
 If you don't see your EspControl device in the ESPHome integration, it may not have been added to Home Assistant yet. Head back to the [Install](/getting-started/install#add-to-home-assistant) guide to add it first.
 
+## Send a quiet notification
+
+With compatible P4 firmware and the EspControl companion integration, choose **Send a notification message** in Home Assistant and select the panel's notification entity. Short text appears on an awake, unlocked panel for eight seconds. A sleeping, locked, or busy panel skips the notice. For an explicit wake, expiry, or acknowledgement, use a panel reminder.
+
 ## Send a tracked panel reminder
 
 On compatible EspControl firmware, use **EspControl: Send panel reminder** in a Home Assistant automation. Select the panel, add a short message, set an expiry and give it a key such as `laundry`. The panel stays asleep unless you choose **Wake the display**. Scheduled screen-off, screen lock, setup, and higher-priority display activity can prevent presentation.
@@ -59,4 +63,6 @@ The panel must be allowed to perform Home Assistant actions so it can report rec
 | `superseded` | Another message replaced it. |
 | `timed_out` | Home Assistant stopped waiting for a final event. |
 
-Tracked reminders expire and aren't replayed after a restart. Use them for household reminders such as laundry or low supplies.
+For a reminder that should survive a restart, turn on **Keep until dismissed or expired** in the action. Home Assistant keeps up to six retained reminders per panel and presents one at a time. Sending the same key updates the saved reminder. On reconnect, Home Assistant retries pending reminders with their original expiry. Acknowledged and expired reminders are removed. One-off reminders aren't replayed.
+
+Retained reminders are saved in Home Assistant's private configuration storage. Removing the EspControl panel integration entry deletes its queue. Use reminders for household tasks such as laundry or low supplies.
