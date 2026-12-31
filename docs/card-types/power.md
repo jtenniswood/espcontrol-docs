@@ -7,6 +7,29 @@ description: Choose energy summaries for your EspControl dashboard and follow li
 
 A Power card shows one reading. Tap any of your Power cards to open the same read-only dashboard when they share a source. Use **Home** and **Grid** to see how much power the house needs and whether you're buying or exporting electricity. Add other cards for the readings you check most often.
 
+## Discover energy cards
+
+1. Connect [live search](/guides/entity-search). In **Layout**, choose an empty space on the dashboard or a subpage. Select **Discover energy cards**.
+2. If EspControl Assistant can read your Home Assistant Energy dashboard, the picker shows summaries with your current readings. Choose one or more cards. Each check mark shows a selection. Select a card again to remove the check mark.
+3. Choose **Add cards**. The editor places the cards in empty spaces, starting where you opened the picker. If you run out of room, select fewer cards. Use **All cards** to go back without adding anything.
+4. Check the layout and select **Apply Configuration**. Tap any of the new cards on the panel to open the dashboard.
+
+![The Energy picker with sample Home Assistant readings and two cards selected](/images/energy-summaries.png)
+
+New cards follow the display theme. To [choose colours](#choose-colours) for a card, edit it and open **Custom Colours**.
+
+Only summaries with usable readings appear. For a missing summary, check the meters in Home Assistant and allow time for statistics to arrive. You can also choose **Power** from **All cards** to set up a summary manually.
+
+### Browse individual meters
+
+Select **Browse individual meters** for a single Home Assistant sensor. This list opens directly when the Energy dashboard is unavailable or your integration only supports live search.
+
+![Suggested home, solar, grid and battery meters and the individual sensor list](/images/energy-card-picker.png)
+
+Choose **Review Power card** to start with suggested live meters. The editor looks at names, entity IDs and units. If several meters match, choose the right one in the editor. Check both power directions before saving.
+
+For a separate [Sensor card](/card-types/sensors), filter **Individual sensors** by Power, Energy, Utilities or Levels. Search by name, area, ID or unit. Select a reading to review its label and unit, then save and apply the configuration. These cards keep the sensor's own reporting period. For today's water use, choose a daily sensor.
+
 ## Use your Home Assistant Energy dashboard
 
 1. Set up the meters you use in [Home Assistant Energy](https://www.home-assistant.io/docs/energy/). Add live power sensors if you want to see the flow diagram.
