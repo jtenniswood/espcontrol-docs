@@ -19,4 +19,6 @@ Cards are the tiles on your panel. Pick one to see how to set it up.
 
 </CardDirectory>
 
+To find power, energy and utility sensors from Home Assistant, [discover energy cards](/card-types/power#discover-energy-cards).
+
 To show a live value below a card name or wrap a long title, see [Supporting information](/features/setup#supporting-information).

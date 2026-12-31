@@ -10,6 +10,8 @@ Put a reading such as room temperature, humidity or battery level on your panel.
 
 ![Sensor card showing 0 kph wind speed](/images/card-sensor.png)
 
+To find power, energy, water or gas readings, [discover energy cards](/card-types/power#discover-energy-cards). For a live diagram of solar, grid, battery and home power, use the [Power card](/card-types/power).
+
 ## Set Up a Sensor Card
 
 1. In **Layout**, choose an empty slot and select **Sensor**.
