@@ -403,6 +403,7 @@ export default defineConfig({
           { text: 'Built-in Relays', link: '/features/relays' },
           { text: 'Immich Photos', link: '/immich/' },
           { text: 'Speaker groups', link: '/features/speaker-groups' },
+          { text: 'Card tap events', link: '/features/card-tap-events' },
         ],
       },
       {

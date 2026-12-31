@@ -224,6 +224,8 @@ Refresh the setup page and check firmware availability for your model. New card 
 
 ## Home Assistant {#home-assistant-settings}
 
+Turn on [card tap events](/features/card-tap-events) to trigger Home Assistant automations from interactive cards across the panel. The switch is off by default.
+
 Leave **System > Services > Home Assistant > Connection** on **Automatic** for normal local installations. The panel discovers a local Home Assistant image endpoint and shows its address, source, and health.
 
 When you switch from **Manual** to **Automatic**, the panel immediately starts checking the connection and tries to download a small built-in Home Assistant image. A successful download replaces the endpoint details with a green **✓ Images received** banner. You can run this check without opening a camera or playing media.
